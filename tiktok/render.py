@@ -7,7 +7,7 @@ import imageio_ffmpeg
 import numpy as np
 import skia
 
-from . import imagery, scenes_household, scenes_mechanism, scenes_science
+from . import anime, imagery, planets3d, scenes_household, scenes_mechanism, scenes_science, styles
 from .config import CAPTION_Y, CREDIT_Y, FPS, H, HEADLINE_Y, SAFE_LEFT, SAFE_RIGHT, W
 from .draw import Starfield, draw_block, draw_text, font, gradient_rect, no_text, paint, rgb, text_width, wrap
 
@@ -20,6 +20,17 @@ _stars = Starfield()
 
 
 MODULES = {"science": (scenes_science,), "mechanism": (scenes_mechanism, scenes_household)}
+
+
+def context(topic, account):
+    """What every frame of the topic draws with: the account's kind, its
+    imagery and the topic's style. Switches the bodies' imagery and 3D
+    planets on or off to match, so make and preview draw alike."""
+    use_imagery = bool(account.get("imagery"))
+    imagery.enable(use_imagery)
+    planets3d.enable(use_imagery and styles.planets3d(topic))
+    return {"kind": account["kind"], "backdrop": "milky-way" if use_imagery else None,
+            "look": styles.look(topic), "cast": styles.has_cast(topic)}
 
 
 def scene_table(kind):
@@ -48,6 +59,15 @@ def groups(beats, spans, total):
 
 
 def draw_scene(c, beats, timing, i, t, ctx):
+    if ctx.get("cast"):
+        # The anime style plays the scene on a screen above its characters.
+        anime.room(c, ctx["kind"], t)
+        anime.on_screen(c, lambda sc: _draw_scene(sc, beats, timing, i, t, ctx))
+    else:
+        _draw_scene(c, beats, timing, i, t, ctx)
+
+
+def _draw_scene(c, beats, timing, i, t, ctx):
     s0, s1, o = timing[i]
     spec = beats[o]["visual"]
     if ctx["kind"] == "science":
@@ -127,7 +147,8 @@ _overlay_cache = {}
 def draw_overlay(c, t, topic, account, chunks):
     """Everything drawn over the scene: the still layer (scrims, brand, hook
     title, credits), then the captions for time t."""
-    key = (topic["id"], topic["hook"], account["slug"])
+    cast = styles.has_cast(topic)
+    key = (topic["id"], topic["hook"], account["slug"], cast)
     img = _overlay_cache.get(key)
     if img is None:
         # The still layer costs about 60 ms to draw, more than the scene
@@ -135,21 +156,27 @@ def draw_overlay(c, t, topic, account, chunks):
         arr = np.zeros((H, W, 4), np.uint8)
         layer = skia.Surface(arr, colorType=skia.kBGRA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
         with layer as lc:
-            _still_overlay(lc, topic, account)
+            _still_overlay(lc, topic, account, cast)
         img = layer.makeImageSnapshot()
         _overlay_cache.clear()
         _overlay_cache[key] = img
+    if cast:
+        # The characters speak the captions in a bubble, under the title.
+        anime.cast_layer(c, topic, t, chunks)
+        c.drawImage(img, 0, 0)
+        return
     c.drawImage(img, 0, 0)
     draw_captions(c, chunks, t, account["accent"])
 
 
-def _still_overlay(c, topic, account):
+def _still_overlay(c, topic, account, cast=False):
     # Top scrim for the headline, bottom scrim for the captions.
     gradient_rect(c, skia.Rect(0, 0, W, 600), [skia.Color(0, 0, 0, 190), skia.Color(0, 0, 0, 0)])
-    # Fades out again below the credit line so the scrim leaves no hard edge.
-    gradient_rect(c, skia.Rect(0, 1150, W, 1780),
-                  [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 150), skia.Color(0, 0, 0, 150),
-                   skia.Color(0, 0, 0, 0)], [0.0, 0.3, 0.55, 1.0])
+    if not cast:
+        # Fades out again below the credit line so the scrim leaves no hard edge.
+        gradient_rect(c, skia.Rect(0, 1150, W, 1780),
+                      [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 150), skia.Color(0, 0, 0, 150),
+                       skia.Color(0, 0, 0, 0)], [0.0, 0.3, 0.55, 1.0])
 
     brand = account["brand"].upper()
     bf = font("bold", 30)
@@ -165,8 +192,9 @@ def _still_overlay(c, topic, account):
     f = font("semibold", 30 if len(lines) == 1 else 26)
     if text_width(one, f) <= SAFE_RIGHT - SAFE_LEFT:
         lines = [one]
-    # Two lines start higher so the second stays above TikTok's caption area.
-    y = CREDIT_Y - 32 * (len(lines) - 1)
+    # Two lines start higher so the second stays above TikTok's caption area;
+    # the anime style keeps them under its screen, clear of the characters.
+    y = anime.CREDIT_Y if cast else CREDIT_Y - 32 * (len(lines) - 1)
     for k, line in enumerate(lines):
         draw_text(c, line, SAFE_LEFT, y + k * 32, f, rgb("#ffffff", 0.8), align="left",
                   outline=5, outline_color=rgb("#000000", 0.7))
@@ -248,6 +276,8 @@ def render_cover(path, beats, spans, total, ctx, topic, account):
         c.clear(skia.ColorBLACK)
         with no_text():
             draw_scene(c, beats, timing, i, s0 + (s1 - s0) * cov.get("at", 0.9), ctx)
+        if ctx.get("cast"):
+            anime.cast_layer(c, topic, 0.0, still=True)
         c.drawRect(skia.Rect(0, 0, W, H), paint(skia.Color(0, 0, 0, 90)))
         brand = account["brand"].upper()
         draw_text(c, brand, W / 2, 420, font("bold", 40), rgb(account["accent"]), shadow=False,

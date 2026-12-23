@@ -19,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import factcheck, post, rules
+from . import factcheck, post, rules, styles
 from .config import MAX_SECONDS, MIN_SECONDS, OUT, SAMPLE_RATE
 
 MIN_MATCH = 0.85   # share of script words Whisper must hear back
@@ -45,7 +45,7 @@ def run(topic_path: Path, check_only=False):
     if not report["passed"]:
         raise SystemExit(f"{topic['id']}: fact-check failed:\n  " + "\n  ".join(report["problems"]))
 
-    shape = rules.problems(topic)
+    shape = rules.problems(topic) + styles.problems(topic, account)
     log["steps"]["shape"] = {"passed": not shape, "problems": shape}
     if shape:
         raise SystemExit(f"{topic['id']}: " + "; ".join(shape))
@@ -64,7 +64,7 @@ def run(topic_path: Path, check_only=False):
     import numpy as np
     import soundfile as sf
 
-    from . import imagery, render, sound, voice
+    from . import imagery, planets3d, render, sound, voice
     t0 = time.time()
     wav = out / "voiceover.wav"
     if loop:
@@ -86,13 +86,13 @@ def run(topic_path: Path, check_only=False):
         if not (MIN_SECONDS <= total <= MAX_SECONDS):
             raise SystemExit(f"{topic['id']}: {total:.1f} s is outside {MIN_SECONDS}-{MAX_SECONDS} s")
 
-    use_imagery = bool(account.get("imagery"))
-    imagery.enable(use_imagery)
-    ctx = {"kind": account["kind"], "backdrop": "milky-way" if use_imagery else None}
+    ctx = render.context(topic, account)
     timing = render.groups(topic["beats"], spans, total)
     if account["kind"] == "mechanism":
         from . import cutaway3d
-        cutaway3d.prepare(topic["beats"], timing)
+        cutaway3d.prepare(topic["beats"], timing, ctx["look"])
+    if planets3d.enabled():
+        planets3d.prepare(topic, account)
     events = render.sound_events(topic["beats"], timing, ctx, total)
     voiced, _ = sf.read(str(wav), dtype="float32")
     mixed = out / "soundtrack.wav"
@@ -104,7 +104,7 @@ def run(topic_path: Path, check_only=False):
                                  ctx, topic, account)
     render.render_cover(out / "cover.png", topic["beats"], spans, total, ctx, topic, account)
     log["steps"]["render"] = {"frames": frames, "seconds": round(time.time() - t0, 1),
-                              "imagery": imagery.used(topic, account)}
+                              "imagery": imagery.used(topic, account), "style": styles.of(topic)}
 
     (out / "caption.txt").write_text(cap, encoding="utf-8")
     (out / "ai-label.json").write_text(json.dumps(post.ai_label(topic, account), indent=2),

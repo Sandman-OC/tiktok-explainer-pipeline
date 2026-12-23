@@ -1,6 +1,6 @@
-"""Blender side of the 3D cutaway: builds a pin tumbler lock cut in half on
-a dark studio floor, slides a key in, turns the plug, and renders each frame
-with EEVEE.
+"""Blender side of the 3D cutaway: builds a pin tumbler lock cut in half,
+slides a key in, turns the plug, and renders each frame with EEVEE, in the
+studio or low-poly look (looks.py).
 
 Run by tiktok.cutaway3d, never by hand:
 
@@ -9,7 +9,7 @@ Run by tiktok.cutaway3d, never by hand:
 params.json gives frames, fps, width, height, key ("none", "right" or
 "wrong"), insert ([share of the way in at the start, at the end]), turn
 (true to turn the plug once the key is in), push (camera distance at the
-start and end), tilt_deg, highlight and out (the folder for
+start and end), tilt_deg, highlight, look ("studio" or "lowpoly") and out (the folder for
 frame_0001.png... and anchors.json, where each labelled part sits on screen
 in every frame).
 
@@ -18,13 +18,18 @@ front half (y < 0) is cut away so the pins show.
 """
 import json
 import math
+import os
 import sys
 
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import looks  # noqa: E402
+
 P = json.loads(open(sys.argv[sys.argv.index("--") + 1], encoding="utf-8").read())
+looks.set_look(P)
 
 PLUG_R = 1.0                      # the shear line is the plug's top, z = PLUG_R
 PLUG_X = (-2.2, 2.0)              # back and front faces of the plug
@@ -46,18 +51,6 @@ def clear():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def material(name, color, metallic, rough, emit=0.0):
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (*color, 1)
-    b.inputs["Metallic"].default_value = metallic
-    b.inputs["Roughness"].default_value = rough
-    if emit:
-        b.inputs["Emission Color"].default_value = (*color, 1)
-        b.inputs["Emission Strength"].default_value = emit
-    return m
-
 
 def dress(ob, mat):
     """Give the whole object one material. A boolean cut leaves an empty
@@ -70,7 +63,7 @@ def dress(ob, mat):
 
 def cylinder(name, radius, depth, loc, axis="z", verts=96):
     rot = {"z": (0, 0, 0), "x": (0, math.pi / 2, 0), "y": (math.pi / 2, 0, 0)}[axis]
-    bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=radius, depth=depth,
+    bpy.ops.mesh.primitive_cylinder_add(vertices=looks.sides(verts), radius=radius, depth=depth,
                                         location=loc, rotation=rot)
     ob = bpy.context.active_object
     ob.name = name
@@ -101,18 +94,7 @@ def front_half():
 
 
 def smooth(ob, bevel=0.02):
-    bpy.context.view_layer.objects.active = ob
-    ob.select_set(True)
-    try:
-        bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
-    except RuntimeError:
-        bpy.ops.object.shade_smooth()
-    if bevel:
-        bev = ob.modifiers.new("edge", "BEVEL")
-        bev.width = bevel
-        bev.segments = 3
-        bev.limit_method = "ANGLE"
-    ob.select_set(False)
+    looks.finish(ob, bevel)
 
 
 def key_cuts():
@@ -156,9 +138,9 @@ def helix(name, mat, turns=9, radius=0.15, wire=0.035):
     curve = bpy.data.curves.new(name, "CURVE")
     curve.dimensions = "3D"
     curve.bevel_depth = wire
-    curve.bevel_resolution = 3
+    curve.bevel_resolution = 0 if looks.low() else 3
     spline = curve.splines.new("POLY")
-    steps = turns * 24
+    steps = turns * (8 if looks.low() else 24)
     spline.points.add(steps)
     for i in range(steps + 1):
         a = math.tau * turns * i / steps
@@ -171,15 +153,16 @@ def helix(name, mat, turns=9, radius=0.15, wire=0.035):
 
 def build():
     hl = P.get("highlight")
-    accent = material("accent", (1.0, 0.45, 0.05), 0.2, 0.3, emit=1.5)
+    material = looks.material
+    accent = material("accent", (1.0, 0.45, 0.05), 0.2, 0.3, emit=1.5, role="accent")
 
     def pick(part, mat):
         return accent if hl == part else mat
-    brass = material("brass", (0.83, 0.55, 0.2), 0.9, 0.3)
-    copper = material("copper", (0.78, 0.4, 0.25), 0.9, 0.3)
-    steel = material("steel", (0.66, 0.68, 0.72), 0.9, 0.25)
-    dark = material("dark steel", (0.3, 0.32, 0.36), 1.0, 0.35)
-    nickel = material("nickel", (0.8, 0.8, 0.78), 1.0, 0.2)
+    brass = material("brass", (0.83, 0.55, 0.2), 0.9, 0.3, role="brass")
+    copper = material("copper", (0.78, 0.4, 0.25), 0.9, 0.3, role="copper")
+    steel = material("steel", (0.66, 0.68, 0.72), 0.9, 0.25, role="steel")
+    dark = material("dark steel", (0.3, 0.32, 0.36), 1.0, 0.35, role="dark")
+    nickel = material("nickel", (0.8, 0.8, 0.78), 1.0, 0.2, role="nickel")
 
     # Housing: a round body with a tower on top for the pin holes, the plug's
     # hole bored through, and the front half cut away.
@@ -229,31 +212,11 @@ def build():
 
     # The shear line, drawn on the cut face where the plug meets the housing.
     line = box("shear line", PLUG_X[0] - 0.1, PLUG_X[1], -0.08, -0.02, PLUG_R - 0.035, PLUG_R + 0.035)
-    dress(line, material("line", (1.0, 0.45, 0.05), 0.0, 0.4, emit=6.0))
+    dress(line, material("line", (1.0, 0.45, 0.05), 0.0, 0.4, emit=6.0, role="accent"))
     line.hide_render = hl != "shear line"
 
-    bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, -1.6))
-    dress(bpy.context.active_object, material("floor", (0.018, 0.02, 0.025), 0.0, 0.45))
     return turner, key, key_pins, drivers, springs, lengths
 
-
-def lights(target):
-    def area(name, loc, energy, size, color=(1, 1, 1)):
-        bpy.ops.object.light_add(type="AREA", location=loc)
-        lt = bpy.context.active_object
-        lt.name = name
-        lt.data.energy = energy
-        lt.data.size = size
-        lt.data.color = color
-        lt.rotation_euler = (target - lt.location).to_track_quat("-Z", "Y").to_euler()
-    area("key", (5, -9, 8), 900, 6)
-    area("rim", (-6, 6, 6), 600, 4, (1.0, 0.82, 0.6))
-    area("fill", (-8, -6, 2), 250, 8, (0.7, 0.8, 1.0))
-    area("softbox", (3, -6, 12), 700, 12, (1.0, 0.97, 0.92))
-    world = bpy.data.worlds.new("studio")
-    world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.02, 0.022, 0.026, 1)
-    bpy.context.scene.world = world
 
 
 def smoothstep(u):
@@ -284,15 +247,13 @@ def main():
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.fps = P["fps"]
-    scene.view_settings.view_transform = "AgX"
-    scene.view_settings.look = "AgX - Medium High Contrast"
     try:
         scene.eevee.taa_render_samples = 32
     except AttributeError:
         pass
     turner, key, key_pins, drivers, springs, lengths = build()
     target = Vector((0.4, 0, 0.9))
-    lights(target)
+    looks.stage(target, floor_z=-1.6)
     bpy.ops.object.camera_add()
     cam = bpy.context.active_object
     cam.data.lens = 35

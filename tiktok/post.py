@@ -46,7 +46,7 @@ def utf16_length(text):
 
 def ai_label(topic, account):
     """Whether TikTok's AI-generated label applies to this video, and why."""
-    from . import imagery
+    from . import imagery, styles
     visuals = sorted({b["visual"]["type"] for b in topic["beats"] if "type" in b["visual"]})
     realistic_ai = bool(topic.get("realistic_ai_imagery", False))
     loop = topic.get("format") == "loop"
@@ -70,7 +70,10 @@ def ai_label(topic, account):
         "rule_source": AI_RULE_URL,
         "help_page_rule": AI_HELP,
         "visuals": {
+            "style": styles.of(topic),
             "drawn_by_code": visuals,
+            # The anime style's characters are drawn in code too (anime.py).
+            "characters_drawn_by_code": list(topic.get("cast", [])),
             "real_imagery": imagery.records(topic, account),
             "ai_generated_pictures": [],
         },

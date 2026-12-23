@@ -1,10 +1,11 @@
 """3D cutaways for the mechanism account, rendered by Blender.
 
 A beat whose visual is {"type": "cutaway3d", "model": "lock", ...} shows a
-studio-lit model on a dark floor with a slow camera push-in. Blender renders
+Blender model with a slow camera push-in, in the look the topic's style
+names (studio or low-poly, tiktok/blender/looks.py). Blender renders
 the beat's frames once, headless, into cache/3d/<hash>/; the hash covers the
 model's script and every setting, so a change re-renders and nothing else
-does. Blender also writes where each part sits on screen in every frame, and
+does, and the two looks cache apart. Blender also writes where each part sits on screen in every frame, and
 the labels are drawn over the picture in 2D, appearing part by part.
 
 spec: model (a script in tiktok/blender/, such as "lock"), push ([camera
@@ -31,23 +32,25 @@ OFFSETS = {"plug": (-200, 220), "housing": (-120, -200), "pins": (-260, -150),
 LABEL_STEP = 1.2
 
 
-def _params(spec, frames):
+def _params(spec, frames, look):
     own = {k: v for k, v in spec.items() if k not in ("type", "labels", "caption")}
-    return {"push": [15.0, 12.0], "tilt_deg": 22, **own, "frames": frames, "fps": FPS,
-            "width": W, "height": H}
+    return {"push": [15.0, 12.0], "tilt_deg": 22, **own, "look": look, "frames": frames,
+            "fps": FPS, "width": W, "height": H}
 
 
-def folder(spec, dur):
+def folder(spec, dur, look="studio"):
     frames = max(1, int(math.ceil(dur * FPS)))
-    p = _params(spec, frames)
+    p = _params(spec, frames, look)
     script = SCRIPTS / f"{p['model']}.py"
-    key = hashlib.sha256(json.dumps(p, sort_keys=True).encode() + script.read_bytes()).hexdigest()
+    # The shared looks module is part of every model's render.
+    code = script.read_bytes() + (SCRIPTS / "looks.py").read_bytes()
+    key = hashlib.sha256(json.dumps(p, sort_keys=True).encode() + code).hexdigest()
     return CACHE / "3d" / key[:16], p, script
 
 
-def ensure(spec, dur):
+def ensure(spec, dur, look="studio"):
     """Render the beat's frames unless the cache already holds them all."""
-    out, p, script = folder(spec, dur)
+    out, p, script = folder(spec, dur, look)
     if (out / "anchors.json").exists():
         return out
     if not BLENDER.exists():
@@ -63,12 +66,12 @@ def ensure(spec, dur):
     return out
 
 
-def prepare(beats, timing):
+def prepare(beats, timing, look="studio"):
     """Render every 3D beat of a topic before its frames are drawn."""
     for i, (s0, s1, o) in enumerate(timing):
         spec = beats[o]["visual"]
         if o == i and spec.get("type") == "cutaway3d":
-            ensure(spec, s1 - s0)
+            ensure(spec, s1 - s0, look)
 
 
 _frames = {}
@@ -80,7 +83,7 @@ def cutaway3d(c, t, dur, spec, ctx):
 
     from .draw import ease, phase
     from .scenes_mechanism import _caption, _tag
-    out = ensure(spec, dur)
+    out = ensure(spec, dur, ctx.get("look", "studio"))
     if out not in _anchors:
         _anchors[out] = json.loads((out / "anchors.json").read_text(encoding="utf-8"))
     k = min(len(_anchors[out]) - 1, max(0, int(t * FPS)))

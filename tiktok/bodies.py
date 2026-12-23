@@ -1,12 +1,13 @@
 """Planets, moons and the Sun. With imagery switched on (see imagery.py) each
 body wears its real surface map, credited on screen; otherwise it is a flat
-stylised drawing with simple shading."""
+stylised drawing with simple shading. With 3D planets switched on as well
+(see planets3d.py), a body with a map is a Blender render of a lit ball."""
 import math
 import random
 
 import skia
 
-from . import imagery
+from . import imagery, planets3d
 from .draw import draw_image, paint, rgb, sprite
 
 STYLE = {
@@ -82,7 +83,9 @@ def draw_body(c: skia.Canvas, body: str, x: float, y: float, r: float,
     box = skia.Rect(x - r, y - r, x + r, y + r)
     c.save()
     c.clipPath(skia.Path.Circle(x, y, r), doAntiAlias=True)
-    if imagery.enabled() and imagery.available(body):
+    if imagery.enabled() and planets3d.enabled() and planets3d.has(body):
+        draw_image(c, planets3d.picture(body, spin), box)
+    elif imagery.enabled() and imagery.available(body):
         draw_image(c, imagery.sphere(body, r, spin), box)
         if body != "sun":
             draw_image(c, _shade(), box)

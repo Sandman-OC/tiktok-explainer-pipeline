@@ -18,7 +18,7 @@ Each video comes with these files:
 | `accounts/space` | Space Explainer (`@your.space.handle`), space shown to scale | Kokoro `af_heart`, American English |
 | `accounts/mechanisms` | Mechanism Explainer (`@your.mechanism.handle`), how everyday machines work | Kokoro `bm_george`, British English |
 
-`account.json` holds the brand name, TikTok handle, the YouTube handle kept for later Shorts uploads, bio, voice, accent colour and standing hashtags. Each topic is one file in `topics/`. `drafts/` holds topics made for later tests, such as loop and 3D versions; `make` renders them the same way, but `pack` packs only `topics/`.
+`account.json` holds the brand name, TikTok handle, the YouTube handle kept for later Shorts uploads, bio, voice, accent colour and standing hashtags. Each topic is one file in `topics/`. `drafts/` holds topics made for later tests, such as loop versions and a sample in each style of the style test; `make` renders them the same way, but `pack` packs only `topics/`.
 
 ## Setup
 
@@ -37,6 +37,7 @@ A topic file lists:
 - `hook`: a title of 3 to 6 words, shown large from the first frame.
 - `search_phrase`: the words people type to find this topic. The caption must start with them, and the first spoken sentence must say them.
 - `format` and `seconds` (loops only): `"format": "loop"` makes a voiceless video `seconds` long, 7 to 10, whose beats carry no text.
+- `style` (optional): the look the video is made in, for the style test in `TEST_PLAN.md`. See Video styles below.
 
 Every video opens on a moving scene, never a still number, and its last frames fade back into its first, so TikTok's replay runs on without a jump.
 
@@ -56,6 +57,23 @@ When a site refuses automated reads, save the page in a browser and cache that c
 ```
 
 Visuals are original drawings. Science topics use to-scale diagrams of the planets and, where a place on Earth helps, a Natural Earth map. On an account whose `account.json` sets `"imagery": true`, the planets wear Solar System Scope's photographic textures over a Milky Way backdrop, and a scene can show a NASA, ESA or Webb photograph. Each video names its imagery and licence on screen under the source line, as CC BY 4.0 requires. Mechanism topics use moving cutaway diagrams of the parts. A mechanism scene of type `cutaway3d` is modelled and rendered in Blender instead, from a script in `tiktok/blender/`. No scene uses AI-generated images.
+
+### Video styles
+
+A topic's `style` field picks its look. `tiktok/styles.py` lists the styles and the rules each one keeps, and `make` refuses a topic that breaks them.
+
+| Style | Account | Look |
+| --- | --- | --- |
+| `2d` (no `style` field) | both | The original drawn diagrams. |
+| `3d-studio` | Mechanism Explainer | Blender cutaways: metal parts under soft studio lights on a dark floor. |
+| `3d-lowpoly` | Mechanism Explainer | The same Blender models with flat-shaded facets, matte pastel colours and one warm sun on a violet floor. |
+| `flat-real-images` | Space Explainer | Drawn to-scale diagrams over real planet maps and space photographs. |
+| `3d-planets` | Space Explainer | The same scenes, but each planet is rendered in Blender as a sunlit ball with a night side, wearing its real map. |
+| `wildcard-anime` | both | The weekly wild card: the topic's scenes play on a screen between two anime characters, who take turns to speak the narration in a speech bubble. |
+
+- Both 3D looks come from the same model scripts. `tiktok/blender/looks.py` holds the materials, shading and lights of each look, so a new model gets both looks. A `3d-studio` or `3d-lowpoly` topic uses only `cutaway3d` scenes and `stat` figure cards, so the two looks are the only difference.
+- For `3d-planets`, Blender renders each planet once through a whole turn, one picture per degree (`tiktok/blender/planet.py`). The pictures are cached in `cache/3d/`, and every science scene draws them in place of the flat disc, still to scale. Saturn's rings stay drawn.
+- A wild card also sets `"wildcard": true`, and the buffer gives it no day of its own (see Posting through Buffer). An anime topic names its two characters in `cast`, left then right. A beat can name its `speaker`; otherwise the two characters take turns, beat by beat. Space Explainer's characters are `jupiter`, `earth`, `saturn`, `mars`, `moon` and `sun`. Mechanism Explainer has `small-gear` and `big-gear`. All of them are original designs drawn in code in `tiktok/anime.py`, not made by an AI tool or traced. Each one's colours and props come from the thing it stands for. They are fully clothed, shown head and shoulders, and only explain the topic.
 
 Sound is made in code (`tiktok/sound.py`): a soft ambient chord bed that dips under the voice, and short ticks, clacks, chimes and whooshes timed to the motion in each scene. Nothing is downloaded, so no track can draw a copyright claim. The bed fits the video's length exactly, so it also replays without a seam.
 
@@ -129,4 +147,4 @@ The fact-check and rules tests need only the standard library. The speech and so
 
 ## AI label
 
-TikTok's Community Guidelines ask creators to label AI-generated or significantly edited content "that shows realistic-looking scenes or people". These videos show drawn diagrams, drawn maps, Blender renders and real space photographs, none made by AI. The narration is a synthetic voice, which TikTok's help page asks to label, so every post switches on TikTok's AI-generated content setting. The voiceless loops keep it on too, so every post is marked the same way. It costs nothing. `ai-label.json` records this for each video, and the upload packs carry it as the AI flag.
+TikTok's Community Guidelines ask creators to label AI-generated or significantly edited content "that shows realistic-looking scenes or people". These videos show drawn diagrams, drawn maps, drawn anime characters, Blender renders and real space photographs, none made by AI. The narration is a synthetic voice, which TikTok's help page asks to label, so every post switches on TikTok's AI-generated content setting. The voiceless loops keep it on too, so every post is marked the same way. It costs nothing. `ai-label.json` records this for each video, with its style and any characters, and the upload packs carry it as the AI flag.
