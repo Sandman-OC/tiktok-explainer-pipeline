@@ -1,0 +1,18 @@
+{
+  "slug": "space",
+  "brand": "Space Explainer",
+  "handle": "@your.space.handle",
+  "youtube_handle": null,
+  "bio": "The universe, drawn to scale. A new space explainer every day.",
+  "kind": "science",
+  "voice": "af_heart",
+  "lang": "en-us",
+  "speed": 1.0,
+  "accent": "#ffd23f",
+  "hashtags": [
+    "#space",
+    "#science",
+    "#solarsystem",
+    "#learnontiktok"
+  ]
+}

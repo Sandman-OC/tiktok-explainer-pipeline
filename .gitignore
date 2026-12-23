@@ -1,0 +1,10 @@
+# Local tools and downloads, recreated by setup.sh
+.venv/
+models/
+data/
+# Cached source pages and rendered output
+cache/
+out/
+# Words that must never appear in a video or caption (kept on this PC only)
+private-words.txt
+__pycache__/

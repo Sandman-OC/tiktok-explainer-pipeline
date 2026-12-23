@@ -1,0 +1,50 @@
+{
+  "id": "04-olympus-mons",
+  "headline": "The volcano that makes Everest look small",
+  "cover_title": "Olympus Mons vs Mount Everest",
+  "credit": "NASA Science, Mars facts",
+  "sources": {
+    "nasa-mars": "https://science.nasa.gov/mars/facts/"
+  },
+  "claims": {
+    "everest": {"source": "nasa-mars", "quote": "Mars is home to the largest volcano in the solar system, Olympus Mons. It dwarfs Earth's highest peak, Mount Everest, which rises 29,029 feet, or 8,848 meters, above the Earth's surface."},
+    "olympus": {"source": "nasa-mars", "quote": "Olympus Mons stands more than 25 miles (that's more than 132,000 feet, or 40 kilometers) tall from base to summit"},
+    "arizona": {"source": "nasa-mars", "quote": "with the base covering an area as large as the state of Arizona"},
+    "valles": {"source": "nasa-mars", "quote": "This Martian canyon, the largest in the solar system, extends about 2,400 miles (3,870 kilometers) in length"},
+    "valles-coast": {"source": "nasa-mars", "quote": "A vast canyon system called Valles Marineris is long enough to stretch from California to New York."},
+    "mars-size": {"source": "nasa-mars", "quote": "With a radius of 2,106 miles (3,390 kilometers), Mars is about half the size of Earth."}
+  },
+  "derived": [
+    {"value": "4.5", "expr": "40000 / 8848", "note": "Olympus Mons, 40 km, over Everest, 8,848 m"}
+  ],
+  "beats": [
+    {"text": "Mount Everest is Earth's highest peak. Now meet the volcano that dwarfs it.", "claims": ["everest"],
+     "visual": {"type": "heights", "top_km": 45, "tick_km": 10,
+                "peaks": [{"name": "Mount Everest", "height_km": 8.848, "width_km": 20, "label": "8,848 m", "color": "#e8e8f0", "color2": "#6d7385"},
+                          {"name": "Olympus Mons", "height_km": 40, "width_km": 46, "label": "40 km", "color": "#e0703a", "color2": "#5a2412"}]}},
+    {"text": "Everest rises 8,848 metres above Earth's surface.", "claims": ["everest"], "visual": {"continue": true}},
+    {"text": "Olympus Mons, on Mars, is the largest volcano in the solar system. It stands more than 40 kilometres tall from base to summit.", "claims": ["everest", "olympus"], "visual": {"continue": true}},
+    {"text": "That's about four and a half Everests, stacked one on top of another.", "claims": ["olympus", "everest"],
+     "visual": {"type": "stat", "body": "mars", "value": "4.5 × Everest", "label": "heights drawn to scale"}},
+    {"text": "Its base alone would cover an area as large as the US state of Arizona.", "claims": ["arizona"],
+     "visual": {"type": "map", "state_lines": ["United States of America"],
+                "camera": [{"at": 0, "lon": -98, "lat": 39, "span": 62}, {"at": 0.8, "lon": -111.5, "lat": 34.3, "span": 26}],
+                "highlight": [{"state": "United States of America/Arizona", "color": "accent", "at": 0.15}],
+                "labels": [{"lon": -111.7, "lat": 34.3, "text": "Arizona", "at": 0.3}]}},
+    {"text": "Mars has a giant canyon too. Valles Marineris runs about 3,870 kilometres.", "claims": ["valles"],
+     "visual": {"type": "stat", "body": "mars", "value": "3,870 km", "label": "the length of Valles Marineris"}},
+    {"text": "That's long enough to stretch from California to New York.", "claims": ["valles-coast"],
+     "visual": {"type": "map", "state_lines": ["United States of America"],
+                "camera": [{"at": 0, "lon": -97, "lat": 39, "span": 60}],
+                "highlight": [{"state": "United States of America/California", "color": "accent", "at": 0.05},
+                              {"state": "United States of America/New York", "color": "accent", "at": 0.1}],
+                "lines": [{"points": [[-119.5, 37.2], [-75.5, 42.9]], "at": 0.15, "dur": 0.5, "color": "gold", "width": 12}]}},
+    {"text": "All of this on a planet about half the size of Earth.", "claims": ["mars-size"],
+     "visual": {"type": "compare", "bodies": [{"body": "earth", "radius_km": 6378, "label": "Earth"}, {"body": "mars", "radius_km": 3390, "label": "Mars"}],
+                "from": 0, "to": 0, "fit": 0.42, "gap_km": 3000}},
+    {"text": "Follow Space Explainer to see the rest of space at its real size.", "kind": "outro", "visual": {"continue": true}}
+  ],
+  "cover": {"beat": 2, "at": 0.95},
+  "caption": "Olympus Mons on Mars stands more than 40 km from base to summit, about four and a half times the height of Mount Everest. Figures from NASA's Mars fact page. Heights drawn to scale.",
+  "hashtags": ["#mars", "#volcano", "#everest"]
+}

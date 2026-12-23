@@ -1,0 +1,18 @@
+{
+  "slug": "mechanisms",
+  "brand": "Mechanism Explainer",
+  "handle": "@your.mechanism.handle",
+  "youtube_handle": null,
+  "bio": "How everyday machines really work, one gear at a time. New explainer daily.",
+  "kind": "mechanism",
+  "voice": "bm_george",
+  "lang": "en-gb",
+  "speed": 1.0,
+  "accent": "#ff9f1c",
+  "hashtags": [
+    "#howitworks",
+    "#engineering",
+    "#mechanism",
+    "#learnontiktok"
+  ]
+}

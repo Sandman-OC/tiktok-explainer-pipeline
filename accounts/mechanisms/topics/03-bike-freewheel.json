@@ -1,0 +1,45 @@
+{
+  "id": "03-bike-freewheel",
+  "headline": "Why your bike clicks when you stop pedalling",
+  "cover_title": "Why bikes click when you coast",
+  "credit": "Wikipedia, Freewheel",
+  "sources": {
+    "wiki-freewheel": "https://en.wikipedia.org/wiki/Freewheel"
+  },
+  "claims": {
+    "def": {"source": "wiki-freewheel", "quote": "A freewheel or overrunning clutch is a device in a transmission that disengages the driveshaft from the driven shaft when the driven shaft rotates faster than the driveshaft."},
+    "bikes": {"source": "wiki-freewheel", "quote": "The condition of a driven shaft spinning faster than its driveshaft exists in most chain-driven bicycles when the rider stops pedaling."},
+    "coast": {"source": "wiki-freewheel", "quote": "Bicycles use freewheels to allow the cyclist to coast without pedaling."},
+    "pawls": {"source": "wiki-freewheel", "quote": "Most bicycle freewheels use an internally step-toothed drum with two or more spring-loaded, hardened steel pawls to transmit the load."},
+    "catch": {"source": "wiki-freewheel", "quote": "the pawl catches against the steeper-sloped edges of the teeth, creating a lock"},
+    "drive": {"source": "wiki-freewheel", "quote": "As the cyclist pedals forward, the cassette spins forward causing the pawl to catch against the steep slope of the teeth and drive the rear wheel in the forward direction."},
+    "slide": {"source": "wiki-freewheel", "quote": "causes the pawl to easily slide up and over the gently sloped edges of the teeth"},
+    "click": {"source": "wiki-freewheel", "quote": "When the cyclist stops pedaling, the ratchet slips as the wheel continues to rotate while the cassette stops, producing the clicking noise."},
+    "two": {"source": "wiki-freewheel", "quote": "simultaneous engagement of more than two pawls is rarely achieved"},
+    "fixed": {"source": "wiki-freewheel", "quote": "In a specialized fixed-gear bicycle (that lacks a freewheel) the rear wheel drives the pedals around."}
+  },
+  "beats": [
+    {"text": "Stop pedalling, and your bike starts clicking. That sound is a tiny ratchet doing its job.", "claims": ["click"],
+     "visual": {"type": "freewheel", "mode": "coast", "speed": 0.25}},
+    {"text": "It's called a freewheel. It disconnects the drive whenever the wheel spins faster than the pedals, so you can coast without pedalling.", "claims": ["def", "bikes", "coast"],
+     "visual": {"continue": true}},
+    {"text": "Inside is a drum with teeth around its inner edge, and two or more spring-loaded, hardened steel pawls.", "claims": ["pawls"],
+     "visual": {"type": "freewheel", "mode": "still", "labels": ["ratchet ring", "pawls"], "highlight": "pawls", "caption": " "}},
+    {"text": "Each tooth has a gentle slope on one side, and a steep edge on the other.", "claims": ["slide", "catch"],
+     "visual": {"type": "freewheel", "mode": "still", "labels": ["ratchet ring"], "highlight": "ratchet ring", "caption": " "}},
+    {"text": "Pedal forward, and the pawls catch against the steep edges. That locks everything together, and drives the rear wheel forward.", "claims": ["catch", "drive"],
+     "visual": {"type": "freewheel", "mode": "drive", "speed": 0.2, "labels": ["carrier"]}},
+    {"text": "Stop pedalling, and the wheel keeps turning while the pawls stop. Now they slide up and over the gentle slopes, one tooth after another.", "claims": ["click", "slide"],
+     "visual": {"type": "freewheel", "mode": "coast", "speed": 0.15}},
+    {"text": "And every time a pawl drops off a tooth, you hear it. That's the click.", "claims": ["click"],
+     "visual": {"type": "freewheel", "mode": "coast", "speed": 0.3, "clicks": true}},
+    {"text": "Even with several pawls, more than two rarely catch at the same time.", "claims": ["two"],
+     "visual": {"type": "freewheel", "mode": "drive", "speed": 0.15, "highlight": "pawls", "caption": " "}},
+    {"text": "A fixed-gear bike has no freewheel at all. Its rear wheel drives the pedals around.", "claims": ["fixed"],
+     "visual": {"type": "freewheel", "mode": "drive", "speed": 0.3, "caption": "no freewheel: always locked"}},
+    {"text": "Follow Mechanism Explainer for more machines, taken apart one moving part at a time.", "kind": "outro", "visual": {"continue": true}}
+  ],
+  "cover": {"beat": 6, "at": 0.5},
+  "caption": "The click you hear when you coast is the freewheel's pawls sliding over its ratchet teeth. Facts from Wikipedia's article on the freewheel. Diagram drawn by us.",
+  "hashtags": ["#bike", "#cycling", "#bikemechanic"]
+}

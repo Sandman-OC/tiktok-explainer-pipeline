@@ -1,0 +1,199 @@
+{
+  "id": "02-earths-to-moon",
+  "headline": "How far away is the Moon, really?",
+  "cover_title": "30 Earths fit between us and the Moon",
+  "credit": "NASA Science, Moon and Earth facts",
+  "sources": {
+    "nasa-moon": "https://science.nasa.gov/moon/facts/",
+    "nasa-earth": "https://science.nasa.gov/earth/facts/"
+  },
+  "claims": {
+    "moon-distance": {
+      "source": "nasa-moon",
+      "quote": "The Moon is an average of 238,855 miles (384,400 kilometers) away. That means 30 Earth-sized planets could fit in between Earth and the Moon."
+    },
+    "earth-diameter": {
+      "source": "nasa-earth",
+      "quote": "With an equatorial diameter of 7,926 miles (12,756 kilometers), Earth is the biggest of the terrestrial planets"
+    },
+    "moon-width": {
+      "source": "nasa-moon",
+      "quote": "With a radius of about 1,080 miles (1,740 kilometers), the Moon is less than a third of the width of Earth."
+    },
+    "moon-bean": {
+      "source": "nasa-moon",
+      "quote": "If Earth were the size of a nickel, the Moon would be about as big as a coffee bean."
+    },
+    "moon-drift": {
+      "source": "nasa-moon",
+      "quote": "The Moon is slowly moving away from Earth, getting about an inch farther away each year."
+    },
+    "one-side": {
+      "source": "nasa-moon",
+      "quote": "The Earth and Moon are tidally locked. Their rotations are so in sync we only see one side of the Moon."
+    },
+    "gravity": {
+      "source": "nasa-moon",
+      "quote": "the gravity on the surface of the Moon is one-sixth of Earth's, which is why in footage of moonwalks, astronauts appear to almost bounce across the surface"
+    },
+    "temps": {
+      "source": "nasa-moon",
+      "quote": "The temperature on the Moon reaches about 260 degrees Fahrenheit (127 degrees Celsius) when in full Sun, but in darkness, the temperatures plummet to about -280 degrees Fahrenheit (-173 degrees Celsius)."
+    }
+  },
+  "beats": [
+    {
+      "text": "How far away is the Moon, really? Let's measure it in Earths.",
+      "claims": [
+        "moon-distance"
+      ],
+      "visual": {
+        "type": "line_up",
+        "distance_km": 384400,
+        "earth_km": 12756,
+        "moon_km": 3480,
+        "count": 30,
+        "count_label": "Earths in the gap",
+        "distance_label": "384,400 km"
+      }
+    },
+    {
+      "text": "On average, the Moon is 384,400 kilometres from Earth.",
+      "claims": [
+        "moon-distance"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "Earth is 12,756 kilometres wide. So let's line up Earths in the gap and count them.",
+      "claims": [
+        "earth-diameter"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "It takes 30 Earth-sized planets to fill the space between us and the Moon.",
+      "claims": [
+        "moon-distance"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "And the Moon itself is less than a third as wide as Earth.",
+      "claims": [
+        "moon-width"
+      ],
+      "visual": {
+        "type": "compare",
+        "bodies": [
+          {
+            "body": "earth",
+            "radius_km": 6378,
+            "label": "Earth"
+          },
+          {
+            "body": "moon",
+            "radius_km": 1740,
+            "label": "Moon"
+          }
+        ],
+        "from": 0,
+        "to": 0,
+        "fit": 0.45,
+        "gap_km": 3000
+      }
+    },
+    {
+      "text": "If Earth were a nickel, the Moon would be about the size of a coffee bean.",
+      "claims": [
+        "moon-bean"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "The gap is growing, too. The Moon drifts about an inch farther from Earth every year.",
+      "claims": [
+        "moon-drift"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "moon",
+        "value": "An inch a year",
+        "label": "the Moon is moving away"
+      }
+    },
+    {
+      "text": "And because the Earth and Moon are tidally locked, we only ever see one side of it.",
+      "claims": [
+        "one-side"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "moon",
+        "value": "One side",
+        "label": "is all we ever see from Earth"
+      }
+    },
+    {
+      "text": "Stand on it, and gravity is only one-sixth of Earth's. That's why astronauts seem to bounce across the surface.",
+      "claims": [
+        "gravity"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "moon",
+        "value": "one-sixth",
+        "label": "of Earth's gravity on the Moon"
+      }
+    },
+    {
+      "text": "The surface reaches about 127 degrees Celsius in full Sun,",
+      "claims": [
+        "temps"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "moon",
+        "value": "127°C",
+        "label": "in full Sun"
+      }
+    },
+    {
+      "text": "then plummets to about minus 173 degrees in darkness.",
+      "claims": [
+        "temps"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "moon",
+        "value": "-173°C",
+        "label": "in darkness"
+      }
+    },
+    {
+      "text": "Follow Space Explainer to see the rest of space at its real size.",
+      "kind": "outro",
+      "visual": {
+        "continue": true
+      }
+    }
+  ],
+  "cover": {
+    "beat": 0,
+    "at": 0.99
+  },
+  "caption": "The Moon is on average 384,400 km away: room for 30 Earths in between. Figures from NASA's Moon and Earth fact pages. The line-up is drawn to scale.",
+  "hashtags": [
+    "#moon",
+    "#earth",
+    "#astronomy"
+  ]
+}

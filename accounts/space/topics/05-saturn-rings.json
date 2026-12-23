@@ -1,0 +1,193 @@
+{
+  "id": "05-saturn-rings",
+  "headline": "Saturn's rings: huge, and astonishingly thin",
+  "cover_title": "282,000 km out, about 10 m thick",
+  "credit": "NASA Science, Saturn facts",
+  "sources": {
+    "nasa-saturn": "https://science.nasa.gov/saturn/facts/"
+  },
+  "claims": {
+    "rings": {
+      "source": "nasa-saturn",
+      "quote": "Saturn's ring system extends up to 175,000 miles (282,000 kilometers) from the planet, yet the vertical height is typically about 30 feet (10 meters) in the main rings."
+    },
+    "width": {
+      "source": "nasa-saturn",
+      "quote": "Saturn is 9 times wider than Earth. If Earth were the size of a nickel, Saturn would be about as big as a volleyball."
+    },
+    "float": {
+      "source": "nasa-saturn",
+      "quote": "Saturn is the only planet in our solar system with an average density that is less than water. The giant gas planet could float in a bathtub if such a colossal thing existed."
+    },
+    "chunks": {
+      "source": "nasa-saturn",
+      "quote": "They are made of billions of small chunks of ice and rock coated with other materials such as dust. The ring particles mostly range from tiny, dust-sized icy grains to chunks as big as a house."
+    },
+    "day": {
+      "source": "nasa-saturn",
+      "quote": "One day on Saturn takes only 10.7 hours"
+    },
+    "winds": {
+      "source": "nasa-saturn",
+      "quote": "Winds in the upper atmosphere reach 1,600 feet per second (500 meters per second) in the equatorial region. In contrast, the strongest hurricane-force winds on Earth top out at about 360 feet per second (110 meters per second)."
+    }
+  },
+  "derived": [
+    {
+      "value": "28",
+      "expr": "282000 * 1000 / 10 / 1000000",
+      "note": "millions: 282,000 km out over 10 m thick"
+    }
+  ],
+  "beats": [
+    {
+      "text": "Saturn's rings are enormous, and astonishingly thin.",
+      "claims": [
+        "rings"
+      ],
+      "visual": {
+        "type": "rings",
+        "tilt_from": 0.42,
+        "tilt_to": 0.0,
+        "width_label": "up to 282,000 km out",
+        "thick_label": "about 10 m thick"
+      }
+    },
+    {
+      "text": "The ring system reaches out up to 282,000 kilometres from the planet.",
+      "claims": [
+        "rings"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "But the main rings are typically only about 10 metres thick.",
+      "claims": [
+        "rings"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "So they reach more than 28 million times farther out than they are thick.",
+      "claims": [
+        "rings"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "saturn",
+        "value": "28 million ×",
+        "label": "farther out than they are thick"
+      }
+    },
+    {
+      "text": "And they aren't solid. They are billions of chunks of ice and rock, from tiny grains of dust to pieces as big as a house.",
+      "claims": [
+        "chunks"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "saturn",
+        "value": "ice + rock",
+        "label": "from dust grains to house-sized chunks"
+      }
+    },
+    {
+      "text": "Saturn itself is 9 times wider than Earth.",
+      "claims": [
+        "width"
+      ],
+      "visual": {
+        "type": "compare",
+        "bodies": [
+          {
+            "body": "earth",
+            "radius_km": 6378,
+            "label": "Earth"
+          },
+          {
+            "body": "saturn",
+            "radius_km": 60250,
+            "label": "Saturn"
+          }
+        ],
+        "from": 0,
+        "to": 1,
+        "fit": 0.3,
+        "gap_km": 90000
+      }
+    },
+    {
+      "text": "If Earth were a nickel, Saturn would be about the size of a volleyball.",
+      "claims": [
+        "width"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "Yet Saturn is the only planet whose average density is less than water.",
+      "claims": [
+        "float"
+      ],
+      "visual": {
+        "type": "float_tub",
+        "label": "less dense than water"
+      }
+    },
+    {
+      "text": "Find a bathtub big enough, and it would float.",
+      "claims": [
+        "float"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "It spins fast, too. One day on Saturn takes only 10.7 hours.",
+      "claims": [
+        "day"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "saturn",
+        "value": "10.7 hours",
+        "label": "for one turn of Saturn"
+      }
+    },
+    {
+      "text": "And its winds reach 500 metres per second. Earth's strongest hurricanes top out at about 110.",
+      "claims": [
+        "winds"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "saturn",
+        "value": "500 m/s",
+        "label": "winds near Saturn's equator"
+      }
+    },
+    {
+      "text": "Follow Space Explainer to see the rest of space at its real size.",
+      "kind": "outro",
+      "visual": {
+        "continue": true
+      }
+    }
+  ],
+  "cover": {
+    "beat": 0,
+    "at": 0.25
+  },
+  "caption": "Saturn's rings reach up to 282,000 km from the planet but the main rings are typically about 10 m thick. Figures from NASA's Saturn fact page.",
+  "hashtags": [
+    "#saturn",
+    "#planets",
+    "#astronomy"
+  ]
+}

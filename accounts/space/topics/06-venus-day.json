@@ -1,0 +1,170 @@
+{
+  "id": "06-venus-day",
+  "headline": "On Venus, a day is longer than a year",
+  "cover_title": "A day on Venus outlasts its year",
+  "credit": "NASA Science, Venus facts",
+  "sources": {
+    "nasa-venus": "https://science.nasa.gov/venus/facts/"
+  },
+  "claims": {
+    "day": {
+      "source": "nasa-venus",
+      "quote": "your \"day\" would be 243 Earth days long - longer even than a Venus year (one trip around the Sun), which takes only 225 Earth days."
+    },
+    "sunrise": {
+      "source": "nasa-venus",
+      "quote": "because of the planet's extremely slow rotation, sunrise to sunset would take 117 Earth days. And by the way, the Sun would rise in the west and set in the east, because Venus spins backward compared to Earth."
+    },
+    "hottest": {
+      "source": "nasa-venus",
+      "quote": "making it the hottest planet in our solar system with surface temperatures hot enough to melt lead - about 872 degrees Fahrenheit (467 Celsius)."
+    },
+    "pressure": {
+      "source": "nasa-venus",
+      "quote": "The atmospheric pressure at the surface measures a crushing 93 times what it is at sea level on Earth."
+    },
+    "underwater": {
+      "source": "nasa-venus",
+      "quote": "atmospheric pressure at the surface squeezes with the same force as being more than 3,000 feet underwater on Earth (930 meters)"
+    },
+    "acid": {
+      "source": "nasa-venus",
+      "quote": "with dense clouds composed of sulfuric acid"
+    }
+  },
+  "beats": [
+    {
+      "text": "On Venus, a single day lasts longer than a whole year.",
+      "claims": [
+        "day"
+      ],
+      "visual": {
+        "type": "orbit",
+        "body": "venus",
+        "year_days": 225,
+        "day_days": 243,
+        "retro": true,
+        "days": 225,
+        "note": "red line: one point on Venus as it turns"
+      }
+    },
+    {
+      "text": "Venus takes 225 Earth days to go once around the Sun.",
+      "claims": [
+        "day"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "But it turns so slowly that its day lasts 243 Earth days.",
+      "claims": [
+        "day"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "Watch the red line. When Venus finishes its year, it still hasn't finished one turn.",
+      "claims": [
+        "day"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "It also spins backward compared to Earth, so the Sun rises in the west and sets in the east.",
+      "claims": [
+        "sunrise"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "venus",
+        "spin_rate": -0.4,
+        "value": "Sunrise: west",
+        "label": "Venus spins backward"
+      }
+    },
+    {
+      "text": "And from sunrise to sunset takes 117 Earth days.",
+      "claims": [
+        "sunrise"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "venus",
+        "spin_rate": -0.4,
+        "value": "117 days",
+        "label": "from sunrise to sunset"
+      }
+    },
+    {
+      "text": "Not that you'd enjoy the view. At about 467 degrees Celsius, Venus is the hottest planet in our solar system.",
+      "claims": [
+        "hottest"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "venus",
+        "value": "467 °C",
+        "label": "the hottest planet"
+      }
+    },
+    {
+      "text": "The air pressure at the surface is a crushing 93 times what it is at sea level on Earth,",
+      "claims": [
+        "pressure"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "venus",
+        "value": "93×",
+        "label": "Earth's air pressure at sea level"
+      }
+    },
+    {
+      "text": "the same as being more than 930 metres underwater.",
+      "claims": [
+        "underwater"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "venus",
+        "value": "930 m",
+        "label": "underwater on Earth feels the same"
+      }
+    },
+    {
+      "text": "And the dense clouds overhead are made of sulfuric acid.",
+      "claims": [
+        "acid"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "venus",
+        "value": "acid",
+        "label": "its dense clouds are sulfuric acid"
+      }
+    },
+    {
+      "text": "Follow Space Explainer to see the rest of space at its real size.",
+      "kind": "outro",
+      "visual": {
+        "continue": true
+      }
+    }
+  ],
+  "cover": {
+    "beat": 0,
+    "at": 0.9
+  },
+  "caption": "Venus takes 225 Earth days to orbit the Sun but 243 Earth days to turn once, so its day is longer than its year. Figures from NASA's Venus fact page.",
+  "hashtags": [
+    "#venus",
+    "#planets",
+    "#astronomy"
+  ]
+}

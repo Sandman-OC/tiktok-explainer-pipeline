@@ -1,0 +1,204 @@
+{
+  "id": "07-uranus-tilt",
+  "headline": "The planet that rolls around the Sun",
+  "cover_title": "Uranus spins on its side",
+  "credit": "NASA Science, Uranus and Venus facts",
+  "sources": {
+    "nasa-uranus": "https://science.nasa.gov/uranus/facts/",
+    "nasa-venus": "https://science.nasa.gov/venus/facts/"
+  },
+  "claims": {
+    "rolling": {
+      "source": "nasa-uranus",
+      "quote": "This unique tilt makes Uranus appear to spin sideways, orbiting the Sun like a rolling ball."
+    },
+    "earth-tilt": {
+      "source": "nasa-venus",
+      "quote": "On Earth, with its spin axis tilted by about 23 degrees"
+    },
+    "tilt": {
+      "source": "nasa-uranus",
+      "quote": "Uranus is the only planet whose equator is nearly at a right angle to its orbit, with a tilt of 97.77 degrees. This may be the result of a collision with an Earth-sized object long ago."
+    },
+    "size": {
+      "source": "nasa-uranus",
+      "quote": "Uranus is four times wider than Earth."
+    },
+    "year": {
+      "source": "nasa-uranus",
+      "quote": "Uranus makes a complete orbit around the Sun (a year in Uranian time) in about 84 Earth years (30,687 Earth days)."
+    },
+    "seasons": {
+      "source": "nasa-uranus",
+      "quote": "This unique tilt causes Uranus to have the most extreme seasons in the solar system. For nearly a quarter of each Uranian year, the Sun shines directly over each pole, plunging the other half of the planet into a 21-year-long, dark winter."
+    },
+    "found": {
+      "source": "nasa-uranus",
+      "quote": "It was discovered in 1781 by astronomer William Herschel, although he originally thought it was either a comet or a star."
+    },
+    "colour": {
+      "source": "nasa-uranus",
+      "quote": "Uranus gets its blue-green color from methane gas in the atmosphere."
+    },
+    "cold": {
+      "source": "nasa-uranus",
+      "quote": "with a minimum temperature of 49K (-224.2 degrees Celsius) makes it even colder than Neptune in some places"
+    }
+  },
+  "beats": [
+    {
+      "text": "One planet goes around the Sun like a rolling ball.",
+      "claims": [
+        "rolling"
+      ],
+      "visual": {
+        "type": "tilt",
+        "bodies": [
+          {
+            "body": "earth",
+            "tilt_deg": 23,
+            "label": "Earth",
+            "tilt_label": "23°"
+          },
+          {
+            "body": "uranus",
+            "tilt_deg": 97.77,
+            "label": "Uranus",
+            "tilt_label": "97.77°"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Earth's spin axis is tilted by about 23 degrees.",
+      "claims": [
+        "earth-tilt"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "Uranus is tilted by 97.77 degrees. Its equator is nearly at a right angle to its orbit.",
+      "claims": [
+        "tilt"
+      ],
+      "visual": {
+        "continue": true
+      }
+    },
+    {
+      "text": "That may be the result of a collision with an Earth-sized object long ago.",
+      "claims": [
+        "tilt"
+      ],
+      "visual": {
+        "type": "compare",
+        "bodies": [
+          {
+            "body": "earth",
+            "radius_km": 6378,
+            "label": "Earth"
+          },
+          {
+            "body": "uranus",
+            "radius_km": 25559,
+            "label": "Uranus"
+          }
+        ],
+        "from": 0,
+        "to": 1,
+        "fit": 0.5,
+        "gap_km": 9000
+      }
+    },
+    {
+      "text": "Uranus is four times wider than Earth, and one trip around the Sun takes about 84 Earth years.",
+      "claims": [
+        "size",
+        "year"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "uranus",
+        "value": "84 years",
+        "label": "for one trip around the Sun"
+      }
+    },
+    {
+      "text": "Because of the tilt, for nearly a quarter of each year the Sun shines straight down on one pole.",
+      "claims": [
+        "seasons"
+      ],
+      "visual": {
+        "type": "seasons",
+        "label": "the pole facing the Sun gets constant daylight"
+      }
+    },
+    {
+      "text": "The other half of the planet sits in a dark winter that lasts 21 years.",
+      "claims": [
+        "seasons"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "uranus",
+        "value": "21 years",
+        "label": "of dark winter"
+      }
+    },
+    {
+      "text": "Its atmosphere gets as cold as minus 224 degrees Celsius, colder than Neptune in some places.",
+      "claims": [
+        "cold"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "uranus",
+        "value": "-224°C",
+        "label": "its coldest air"
+      }
+    },
+    {
+      "text": "Uranus was discovered in 1781 by William Herschel, who first thought it was a comet or a star.",
+      "claims": [
+        "found"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "uranus",
+        "value": "1781",
+        "label": "the year Uranus was discovered"
+      }
+    },
+    {
+      "text": "Its blue-green colour comes from methane gas in its atmosphere.",
+      "claims": [
+        "colour"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "uranus",
+        "value": "methane",
+        "label": "gives Uranus its blue-green colour"
+      }
+    },
+    {
+      "text": "Follow Space Explainer to see the rest of space at its real size.",
+      "kind": "outro",
+      "visual": {
+        "continue": true
+      }
+    }
+  ],
+  "cover": {
+    "beat": 0,
+    "at": 0.95
+  },
+  "caption": "Uranus is tilted by 97.77 degrees, so it orbits the Sun like a rolling ball, and each pole gets a 21-year dark winter. Figures from NASA's Uranus fact page.",
+  "hashtags": [
+    "#uranus",
+    "#planets",
+    "#astronomy"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "06-differential",
+  "headline": "How a car's wheels turn at different speeds",
+  "cover_title": "The gear that lets cars turn corners",
+  "credit": "Wikipedia, Differential",
+  "sources": {
+    "wiki-diff": "https://en.wikipedia.org/wiki/Differential_(mechanical_device)"
+  },
+  "claims": {
+    "use": {"source": "wiki-diff", "quote": "A common use of differentials is in motor vehicles, to allow the wheels at each end of a drive axle to rotate at different speeds while cornering."},
+    "corner": {"source": "wiki-diff", "quote": "During cornering, the outer wheels of a vehicle must travel farther than the inner wheels (since they are on a larger radius)."},
+    "connected": {"source": "wiki-diff", "quote": "however it becomes more difficult for the drive wheels, since both wheels are connected to the engine"},
+    "def": {"source": "wiki-diff", "quote": "A differential is a gear train with three drive shafts that has the property that the rotational speed of one shaft is the average of the speeds of the others."},
+    "straight": {"source": "wiki-diff", "quote": "When the resistance from both wheels is the same, the planet gear (green) doesn't rotate on its axis"},
+    "same": {"source": "wiki-diff", "quote": "resulting in the car's wheels also rotating at the same speed"},
+    "turn": {"source": "wiki-diff", "quote": "The left sun gear (red) provides more resistance than the right sun gear (yellow), which causes the planet gear (green) to rotate anti-clockwise. This produces slower rotation in the left sun gear and faster rotation in the right sun gear, resulting in the car's right wheel turning faster (and thus travelling farther) than the left wheel."},
+    "karts": {"source": "wiki-diff", "quote": "Some vehicles (for example go-karts and trams) use axles without a differential, thus relying on wheel slip when cornering."},
+    "clock": {"source": "wiki-diff", "quote": "The first proven use of a differential was by Joseph Williamson in a clock in 1720"}
+  },
+  "beats": [
+    {"text": "When a car turns a corner, its two driven wheels have to spin at different speeds. Here's the gear that makes that possible.", "claims": ["use"],
+     "visual": {"type": "corner"}},
+    {"text": "On a bend, the outer wheels travel farther than the inner ones, because they're on a larger radius.", "claims": ["corner"],
+     "visual": {"continue": true}},
+    {"text": "But both driven wheels are connected to the engine. So how can one of them go faster?", "claims": ["connected"],
+     "visual": {"type": "differential", "left": 1, "right": 1}},
+    {"text": "The answer is a differential: a set of gears with three shafts, where the speed of one is always the average of the other two.", "claims": ["def"],
+     "visual": {"type": "differential", "left": 1, "right": 1, "highlight": "carrier"}},
+    {"text": "Going straight, both wheels push back equally. The small planet gear in the middle doesn't spin on its axis, so both wheels turn at the same speed.", "claims": ["straight", "same"],
+     "visual": {"type": "differential", "left": 1, "right": 1, "labels": ["spider gear"], "highlight": "spider gear"}},
+    {"text": "In a turn, one wheel resists more. Now the planet gear spins, slowing that wheel down and speeding the other one up.", "claims": ["turn"],
+     "visual": {"type": "differential", "left": 0.6, "right": 1.4, "highlight": "spider gear"}},
+    {"text": "However the split changes, the two wheel speeds always average out to the speed of the gear carrier.", "claims": ["def"],
+     "visual": {"type": "differential", "left": 0.3, "right": 1.7}},
+    {"text": "Some vehicles, like go-karts and trams, skip the differential, and rely on their wheels slipping in corners.", "claims": ["karts"],
+     "visual": {"type": "corner"}},
+    {"text": "The first proven use of a differential wasn't in a vehicle at all. It was in a clock, made by Joseph Williamson in 1720.", "claims": ["clock"],
+     "visual": {"type": "stat", "value": "1720", "label": "the first proven differential, in a clock"}},
+    {"text": "Follow Mechanism Explainer for more machines, taken apart one moving part at a time.", "kind": "outro", "visual": {"continue": true}}
+  ],
+  "cover": {"beat": 6, "at": 0.8},
+  "caption": "A differential lets a car's driven wheels turn at different speeds in a corner, while their average always matches the engine's drive. Facts from Wikipedia's article on the differential. Diagram drawn by us as racks and a gear.",
+  "hashtags": ["#cars", "#gears", "#carmechanic"]
+}

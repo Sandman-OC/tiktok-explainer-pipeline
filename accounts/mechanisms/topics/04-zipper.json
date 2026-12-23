@@ -1,0 +1,45 @@
+{
+  "id": "04-zipper",
+  "headline": "How a zipper actually locks",
+  "cover_title": "What really holds a zipper shut",
+  "credit": "Wikipedia, Zipper",
+  "sources": {
+    "wiki-zipper": "https://en.wikipedia.org/wiki/Zipper"
+  },
+  "claims": {
+    "desc": {"source": "wiki-zipper", "quote": "A zipper consists of a slider mounted on two rows of metal or plastic teeth that are designed to interlock, and thereby join the material to which the rows are attached."},
+    "y": {"source": "wiki-zipper", "quote": "The slider, usually operated by hand, contains a Y-shaped channel that, by moving along the rows of teeth, meshes or separates them, depending on the direction of the slider's movement."},
+    "alternate": {"source": "wiki-zipper", "quote": "the members on one stringer alternate with those on the other"},
+    "nest": {"source": "wiki-zipper", "quote": "the outside of one member nests within the recess of an adjoining member when in locked relation"},
+    "forces": {"source": "wiki-zipper", "quote": "The zipper teeth are shaped and sized so that the forces which act on the zipper when the garment it is sewn on is worn cannot unlock the teeth."},
+    "one-by-one": {"source": "wiki-zipper", "quote": "The slider constrains the teeth positions, moves them along a given path, and acts on the teeth one-by-one in its \"Y-shaped channel\", and so, can reversibly lock and unlock them."},
+    "sundback": {"source": "wiki-zipper", "quote": "the following mechanism of the zipper improved by Gideon Sundback in 1917 is explained"},
+    "name": {"source": "wiki-zipper", "quote": "The zipper gets its name from a brand of rubber boots (or galoshes) it was used on in 1923. The galoshes could be fastened with a single zip of the hand"},
+    "ykk": {"source": "wiki-zipper", "quote": "Japanese manufacturer YKK grew to become the industry giant by the 1980s. YKK held 45 percent of world market share"}
+  },
+  "beats": [
+    {"text": "A zipper holds a jacket shut with nothing but two rows of tiny teeth and one small slider. Here's the trick.", "claims": ["desc"],
+     "visual": {"type": "zipper", "from": 0.0, "to": 0.7}},
+    {"text": "The teeth, metal or plastic, are designed to interlock. The slider runs along them.", "claims": ["desc"],
+     "visual": {"type": "zipper", "from": 0.7, "to": 0.4, "labels": ["teeth", "slider"], "highlight": "teeth"}},
+    {"text": "Inside the slider is a Y-shaped channel. Pull it one way, and the channel meshes the rows together. Pull it the other way, and it separates them.", "claims": ["y"],
+     "visual": {"type": "zipper", "from": 0.2, "to": 0.85, "cutaway": true, "labels": ["Y channel"]}},
+    {"text": "The teeth on one side alternate with those on the other, so each one slots in between two of its neighbours.", "claims": ["alternate"],
+     "visual": {"type": "zipper", "from": 0.5, "to": 0.62, "zoom": 1.6, "highlight": "teeth"}},
+    {"text": "And each tooth is shaped like a little cup, so the outside of one nests inside the hollow of the next.", "claims": ["nest"],
+     "visual": {"type": "zipper", "from": 0.62, "to": 0.7, "zoom": 1.9}},
+    {"text": "Once locked, the teeth are shaped so the everyday pulls on a garment you're wearing can't unlock them. Only the slider can, working on the teeth one by one.", "claims": ["forces", "one-by-one"],
+     "visual": {"type": "zipper", "from": 0.8, "to": 0.1, "cutaway": true, "labels": ["slider"]}},
+    {"text": "This design was improved by Gideon Sundback in 1917.", "claims": ["sundback"],
+     "visual": {"type": "stat", "value": "1917", "label": "Gideon Sundback's improved zipper"}},
+    {"text": "The name came from rubber boots it was used on in 1923, which could be fastened with a single zip of the hand.", "claims": ["name"],
+     "visual": {"type": "stat", "value": "1923", "label": "the name comes from rubber boots"}},
+    {"text": "By the 1980s, one Japanese maker, YKK, held 45 percent of the world market.", "claims": ["ykk"],
+     "visual": {"type": "stat", "value": "45%", "label": "YKK's share of the world zipper market by the 1980s"}},
+    {"text": "Follow Mechanism Explainer for more machines, taken apart one moving part at a time.", "kind": "outro",
+     "visual": {"type": "zipper", "from": 0.0, "to": 1.0}}
+  ],
+  "cover": {"beat": 3, "at": 0.6},
+  "caption": "A zipper's slider has a Y-shaped channel that meshes the two rows of cup-shaped teeth, one tooth at a time. Facts from Wikipedia's article on the zipper. Diagram drawn by us.",
+  "hashtags": ["#zipper", "#design", "#everydaythings"]
+}
