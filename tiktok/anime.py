@@ -2,11 +2,11 @@
 scenes play on a screen between two characters, one per side, who take
 turns to speak the narration in a speech bubble.
 
-Every character is drawn here from curves: head-and-shoulders portraits in
-jackets, cel-shaded with dark outlines. No AI image tool or traced art made
-them. Each one's colours and props come from the thing it stands for, such
-as Jupiter's bands and red spot or a brass gear hair clip. They are fully
-clothed, stay head-and-shoulders and only explain the topic.
+Every character is drawn here from curves: cute chibis with big heads,
+big sparkly eyes and small bodies in hoodies, cel-shaded with dark outlines.
+No AI image tool or traced art made them. Each one's colours and props come
+from the thing it stands for, such as Jupiter's bands and red spot or a
+brass gear hair clip. They are fully clothed and only explain the topic.
 
 A topic names its two characters in "cast" (left, then right), and a beat
 may name its speaker; otherwise the two take turns, beat by beat.
@@ -88,7 +88,7 @@ def sparkle(c, x, y, r, a, color="#ffffff"):
 
 
 # ---------------------------------------------------------------- characters
-# All four designs are original: colours and props come from the object each
+# Every design is original: colours and props come from the object each
 # one stands for (Jupiter's bands and red spot, Earth's oceans and clouds,
 # a brass gear clip, steel glasses and a gear badge).
 CAST = {
@@ -136,156 +136,196 @@ def bangs(tips, valley, side=1.12, side_y=-0.32, top=-2.0):
     return p
 
 
+# Chibi proportions: the head is about as tall as the whole body below it,
+# with wide-set, oversized eyes low on the face and a small mouth. Head parts
+# are drawn in face units (1 = half the face width at the eyes, before HEAD).
+HEAD = (1.3, 1.1)          # how much wider and taller the hair and face are than face units
+
+
 def face_path():
+    """A soft, round chibi face: full cheeks and a small rounded chin."""
     p = skia.Path()
-    p.moveTo(-1.0, -0.55)
-    p.cubicTo(-1.02, 0.05, -0.92, 0.45, -0.6, 0.8)
-    p.cubicTo(-0.4, 1.0, -0.15, 1.12, 0.0, 1.18)
-    p.cubicTo(0.15, 1.12, 0.4, 1.0, 0.6, 0.8)
-    p.cubicTo(0.92, 0.45, 1.02, 0.05, 1.0, -0.55)
-    p.cubicTo(0.9, -1.2, -0.9, -1.2, -1.0, -0.55)
+    p.moveTo(-1.0, -0.6)
+    p.cubicTo(-1.06, 0.2, -0.95, 0.62, -0.62, 0.86)
+    p.cubicTo(-0.38, 1.02, -0.16, 1.06, 0.0, 1.06)
+    p.cubicTo(0.16, 1.06, 0.38, 1.02, 0.62, 0.86)
+    p.cubicTo(0.95, 0.62, 1.06, 0.2, 1.0, -0.6)
+    p.cubicTo(0.9, -1.25, -0.9, -1.25, -1.0, -0.6)
     p.close()
     return p
 
 
-def body_path():
+def body_path(male):
+    """A small rounded hoodie (with a short skirt flare for the girls), neck to hem."""
     p = skia.Path()
-    p.moveTo(-0.45, 1.45)
-    p.cubicTo(-1.2, 1.5, -1.95, 1.75, -2.15, 2.6)
-    p.lineTo(-2.45, 7.2)
-    p.lineTo(2.45, 7.2)
-    p.lineTo(2.15, 2.6)
-    p.cubicTo(1.95, 1.75, 1.2, 1.5, 0.45, 1.45)
+    p.moveTo(-0.42, 1.08)
+    p.cubicTo(-0.75, 1.12, -0.9, 1.3, -0.92, 1.6)
+    if male:
+        p.lineTo(-0.9, 2.42)
+        p.quadTo(0.0, 2.5, 0.9, 2.42)
+    else:
+        p.lineTo(-1.12, 2.5)
+        p.quadTo(0.0, 2.62, 1.12, 2.5)
+    p.lineTo(0.92, 1.6)
+    p.cubicTo(0.9, 1.3, 0.75, 1.12, 0.42, 1.08)
     p.close()
     return p
 
 
-def eye(c, cd, ex, ey, d, openness, ow):
-    """d = -1 for the character's right eye (left of screen), +1 for the other."""
-    ew = 0.27
-    eh = (0.2 if cd["male"] else 0.29)
+def eye(c, cd, ex, ey, d, openness, ow, t):
+    """A big sparkly chibi eye; d = -1 for the eye on the left of the screen."""
+    ew = 0.3
+    eh = 0.36 if cd["male"] else 0.42
     if openness < 0.25:
+        # closed: a happy upward arc
         p = skia.Path()
-        p.moveTo(ex - ew, ey)
-        p.quadTo(ex, ey + eh * 0.55, ex + ew, ey)
-        c.drawPath(p, strokep(INK, ow * 1.6))
+        p.moveTo(ex - ew, ey + 0.04)
+        p.quadTo(ex, ey - eh * 0.6, ex + ew, ey + 0.04)
+        c.drawPath(p, strokep(INK, ow * 2.2))
         return
     ry = eh * openness
     sc = oval(ex, ey, ew, ry)
     c.drawPath(sc, fillp("#ffffff"))
     c.save()
     c.clipPath(sc, doAntiAlias=True)
-    iris = oval(ex - d * 0.02, ey + ry * 0.08, ew * 0.72, eh * 0.95)
-    sh = skia.GradientShader.MakeLinear([skia.Point(0, ey - eh), skia.Point(0, ey + eh)], [col(cd["eye_top"]), col(cd["eye_bot"])])
+    iris = oval(ex - d * 0.02, ey + ry * 0.06, ew * 0.86, eh * 0.96)
+    sh = skia.GradientShader.MakeLinear([skia.Point(0, ey - eh), skia.Point(0, ey + eh)],
+                                        [col(cd["eye_top"]), col(cd["eye_top"]), col(cd["eye_bot"])],
+                                        [0.0, 0.35, 1.0])
     c.drawPath(iris, skia.Paint(AntiAlias=True, Shader=sh))
-    c.drawPath(iris, strokep(cd["eye_top"], ow * 0.6))
-    c.drawPath(oval(ex - d * 0.02, ey + ry * 0.12, ew * 0.3, eh * 0.45), fillp(cd["eye_top"]))
-    c.drawPath(oval(ex - d * 0.02 - ew * 0.32, ey - eh * 0.38, ew * 0.26, eh * 0.24), fillp("#ffffff"))
-    c.drawPath(oval(ex - d * 0.02 + ew * 0.28, ey + eh * 0.42, ew * 0.11, eh * 0.1), fillp("#ffffff", 0.9))
+    c.drawPath(oval(ex - d * 0.02, ey + ry * 0.1, ew * 0.4, eh * 0.48), fillp(INK, 0.85))
+    # two big catch-lights, a small one low, and a twinkle that pulses
+    c.drawPath(oval(ex - ew * 0.34, ey - eh * 0.36, ew * 0.34, eh * 0.3), fillp("#ffffff"))
+    c.drawPath(oval(ex + ew * 0.3, ey + eh * 0.42, ew * 0.16, eh * 0.13), fillp("#ffffff", 0.95))
+    sparkle(c, ex + ew * 0.36, ey - eh * 0.1, 0.07 + 0.025 * math.sin(t * 4 + d), 0.9)
     if cd.get("calm"):
-        # half-lidded: the upper lid sits lower over the iris
-        c.drawRect(skia.Rect.MakeLTRB(ex - ew * 1.2, ey - eh * 1.3, ex + ew * 1.2, ey - ry * 0.45), fillp(cd["skin"]))
+        # sleepy: the upper lid sits a little lower
+        c.drawRect(skia.Rect.MakeLTRB(ex - ew * 1.3, ey - eh * 1.4, ex + ew * 1.3, ey - ry * 0.62), fillp(cd["skin"]))
     c.restore()
-    lid_y = ey - ry * (0.45 if cd.get("calm") else 0.92)
+    lid_y = ey - ry * (0.62 if cd.get("calm") else 0.96)
     p = skia.Path()
-    p.moveTo(ex - d * ew * 1.0, lid_y + eh * 0.25)
-    p.cubicTo(ex - d * ew * 0.5, lid_y - eh * 0.25, ex + d * ew * 0.5, lid_y - eh * 0.25, ex + d * ew * 1.12, lid_y + eh * 0.05)
-    c.drawPath(p, strokep(INK, ow * 2.2))
-    # lash flick at the outer corner
-    fx = ex + d * ew * 1.12
-    c.drawPath(poly_path([(fx, lid_y + eh * 0.05), (fx + d * 0.1, lid_y - eh * 0.2), (fx - d * 0.02, lid_y - eh * 0.12)]), fillp(INK))
-    p = skia.Path()
-    p.moveTo(ex + d * ew * 0.2, ey + ry * 0.98)
-    p.quadTo(ex + d * ew * 0.75, ey + ry * 0.92, ex + d * ew * 0.95, ey + ry * 0.55)
-    c.drawPath(p, strokep(INK, ow * 0.7))
+    p.moveTo(ex - d * ew * 1.02, lid_y + eh * 0.3)
+    p.cubicTo(ex - d * ew * 0.6, lid_y - eh * 0.22, ex + d * ew * 0.5, lid_y - eh * 0.24, ex + d * ew * 1.12, lid_y + eh * 0.1)
+    c.drawPath(p, strokep(INK, ow * 3.0))
+    if not cd["male"]:
+        # two lash flicks at the outer corner
+        fx = ex + d * ew * 1.1
+        for k, (dx, dy) in enumerate(((0.12, -0.16), (0.16, -0.02))):
+            c.drawPath(poly_path([(fx - d * 0.02, lid_y + eh * (0.02 + 0.12 * k)),
+                                  (fx + d * dx, lid_y + dy),
+                                  (fx - d * 0.04, lid_y + eh * (0.14 + 0.12 * k))]), fillp(INK))
+
+
+def _limb(c, x0, y0, x1, y1, w, color, ow):
+    c.drawLine(x0, y0, x1, y1, strokep(INK, w + ow * 2))
+    c.drawLine(x0, y0, x1, y1, strokep(color, w))
 
 
 def character(c, who, cx, cy, s, t, talk=0.0, blink=(), tilt=0.0, flip=False):
-    """Bust portrait with its face centre at (cx, cy) and s pixels per face half-width."""
+    """A chibi with its face centre at (cx, cy) and s pixels per face unit."""
     cd = CAST[who]
-    ow = 3.0 / s
+    ow = 3.2 / s
+    male = cd["male"]
     c.save()
     c.translate(cx, cy)
     c.rotate(tilt)
     c.scale(-s if flip else s, s)
-    male = cd["male"]
+
+    # ---- behind the head: sun rays and the back of the hair
+    hx, hy = HEAD
     if cd.get("rays"):
-        for k in range(9):
-            a = math.pi * (1.1 + 0.8 * k / 8) + 0.05 * math.sin(t * 2 + k)
-            tip = (1.95 * math.cos(a), -0.6 + 1.85 * math.sin(a))
-            base = [(1.2 * math.cos(a - 0.16), -0.6 + 1.2 * math.sin(a - 0.16)),
-                    (1.2 * math.cos(a + 0.16), -0.6 + 1.2 * math.sin(a + 0.16))]
+        for k in range(11):
+            a = math.pi * (1.02 + 0.96 * k / 10) + 0.05 * math.sin(t * 2 + k)
+            tip = (2.15 * math.cos(a), -0.55 + 1.95 * math.sin(a))
+            base = [(1.35 * math.cos(a - 0.14), -0.55 + 1.3 * math.sin(a - 0.14)),
+                    (1.35 * math.cos(a + 0.14), -0.55 + 1.3 * math.sin(a + 0.14))]
             shape(c, poly_path([base[0], tip, base[1]]), cd["rays"], ow)
-    # back hair
     p = skia.Path()
     if male:
         p.moveTo(-1.12, -0.5)
-        p.cubicTo(-1.3, 0.2, -1.25, 0.7, -1.0, 1.0)
-        p.lineTo(1.0, 1.0)
-        p.cubicTo(1.25, 0.7, 1.3, 0.2, 1.12, -0.5)
+        p.cubicTo(-1.28, 0.2, -1.2, 0.55, -1.0, 0.7)
+        p.lineTo(1.0, 0.7)
+        p.cubicTo(1.2, 0.55, 1.28, 0.2, 1.12, -0.5)
+        p.cubicTo(1.25, -2.15, -1.25, -2.15, -1.12, -0.5)
     else:
+        # long hair falling behind the shoulders, ending in two soft curls
         p.moveTo(-1.15, -0.6)
-        p.cubicTo(-1.4, 0.6, -1.45, 1.6, -1.2, 2.35)
-        p.lineTo(1.2, 2.35)
-        p.cubicTo(1.45, 1.6, 1.4, 0.6, 1.15, -0.6)
-    p.cubicTo(1.25, -2.15, -1.25, -2.15, -1.15 if not male else -1.12, -0.6 if not male else -0.5)
+        p.cubicTo(-1.45, 0.5, -1.4, 1.35, -1.08, 1.85)
+        p.quadTo(-0.8, 2.0, -0.7, 1.7)
+        p.lineTo(0.7, 1.7)
+        p.quadTo(0.8, 2.0, 1.08, 1.85)
+        p.cubicTo(1.4, 1.35, 1.45, 0.5, 1.15, -0.6)
+        p.cubicTo(1.25, -2.15, -1.25, -2.15, -1.15, -0.6)
     p.close()
-    shape(c, p, cd["hair_sh"], ow)
-    # body: jacket, collar and props
-    bp = body_path()
+    c.save()
+    c.scale(hx, hy)
+    shape(c, p, cd["hair_sh"], ow / hx)
+    c.restore()
+
+    # ---- the little body: legs, hoodie, arms
+    for d in (-1, 1):
+        _limb(c, d * 0.34, 2.3, d * 0.36, 2.78, 0.3, cd["skin"], ow)
+        shape(c, oval(d * 0.4, 2.86, 0.27, 0.15), cd["coat_sh"], ow)          # shoes
+        c.drawPath(oval(d * 0.44, 2.8, 0.1, 0.04), fillp("#ffffff", 0.6))
+    bp = body_path(male)
     shape(c, bp, cd["coat"], ow)
     c.save()
     c.clipPath(bp, doAntiAlias=True)
-    c.drawPath(poly_path([(0.6, 1.3), (2.6, 2.0), (2.8, 7.4), (0.9, 7.4)]), fillp(cd["coat_sh"]))
+    c.drawPath(poly_path([(0.45, 1.0), (1.3, 1.4), (1.4, 2.8), (0.55, 2.8)]), fillp(cd["coat_sh"]))
+    c.drawRect(skia.Rect.MakeLTRB(-1.3, 2.3, 1.3, 2.7), fillp(cd["trim"]))  # hem band
     c.restore()
-    neck = poly_path([(-0.3, 0.8), (-0.32, 1.62), (0.32, 1.62), (0.3, 0.8)])
-    shape(c, neck, cd["skin"], ow)
-    c.drawPath(poly_path([(-0.31, 0.95), (0.31, 0.95), (0.32, 1.3), (-0.32, 1.22)]), fillp(cd["skin_sh"]))
+    # a big round collar, and a pocket across the tummy
     collar = skia.Path()
-    collar.moveTo(-0.62, 1.38)
-    collar.lineTo(0.0, 2.15)
-    collar.lineTo(0.62, 1.38)
-    collar.lineTo(0.95, 1.55)
-    collar.lineTo(0.15, 2.6)
-    collar.lineTo(-0.15, 2.6)
-    collar.lineTo(-0.95, 1.55)
+    collar.moveTo(-0.62, 1.12)
+    collar.quadTo(-0.55, 1.55, 0.0, 1.55)
+    collar.quadTo(0.55, 1.55, 0.62, 1.12)
+    collar.quadTo(0.0, 1.32, -0.62, 1.12)
     collar.close()
     shape(c, collar, cd["trim"], ow)
+    pocket = skia.Path()
+    pocket.addRoundRect(skia.Rect.MakeLTRB(-0.42, 1.82, 0.42, 2.16), 0.12, 0.12)
+    shape(c, pocket, cd["coat_sh"], ow)
     if cd.get("brooch"):
-        shape(c, oval(0.0, 2.05, 0.2, 0.13), cd["brooch"], ow)
-        c.drawPath(oval(-0.06, 2.0, 0.07, 0.035), fillp("#ffffff", 0.7))
+        shape(c, oval(0.0, 1.5, 0.16, 0.11), cd["brooch"], ow)
+        c.drawPath(oval(-0.05, 1.46, 0.06, 0.03), fillp("#ffffff", 0.7))
     if cd.get("badge"):
-        c.save()
-        g = gear_outline(-1.15, 2.85, 0.22, 8, t * 1.2, 0.07)
+        g = gear_outline(-0.55, 1.75, 0.15, 8, t * 1.2, 0.05)
         shape(c, poly_path([tuple(q) for q in g]), cd["badge"], ow)
-        c.drawPath(oval(-1.15, 2.85, 0.07, 0.07), fillp(cd["coat"]))
-        c.restore()
-    if cd.get("gearclip") is None and cd.get("cloud"):
-        shape(c, oval(1.1, 2.6, 0.16, 0.16), "#c9ccd6", ow)   # a small Moon pin
-        c.drawPath(oval(1.06, 2.56, 0.04, 0.04), fillp("#9aa0ae"))
-    if cd.get("gearclip"):
-        # a pocket with a wrench patch on the jacket
-        shape(c, poly_path([(0.9, 2.7), (1.6, 2.6), (1.65, 3.25), (0.95, 3.35)]), cd["coat_sh"], ow)
-    # face
+        c.drawPath(oval(-0.55, 1.75, 0.05, 0.05), fillp(cd["coat"]))
+    if cd.get("cloud"):
+        shape(c, oval(0.36, 1.42, 0.11, 0.11), "#c9ccd6", ow)   # a small Moon pin
+        c.drawPath(oval(0.33, 1.39, 0.03, 0.03), fillp("#9aa0ae"))
+    # arms: the left one rests, the other waves while its owner speaks
+    wave = talk * (0.6 + 0.4 * math.sin(t * 7))
+    for d in (-1, 1):
+        lift = wave if d == 1 else 0.0
+        hx1, hy1 = d * (0.98 + 0.3 * lift), 2.0 - 1.0 * lift
+        _limb(c, d * 0.8, 1.42, hx1, hy1, 0.3, cd["coat"], ow)
+        shape(c, oval(hx1, hy1, 0.16, 0.16), cd["skin"], ow)
+
+    # ---- the head
     fp = face_path()
-    shape(c, fp, cd["skin"], ow)
-    # shadow the bangs cast on the forehead
-    tips = ([(0.98, 0.05), (0.62, -0.18), (0.28, 0.02), (-0.08, -0.2), (-0.42, 0.0), (-0.75, -0.15), (-1.0, 0.12)] if male else
-            [(1.0, 0.3), (0.66, -0.06), (0.3, 0.06), (-0.04, -0.14), (-0.36, 0.06), (-0.7, -0.04), (-1.02, 0.32)])
-    valley = -0.5 if male else -0.42
     c.save()
+    c.scale(hx, hy)
+    shape(c, fp, cd["skin"], ow / hx)
+    c.restore()
+    # The fringe stops short of the eyes, so the whole of each eye shows.
+    tips = ([(0.98, -0.1), (0.62, -0.36), (0.28, -0.2), (-0.08, -0.38), (-0.42, -0.22), (-0.75, -0.34), (-1.0, -0.06)] if male else
+            [(1.0, 0.1), (0.66, -0.3), (0.3, -0.18), (-0.04, -0.36), (-0.36, -0.18), (-0.7, -0.26), (-1.02, 0.12)])
+    valley = -0.72 if male else -0.68
+    # the shadow the bangs cast on the forehead
+    c.save()
+    c.scale(hx, hy)
     c.clipPath(fp, doAntiAlias=True)
-    c.save()
-    c.translate(0.03, 0.12)
+    c.translate(0.03, 0.1)
     c.drawPath(bangs(tips, valley), fillp(cd["skin_sh"]))
     c.restore()
-    c.restore()
-    # blush, eyes, brows, nose, mouth
+    # round blush, big eyes, tiny brows and mouth
     for d in (-1, 1):
-        c.drawPath(oval(d * 0.56, 0.47, 0.17, 0.07), fillp("#ff8fa8", 0.45))
+        c.drawPath(oval(d * 0.86, 0.66, 0.24, 0.13), fillp("#ff7f9e", 0.5))
         for k in range(3):
-            x = d * 0.56 + (k - 1) * 0.07
-            c.drawLine(x + 0.03, 0.43, x - 0.02, 0.51, strokep("#ff6f8f", ow * 0.5, 0.7))
+            x = d * 0.86 + (k - 1) * 0.09
+            c.drawLine(x + 0.03, 0.6, x - 0.02, 0.7, strokep("#ff5f86", ow * 0.6, 0.6))
     openness = 1.0
     for b0 in blink:
         if b0 <= t < b0 + 0.12:
@@ -293,100 +333,108 @@ def character(c, who, cx, cy, s, t, talk=0.0, blink=(), tilt=0.0, flip=False):
         elif b0 + 0.12 <= t < b0 + 0.18:
             openness = 0.6
     for d in (-1, 1):
-        eye(c, cd, d * 0.43, 0.12, d, openness, ow)
-        bp_ = skia.Path()
-        by = -0.26 if male else -0.3
-        bp_.moveTo(d * 0.2, by + 0.02)
-        bp_.quadTo(d * 0.42, by - 0.1, d * 0.68, by + 0.02)
-        c.drawPath(bp_, strokep(cd["hair_sh"] if not male else INK, ow * (1.4 if male else 1.0)))
-    c.drawLine(0.03, 0.5, 0.0, 0.55, strokep(cd["skin_sh"], ow * 1.2))
+        eye(c, cd, d * 0.56, 0.24, d, openness, ow, t)
+        br = skia.Path()
+        by = -0.32
+        br.moveTo(d * 0.4, by + 0.02)
+        br.quadTo(d * 0.56, by - 0.06, d * 0.72, by + 0.02)
+        c.drawPath(br, strokep(cd["hair_sh"] if not male else INK, ow * 1.4))
     if talk > 0.05:
         m = skia.Path()
-        m.moveTo(-0.13, 0.76)
-        m.quadTo(0.0, 0.74, 0.13, 0.76)
-        m.quadTo(0.1, 0.76 + 0.22 * talk, 0.0, 0.77 + 0.24 * talk)
-        m.quadTo(-0.1, 0.76 + 0.22 * talk, -0.13, 0.76)
+        m.moveTo(-0.12, 0.74)
+        m.quadTo(0.0, 0.72, 0.12, 0.74)
+        m.quadTo(0.11, 0.74 + 0.2 * talk, 0.0, 0.75 + 0.22 * talk)
+        m.quadTo(-0.11, 0.74 + 0.2 * talk, -0.12, 0.74)
         m.close()
-        shape(c, m, "#8a2b3a", ow * 0.8)
+        shape(c, m, "#8a2b3a", ow * 0.9)
         c.save()
         c.clipPath(m, doAntiAlias=True)
-        c.drawPath(oval(0.0, 0.78 + 0.22 * talk, 0.09, 0.07), fillp("#ff8a9a"))
+        c.drawPath(oval(0.0, 0.77 + 0.2 * talk, 0.08, 0.06), fillp("#ff8a9a"))
         c.restore()
     else:
+        # a small cat-like "w" smile
         m = skia.Path()
-        m.moveTo(-0.11, 0.77)
-        m.quadTo(0.0, 0.85, 0.11, 0.77)
-        c.drawPath(m, strokep(INK, ow * 0.9))
+        m.moveTo(-0.13, 0.72)
+        m.quadTo(-0.065, 0.8, 0.0, 0.73)
+        m.quadTo(0.065, 0.8, 0.13, 0.72)
+        c.drawPath(m, strokep(INK, ow * 1.0))
     if cd.get("glasses"):
         for d in (-1, 1):
-            c.drawPath(oval(d * 0.43, 0.12, 0.33, 0.27), strokep(INK, ow * 1.1))
-            c.drawLine(d * 0.43 - 0.18, 0.02, d * 0.43 - 0.06, -0.06, strokep("#ffffff", ow * 1.2, 0.8))
-        c.drawLine(-0.1, 0.08, 0.1, 0.08, strokep(INK, ow * 1.1))
-    # front hair: cap and bangs, with stripes or patches for the planets
+            r = skia.Path()
+            r.addRoundRect(skia.Rect.MakeLTRB(d * 0.56 - 0.38, 0.24 - 0.36, d * 0.56 + 0.38, 0.24 + 0.36), 0.26, 0.26)
+            c.drawPath(r, strokep(INK, ow * 1.3))
+            c.drawLine(d * 0.56 - 0.2, 0.04, d * 0.56 - 0.06, -0.06, strokep("#ffffff", ow * 1.4, 0.8))
+        c.drawLine(-0.18, 0.18, 0.18, 0.18, strokep(INK, ow * 1.3))
+
+    # ---- front hair, scaled up over the head, with each planet's pattern
+    c.save()
+    c.scale(hx, hy)
+    o = ow / hx
     hp = bangs(tips, valley)
     shape(c, hp, cd["hair"], 0)
     c.save()
     c.clipPath(hp, doAntiAlias=True)
     if cd.get("stripes"):
         for k, yy in enumerate((-1.48, -1.2, -0.95, -0.7, -0.42, -0.15)):
-            wave = skia.Path()
-            wave.moveTo(-1.4, yy)
+            wv = skia.Path()
+            wv.moveTo(-1.4, yy)
             for i in range(8):
                 x0 = -1.4 + i * 0.35
-                wave.quadTo(x0 + 0.17, yy + (0.05 if i % 2 else -0.05), x0 + 0.35, yy)
-            wave.lineTo(1.4, yy + 0.11)
-            wave.lineTo(-1.4, yy + 0.11)
-            wave.close()
-            c.drawPath(wave, fillp(cd["stripes"][k % 2], 0.85))
+                wv.quadTo(x0 + 0.17, yy + (0.05 if i % 2 else -0.05), x0 + 0.35, yy)
+            wv.lineTo(1.4, yy + 0.11)
+            wv.lineTo(-1.4, yy + 0.11)
+            wv.close()
+            c.drawPath(wv, fillp(cd["stripes"][k % 2], 0.85))
     if cd.get("spots"):
         for (x, y, rx, ry) in ((-0.55, -1.3, 0.3, 0.17), (0.4, -1.05, 0.24, 0.22), (0.78, -0.4, 0.15, 0.24), (-0.2, -0.6, 0.18, 0.11)):
             c.drawPath(oval(x, y, rx, ry), fillp(cd["spots"]))
-    c.drawPath(oval(0.0, -0.05, 1.6, 0.42), fillp(cd["hair_sh"], 0.55))  # shade near the tips
-    # the shine band across the top of the head
-    ring = skia.Path()
-    ring.moveTo(-0.85, -1.3)
-    ring.quadTo(0.0, -1.62, 0.85, -1.3)
-    ring.lineTo(0.66, -1.17)
+    if cd.get("brooch") == "#d8483a":
+        # Jupiter's Great Red Spot, as a hair pattern
+        c.drawPath(oval(0.45, -0.72, 0.2, 0.11), fillp(cd["brooch"], 0.9))
+    c.drawPath(oval(0.0, -0.05, 1.6, 0.42), fillp(cd["hair_sh"], 0.5))  # shade near the tips
+    shine = skia.Path()
+    shine.moveTo(-0.85, -1.3)
+    shine.quadTo(0.0, -1.62, 0.85, -1.3)
+    shine.lineTo(0.66, -1.17)
     for i in range(6):
         x = 0.66 - (i + 1) * 0.22
-        ring.lineTo(x + 0.1, -1.23 if i % 2 else -1.1)
-    ring.lineTo(-0.85, -1.3)
-    ring.close()
-    c.drawPath(ring, fillp("#ffffff", 0.55))
+        shine.lineTo(x + 0.1, -1.23 if i % 2 else -1.1)
+    shine.lineTo(-0.85, -1.3)
+    shine.close()
+    c.drawPath(shine, fillp("#ffffff", 0.55))
     c.restore()
-    c.drawPath(hp, strokep(INK, ow))
+    c.drawPath(hp, strokep(INK, o))
     if cd.get("ring"):
         band = skia.Path()
-        band.addOval(skia.Rect.MakeLTRB(-1.75, -1.42, 1.75, -0.98))
+        band.addOval(skia.Rect.MakeLTRB(-1.5, -1.42, 1.5, -0.98))
         # Tilted like the planet's rings, so it reads as a ring, not a halo.
         band.transform(skia.Matrix.RotateDeg(-12, skia.Point(0, -1.2)))
-        c.drawPath(band, strokep(INK, ow * 2 + 0.16))
+        c.drawPath(band, strokep(INK, o * 2 + 0.16))
         c.drawPath(band, strokep(cd["ring"], 0.16))
         c.drawPath(band, strokep(cd["hair_sh"], 0.04))
-    # side locks frame the face
     for d in (-1, 1):
         lk = skia.Path()
         lk.moveTo(d * 1.08, -0.45)
-        lk.quadTo(d * 1.24, 0.35, d * 0.98, 1.15 if not male else 0.55)
-        lk.quadTo(d * 0.94, 0.45, d * 0.8, -0.2)
+        lk.quadTo(d * 1.22, 0.3, d * 0.96, 0.95 if not male else 0.5)
+        lk.quadTo(d * 0.94, 0.4, d * 0.82, -0.2)
         lk.close()
-        shape(c, lk, cd["hair"], ow)
-    # a single stray strand on top
+        shape(c, lk, cd["hair"], o)
     ah = skia.Path()
     ah.moveTo(0.02, -1.5)
     ah.cubicTo(0.08, -1.92, 0.46, -2.0, 0.52, -1.78)
     ah.cubicTo(0.36, -1.86, 0.2, -1.78, 0.14, -1.48)
     ah.close()
-    shape(c, ah, cd["hair"], ow)
+    shape(c, ah, cd["hair"], o)
     if cd.get("cloud"):
         for (x, y, r) in ((-0.98, -1.12, 0.17), (-0.79, -1.27, 0.2), (-0.59, -1.17, 0.16)):
-            c.drawPath(oval(x, y, r, r * 0.9), strokep(INK, ow * 2))
+            c.drawPath(oval(x, y, r, r * 0.9), strokep(INK, o * 2))
         for (x, y, r) in ((-0.98, -1.12, 0.17), (-0.79, -1.27, 0.2), (-0.59, -1.17, 0.16)):
             c.drawPath(oval(x, y, r, r * 0.9), fillp("#ffffff"))
     if cd.get("gearclip"):
         g = gear_outline(0.84, -1.18, 0.2, 8, -t * 2.5, 0.07)
-        shape(c, poly_path([tuple(q) for q in g]), cd["gearclip"], ow)
+        shape(c, poly_path([tuple(q) for q in g]), cd["gearclip"], o)
         c.drawPath(oval(0.84, -1.18, 0.07, 0.07), fillp(cd["hair_sh"]))
+    c.restore()
     c.restore()
 
 
