@@ -121,6 +121,9 @@ def camera_at(keys, p):
     return Camera(k["lon"], k["lat"], k["span"])
 
 
+KM_PER_DEGREE = 111.32      # along the equator
+
+
 def geodesic_circle(lon, lat, radius_km, n=120):
     R = 6371.0
     d = radius_km / R
@@ -173,7 +176,9 @@ def map_scene(c, t, dur, spec, ctx):
     color, at, label?}], lines [{points [[lon, lat]...], at, dur, color,
     label?, label_at? [lon, lat], dashed?}], circles [{lon, lat, radius_km,
     at, color, label?}], points [{lon, lat, label, at, color?}], labels
-    [{lon, lat, text, at, size?}], rivers [{name, at}].
+    [{lon, lat, text, at, size?}], rivers [{name, at}], bodies [{body, lon,
+    lat, diameter_km, at, dur?, from_lon?, from_lat?}] (a planet or moon
+    drawn to the map's scale, sliding in from its from_ point).
     Every `at` and `dur` is a share of the beat (0..1)."""
     p = clamp(t / dur) if dur else 1.0
     cam = camera_at(spec["camera"], p)
@@ -264,6 +269,19 @@ def map_scene(c, t, dur, spec, ctx):
         c.drawCircle(x, y, 13 * a, paint(rgb("#0b1a26"), stroke=3))
         dy = pt.get("dy", -30)
         label(c, pt["label"], clamp(x + pt.get("dx", 0), 220, W - 220), y + dy, pt.get("size", 40), alpha=a)
+
+    for bd in spec.get("bodies", []):
+        a = appear(bd, 0.3)
+        if a <= 0:
+            continue
+        from .bodies import draw_body
+        lon = lerp(bd.get("from_lon", bd["lon"]), bd["lon"], a)
+        lat = lerp(bd.get("from_lat", bd["lat"]), bd["lat"], a)
+        x, y = cam.xy(lon, lat)
+        # Mercator stretches lengths by 1 / cos(latitude), the same stretch
+        # the land under the body has there, so the two stay to scale.
+        deg = bd["diameter_km"] / (KM_PER_DEGREE * math.cos(math.radians(lat)))
+        draw_body(c, bd["body"], x, y, deg * cam.k / 2, spin=t * 0.15, alpha=min(1.0, a * 3) * 0.92)
 
     for lb in spec.get("labels", []):
         a = appear(lb)

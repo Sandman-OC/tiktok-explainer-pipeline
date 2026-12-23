@@ -1,0 +1,102 @@
+{
+  "id": "11-dishwasher-spray-arm",
+  "headline": "The dishwasher arm spins with no motor",
+  "hook": "NO MOTOR SPINS THIS ARM",
+  "search_phrase": "How does a dishwasher spray arm spin",
+  "cover_title": "The water jets push the arm round",
+  "credit": "Wikipedia: Dishwasher, Segner wheel, Newton's laws of motion",
+  "sources": {
+    "dishwasher": "https://en.wikipedia.org/wiki/Dishwasher",
+    "segner": "https://en.wikipedia.org/wiki/Segner_wheel",
+    "newton": "https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion"
+  },
+  "claims": {
+    "pumped": {
+      "source": "dishwasher",
+      "quote": "A mix of water and dishwasher detergent is pumped to one or more rotating sprayers, cleaning the dishes with the cleaning mixture."
+    },
+    "recirculated": {
+      "source": "dishwasher",
+      "quote": "The mixture is recirculated to save water and energy."
+    },
+    "segner": {
+      "source": "segner",
+      "quote": "The Segner wheel or Segner turbine is a type of water turbine invented by Johann Andreas Segner in the 18th century."
+    },
+    "ejected": {
+      "source": "segner",
+      "quote": "the water is ejected from the nozzles, causing the rotor to rotate."
+    },
+    "sprinklers": {
+      "source": "segner",
+      "quote": "Today, the Segner wheel principle is used in irrigation sprinklers."
+    },
+    "third-law": {
+      "source": "newton",
+      "quote": "If two bodies exert forces on each other, these forces have the same magnitude but opposite directions."
+    },
+    "livens": {
+      "source": "dishwasher",
+      "quote": "William Howard Livens invented a small, non-electric dishwasher suitable for domestic use in 1924."
+    },
+    "livens-sprayer": {
+      "source": "dishwasher",
+      "quote": "it included a door for loading, a wire rack to hold the dirty crockery and a rotating sprayer."
+    }
+  },
+  "beats": [
+    {
+      "text": "How does a dishwasher spray arm spin? There's no motor in it at all.",
+      "claims": ["pumped"],
+      "visual": {"type": "spray_arm", "speed": 0.35, "spin_up": true, "labels": ["hub"]}
+    },
+    {
+      "text": "A pump pushes water up into the hub of the arm.",
+      "claims": ["pumped"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "The water escapes through small nozzles, and they're angled backwards, not straight up.",
+      "claims": ["ejected"],
+      "visual": {"type": "spray_arm", "speed": 0.35, "labels": ["nozzle"], "highlight": "nozzle"}
+    },
+    {
+      "text": "Each jet shoves water one way, so the water shoves the arm the other way.",
+      "claims": ["third-law", "ejected"],
+      "visual": {"type": "spray_arm", "speed": 0.35, "labels": ["water jet"]}
+    },
+    {
+      "text": "Equal force, opposite direction. That push is what spins the arm and sweeps water across every plate.",
+      "claims": ["third-law"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Then the water drains down and gets pumped round again, which saves water and energy.",
+      "claims": ["recirculated"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "It's the same trick as the Segner wheel, a water turbine from the 18th century.",
+      "claims": ["segner"],
+      "visual": {"type": "stat", "value": "Segner wheel", "label": "an 18th-century water turbine"}
+    },
+    {
+      "text": "And it's the trick that spins garden sprinklers too.",
+      "claims": ["sprinklers"],
+      "visual": {"type": "spray_arm", "speed": 0.5, "labels": []}
+    },
+    {
+      "text": "A rotating sprayer was already in William Livens' home dishwasher back in 1924.",
+      "claims": ["livens", "livens-sprayer"],
+      "visual": {"type": "stat", "value": "1924", "label": "a home dishwasher with a rotating sprayer"}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 3, "at": 0.99},
+  "caption": "How does a dishwasher spray arm spin? Its nozzles point backwards, so the water jets push the arm round, the same reaction that turns a Segner wheel and a garden sprinkler. Based on Wikipedia.",
+  "hashtags": ["#howitworks", "#physics", "#engineering"]
+}

@@ -1,6 +1,8 @@
 {
   "id": "05-saturn-rings",
   "headline": "Saturn's rings: huge, and astonishingly thin",
+  "hook": "HOW THIN ARE SATURN'S RINGS?",
+  "search_phrase": "How thick are Saturn's rings",
   "cover_title": "282,000 km out, about 10 m thick",
   "credit": "NASA Science, Saturn facts",
   "sources": {
@@ -41,7 +43,7 @@
   ],
   "beats": [
     {
-      "text": "Saturn's rings are enormous, and astonishingly thin.",
+      "text": "How thick are Saturn's rings? They are enormous, and astonishingly thin.",
       "claims": [
         "rings"
       ],
@@ -184,7 +186,7 @@
     "beat": 0,
     "at": 0.25
   },
-  "caption": "Saturn's rings reach up to 282,000 km from the planet but the main rings are typically about 10 m thick. Figures from NASA's Saturn fact page.",
+  "caption": "How thick are Saturn's rings? Saturn's rings reach up to 282,000 km from the planet but the main rings are typically about 10 m thick. Figures from NASA's Saturn fact page.",
   "hashtags": [
     "#saturn",
     "#planets",

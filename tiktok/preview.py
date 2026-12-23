@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import skia
 
-from . import render
+from . import imagery, render
 from .config import H, W
 
 
@@ -41,7 +41,9 @@ def main(argv=None):
     account = json.loads((args.topic.parent.parent / "account.json").read_text(encoding="utf-8"))
     beats = topic["beats"]
     spans, words, total = fake_timing(beats)
-    ctx = {"kind": account["kind"]}
+    # The same imagery switch as make, so the panels match the rendered video.
+    imagery.enable(bool(account.get("imagery")))
+    ctx = {"kind": account["kind"], "backdrop": "milky-way" if account.get("imagery") else None}
     timing = render.groups(beats, spans, total)
     chunks = render._chunks(words)
     picks = [int(b) - 1 for b in args.beats.split(",") if b] or range(len(beats))

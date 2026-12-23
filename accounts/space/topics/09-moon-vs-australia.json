@@ -1,0 +1,101 @@
+{
+  "id": "09-moon-vs-australia",
+  "headline": "The Moon is almost as wide as Australia",
+  "hook": "THE MOON OVER AUSTRALIA",
+  "search_phrase": "Moon vs Australia size",
+  "cover_title": "The Moon laid over Australia, to scale",
+  "credit": "NASA planetary fact sheet and Moon facts, Geoscience Australia",
+  "sources": {
+    "nssdc": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "ga": "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/continental-extremities",
+    "nasa-moon": "https://science.nasa.gov/moon/facts/"
+  },
+  "claims": {
+    "moon-diameter": {
+      "source": "nssdc",
+      "quote": "Diameter (km) 4879 12,104 12,756 3475"
+    },
+    "australia": {
+      "source": "ga",
+      "quote": "Australia is approximately 3,860 kilometres long from its most northerly point to its most southerly point in Tasmania, and is almost 4,000 kilometres wide, from east to west."
+    },
+    "third": {
+      "source": "nasa-moon",
+      "quote": "With a radius of about 1,080 miles (1,740 kilometers), the Moon is less than a third of the width of Earth."
+    },
+    "distance": {
+      "source": "nasa-moon",
+      "quote": "The Moon is an average of 238,855 miles (384,400 kilometers) away."
+    }
+  },
+  "derived": [
+    {"value": "3,475", "expr": "3475", "note": "the Moon's diameter in km, written with a thousands comma"},
+    {"value": "525", "expr": "4000 - 3475", "tolerance": 0.01, "note": "Australia's width less the Moon's, using Geoscience Australia's almost 4,000 km"}
+  ],
+  "beats": [
+    {
+      "text": "Moon vs Australia size: if you dropped the Moon onto a map of Australia, how much would it cover?",
+      "claims": ["moon-diameter", "australia"],
+      "visual": {"type": "map", "camera": [{"at": 0, "lon": 134, "lat": -26, "span": 75}, {"at": 1, "lon": 134, "lat": -27, "span": 62}],
+                 "highlight": [{"country": "Australia", "color": "gold", "at": 0.05}],
+                 "bodies": [{"body": "moon", "lon": 134, "lat": -26, "diameter_km": 3475, "at": 0.25, "dur": 0.5,
+                             "from_lon": 168, "from_lat": -2}]}
+    },
+    {
+      "text": "Australia is almost 4,000 kilometres wide from east to west.",
+      "claims": ["australia"],
+      "visual": {"type": "map", "camera": [{"at": 0, "lon": 134, "lat": -27, "span": 62}],
+                 "highlight": [{"country": "Australia", "color": "gold", "at": 0}],
+                 "lines": [{"points": [[113.15, -26.15], [153.64, -28.64]], "at": 0.15, "dur": 0.5, "color": "white",
+                            "label": "almost 4,000 km", "label_at": [134, -24]}]}
+    },
+    {
+      "text": "The Moon is 3,475 kilometres across.",
+      "claims": ["moon-diameter"],
+      "visual": {"type": "map", "camera": [{"at": 0, "lon": 134, "lat": -27, "span": 62}],
+                 "highlight": [{"country": "Australia", "color": "gold", "at": 0}],
+                 "bodies": [{"body": "moon", "lon": 134, "lat": -26, "diameter_km": 3475, "at": 0.1, "dur": 0.4,
+                             "from_lon": 168, "from_lat": -2}],
+                 "labels": [{"lon": 134, "lat": -45.5, "text": "Moon: 3,475 km", "at": 0.5}]}
+    },
+    {
+      "text": "So laid over the map, it covers almost the whole continent from coast to coast.",
+      "claims": ["moon-diameter", "australia"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Only about 525 kilometres of Australia's width would be left showing.",
+      "claims": ["moon-diameter", "australia"],
+      "visual": {"type": "stat", "body": "moon", "value": "525 km", "label": "of Australia's width left uncovered"}
+    },
+    {
+      "text": "From north to south, Australia is about 3,860 kilometres long, so the Moon nearly covers that too.",
+      "claims": ["australia", "moon-diameter"],
+      "visual": {"type": "map", "camera": [{"at": 0, "lon": 134, "lat": -27, "span": 62}],
+                 "highlight": [{"country": "Australia", "color": "gold", "at": 0}],
+                 "bodies": [{"body": "moon", "lon": 134, "lat": -26, "diameter_km": 3475, "at": 0}],
+                 "lines": [{"points": [[142.5, -10.7], [146.8, -43.6]], "at": 0.1, "dur": 0.5, "color": "white",
+                            "label": "about 3,860 km", "label_at": [151, -12]}]}
+    },
+    {
+      "text": "And yet the Moon is less than a third as wide as Earth.",
+      "claims": ["third"],
+      "visual": {"type": "compare", "bodies": [{"body": "earth", "radius_km": 6378, "label": "Earth"},
+                                                {"body": "moon", "radius_km": 1740, "label": "Moon"}],
+                 "from": 0, "to": 0, "fit": 0.45, "gap_km": 3000}
+    },
+    {
+      "text": "It looks small in the sky because it's an average of 384,400 kilometres away.",
+      "claims": ["distance"],
+      "visual": {"type": "stat", "body": "moon", "value": "384,400 km", "label": "away, on average"}
+    },
+    {
+      "text": "Follow Space Explainer for more of space at its real size.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 2, "at": 0.99},
+  "caption": "Moon vs Australia size: the Moon is 3,475 km across and Australia is almost 4,000 km wide, so the Moon would cover nearly all of it. Drawn to scale from NASA and Geoscience Australia figures.",
+  "hashtags": ["#moon", "#australia", "#space"]
+}

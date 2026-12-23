@@ -1,6 +1,8 @@
 {
   "id": "05-four-stroke-engine",
   "headline": "What happens inside an engine cylinder",
+  "hook": "FOUR STROKES INSIDE EVERY CYLINDER",
+  "search_phrase": "How a four-stroke engine works",
   "cover_title": "Four strokes inside every cylinder",
   "credit": "Wikipedia, Four-stroke engine",
   "sources": {
@@ -23,7 +25,7 @@
     "used": {"source": "wiki-4s", "quote": "being used in automobiles, trucks, diesel trains, light aircraft and motorcycles"}
   },
   "beats": [
-    {"text": "Most cars, trucks and motorbikes run on the same idea: one piston, repeating four moves, over and over.", "claims": ["common", "used", "def"],
+    {"text": "How a four-stroke engine works. Most cars, trucks and motorbikes run on the same idea: one piston, repeating four moves, over and over.", "claims": ["common", "used", "def"],
      "visual": {"type": "engine", "from_deg": 0, "to_deg": 720, "stroke_name": false}},
     {"text": "Each move is called a stroke: the piston's full travel along the cylinder, in either direction.", "claims": ["stroke"],
      "visual": {"type": "engine", "from_deg": 0, "to_deg": 360, "stroke_name": false, "labels": ["piston"], "highlight": "piston"}},
@@ -44,6 +46,6 @@
     {"text": "Follow Mechanism Explainer for more machines, taken apart one moving part at a time.", "kind": "outro", "visual": {"continue": true}}
   ],
   "cover": {"beat": 5, "at": 0.08},
-  "caption": "Intake, compression, power, exhaust: the four strokes of a four-stroke engine take two turns of the crankshaft. Facts from Wikipedia's article on the four-stroke engine. Diagram drawn by us, not to scale.",
+  "caption": "How a four-stroke engine works: Intake, compression, power, exhaust: the four strokes of a four-stroke engine take two turns of the crankshaft. Facts from Wikipedia's article on the four-stroke engine. Diagram drawn by us, not to scale.",
   "hashtags": ["#engine", "#cars", "#mechanicalengineering"]
 }

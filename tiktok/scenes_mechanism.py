@@ -11,6 +11,8 @@ import math
 import skia
 
 from .config import SAFE_LEFT, SAFE_RIGHT, STAGE_BOTTOM, STAGE_TOP, W, H
+from .cutaway3d import cutaway3d
+from .sound import count_events
 from .draw import (clamp, quiet, draw_block, ease, ease_out, font, gradient_rect, keep_inside, label,
                    lerp, paint, phase, rgb)
 
@@ -754,4 +756,82 @@ def stat(c, t, dur, spec, ctx):
 
 SCENES = {"escapement": escapement, "geneva": geneva, "freewheel": freewheel, "zipper": zipper,
           "engine": engine, "corner": corner, "differential": differential, "lock": lock,
-          "stat": stat}
+          "stat": stat, "cutaway3d": cutaway3d}
+
+
+# Sounds -------------------------------------------------------------------
+# Each function gives the effects one scene makes, as [(seconds into the
+# beat, kind)], worked out from the same motion the scene draws, so a click
+# lands on the frame where the part moves.
+
+def _escapement_sounds(spec, dur):
+    half = spec.get("period", 2.0) / 2
+    t0 = spec.get("t0", 0.0)
+    return count_events(lambda t: (t + t0) / half, dur, "tick")
+
+
+def _geneva_sounds(spec, dur):
+    slots = spec.get("slots", 4)
+    half = math.pi / 2 - math.pi / slots
+    phi0, turns = spec.get("phi0", math.pi), spec.get("turns", 2)
+
+    def done(t):
+        # The wheel stops (and the locking disc takes it) as each engagement ends.
+        phi = phi0 + math.tau * turns * clamp(t / dur if dur else 1)
+        return (phi - half) / math.tau
+    return count_events(done, dur, "clack")
+
+
+def _freewheel_sounds(spec, dur):
+    if spec.get("mode", "coast") != "coast":
+        return []
+    pitch = math.tau / spec.get("teeth", 24)
+    speed = spec.get("speed", 0.12)
+    return count_events(lambda t: 2 * speed * math.tau * t * ease(phase(t, 0, 0.6)) / pitch,
+                        dur, "tick")
+
+
+def _zipper_sounds(spec, dur):
+    zoom = spec.get("zoom", 1.0)
+    top, bottom = STAGE_TOP + 60, STAGE_BOTTOM - 120
+    a, b = spec.get("from", 0.0), spec.get("to", 1.0)
+    pitch = 34 * zoom
+    return count_events(lambda t: lerp(bottom, top, lerp(a, b, ease(phase(t, 0.3, dur * 0.8))))
+                        * (1 if b < a else -1) / pitch * 2, dur, "zip")
+
+
+def _engine_sounds(spec, dur):
+    d0, d1 = spec.get("from_deg", 0), spec.get("to_deg", 720)
+
+    def deg(t):
+        return lerp(d0, d1, clamp(t / dur) if dur else 1)
+    # The power stroke starts at 360 degrees of each 720-degree cycle.
+    return (count_events(lambda t: (deg(t) - 360) / 720, dur, "thump")
+            + count_events(lambda t: deg(t) / 180, dur, "tick"))
+
+
+def _lock_sounds(spec, dur):
+    if spec.get("key", "right") == "none":
+        return []
+    ins = spec.get("insert", [1, 1])
+    xs = [SAFE_LEFT + 140 + i * PIN_STEP for i in range(len(KEY_PINS))]
+
+    def pins_passed(t):
+        depth = lerp(ins[0], ins[1], ease(phase(t, 0.2, dur * 0.6)))
+        tip = xs[-1] + 70 - (1 - depth) * (xs[-1] - SAFE_LEFT + 120)
+        return sum(x < tip for x in xs)
+    out = count_events(pins_passed, dur, "tick")
+    if spec.get("turn") and spec.get("key", "right") == "right":
+        out.append((dur * 0.7, "clack"))
+    return out
+
+
+def _stat_sounds(spec, dur):
+    return [(0.1, "chime")]
+
+
+SOUNDS = {"escapement": _escapement_sounds, "geneva": _geneva_sounds,
+          "freewheel": _freewheel_sounds, "zipper": _zipper_sounds, "engine": _engine_sounds,
+          "lock": _lock_sounds, "stat": _stat_sounds,
+          # The 3D Geneva drive turns by the same kinematics as the drawn one.
+          "cutaway3d": _geneva_sounds}

@@ -1,6 +1,8 @@
 {
   "id": "03-bike-freewheel",
   "headline": "Why your bike clicks when you stop pedalling",
+  "hook": "WHY BIKES CLICK WHEN COASTING",
+  "search_phrase": "Why your bike clicks when you stop pedalling",
   "cover_title": "Why bikes click when you coast",
   "credit": "Wikipedia, Freewheel",
   "sources": {
@@ -19,7 +21,7 @@
     "fixed": {"source": "wiki-freewheel", "quote": "In a specialized fixed-gear bicycle (that lacks a freewheel) the rear wheel drives the pedals around."}
   },
   "beats": [
-    {"text": "Stop pedalling, and your bike starts clicking. That sound is a tiny ratchet doing its job.", "claims": ["click"],
+    {"text": "Here's why your bike clicks when you stop pedalling. That sound is a tiny ratchet doing its job.", "claims": ["click"],
      "visual": {"type": "freewheel", "mode": "coast", "speed": 0.25}},
     {"text": "It's called a freewheel. It disconnects the drive whenever the wheel spins faster than the pedals, so you can coast without pedalling.", "claims": ["def", "bikes", "coast"],
      "visual": {"continue": true}},
@@ -40,6 +42,6 @@
     {"text": "Follow Mechanism Explainer for more machines, taken apart one moving part at a time.", "kind": "outro", "visual": {"continue": true}}
   ],
   "cover": {"beat": 6, "at": 0.5},
-  "caption": "The click you hear when you coast is the freewheel's pawls sliding over its ratchet teeth. Facts from Wikipedia's article on the freewheel. Diagram drawn by us.",
+  "caption": "Why your bike clicks when you stop pedalling: The click you hear when you coast is the freewheel's pawls sliding over its ratchet teeth. Facts from Wikipedia's article on the freewheel. Diagram drawn by us.",
   "hashtags": ["#bike", "#cycling", "#bikemechanic"]
 }

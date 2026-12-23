@@ -5,8 +5,9 @@ one.
 A topic fails when
 - a quote is not on its source page as fetched,
 - a narrated sentence (other than the outro) cites no claim,
-- a number in the narration, an on-screen label, the headline, the cover or
-  the post caption is neither in a quote nor a checked derivation.
+- a number in the narration, an on-screen label, the hook title, the
+  headline, the search phrase, the cover or the post caption is neither in a
+  quote nor a checked derivation.
 """
 import ast
 import operator
@@ -113,7 +114,7 @@ def check(topic: dict) -> dict:
             number_ok(n, f"beat {i}")
         beats.append({"n": i, "text": beat["text"], "claims": cited, "numbers": nums})
 
-    for field in ("headline", "cover_title", "caption"):
+    for field in ("headline", "hook", "search_phrase", "cover_title", "caption"):
         for n in numbers_in(topic.get(field, "")):
             number_ok(n, field)
 

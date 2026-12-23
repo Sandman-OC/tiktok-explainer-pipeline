@@ -1,0 +1,91 @@
+{
+  "id": "13-lift-safety-brake",
+  "headline": "What stops a lift from falling",
+  "hook": "WHAT IF THE CABLE SNAPS?",
+  "search_phrase": "What happens if an elevator cable snaps",
+  "cover_title": "The governor grabs the rails",
+  "credit": "Wikipedia: Elevator, Elisha Otis",
+  "sources": {
+    "elevator": "https://en.wikipedia.org/wiki/Elevator",
+    "otis": "https://en.wikipedia.org/wiki/Elisha_Otis"
+  },
+  "claims": {
+    "unlikely": {
+      "source": "elevator",
+      "quote": "While it is possible (though extraordinarily unlikely) for an elevator's cable to snap, all elevators in the modern era have been fitted with several safety devices which prevent the elevator from simply free-falling and crashing."
+    },
+    "cables": {
+      "source": "elevator",
+      "quote": "An elevator cab is typically borne by 2 to 6 (up to 12 or more in high rise installations) redundant hoist cables or belts, each of which is capable on its own of supporting the rated load of the elevator plus twenty-five percent more weight."
+    },
+    "governor": {
+      "source": "elevator",
+      "quote": "there is a device which detects whether the elevator is descending faster than its maximum designed speed; if this happens, the device causes copper (or silicon nitride ceramic in high rise installations) brake shoes to clamp down along the vertical rails in the shaft, stopping the elevator quickly, but not so abruptly as to cause injury."
+    },
+    "name": {
+      "source": "elevator",
+      "quote": "This device, called the governor"
+    },
+    "otis-demo": {
+      "source": "otis",
+      "quote": "After giving a public demonstration of his new invention at the New York Crystal Palace in 1854, demand for the safety elevator began to rise."
+    },
+    "otis-halt": {
+      "source": "otis",
+      "quote": "Otis invented the safety elevator, which automatically comes to a halt if the hoisting rope breaks."
+    }
+  },
+  "derived": [
+    {"value": "25", "expr": "25", "note": "twenty-five percent, as the source writes it in words"}
+  ],
+  "beats": [
+    {
+      "text": "What happens if an elevator cable snaps? Almost nothing, because the lift catches itself.",
+      "claims": ["unlikely"],
+      "visual": {"type": "lift_brake", "mode": "normal", "labels": ["car", "guide rail"]}
+    },
+    {
+      "text": "First, a cable snapping is extraordinarily unlikely. A lift usually hangs from 2 to 6 cables.",
+      "claims": ["unlikely", "cables"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "And each one on its own can hold the full rated load, plus 25 percent more.",
+      "claims": ["cables"],
+      "visual": {"type": "stat", "value": "+25%", "label": "each cable alone holds the rated load and more"}
+    },
+    {
+      "text": "But say they all failed. At the top of the shaft sits a wheel called the governor, turned by a rope tied to the car.",
+      "claims": ["governor", "name"],
+      "visual": {"type": "lift_brake", "mode": "normal", "labels": ["governor", "governor rope"], "highlight": "governor"}
+    },
+    {
+      "text": "If the car starts falling faster than its top design speed, weights in the governor fly outwards.",
+      "claims": ["governor"],
+      "visual": {"type": "lift_brake", "mode": "fall", "labels": ["flyweights"]}
+    },
+    {
+      "text": "They catch, the governor rope stops, and it yanks the safety brakes on the car.",
+      "claims": ["governor"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Brake shoes clamp onto the guide rails, stopping the car quickly, but not so hard that it hurts anyone.",
+      "claims": ["governor"],
+      "visual": {"type": "lift_brake", "mode": "fall", "labels": ["safety wedges", "guide rail"], "highlight": "safety wedges"}
+    },
+    {
+      "text": "Elisha Otis showed off the first safety elevator at New York's Crystal Palace in 1854.",
+      "claims": ["otis-demo", "otis-halt"],
+      "visual": {"type": "stat", "value": "1854", "label": "Otis shows a lift that stops itself"}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 6, "at": 0.99},
+  "caption": "What happens if an elevator cable snaps? Each of its 2 to 6 cables can hold the load alone, and if the car still falls too fast, the governor trips brakes that clamp the rails. Based on Wikipedia.",
+  "hashtags": ["#howitworks", "#engineering", "#elevator"]
+}

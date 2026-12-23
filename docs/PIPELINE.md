@@ -1,6 +1,6 @@
 # TikTok video pipeline
 
-This pipeline runs on one Windows PC. It turns a topic file into a finished vertical TikTok video, 1080x1920 and 45 to 90 seconds long, using only free local tools. It never uploads or posts anything. A person uploads each week's batch on TikTok's website.
+This pipeline runs on one Windows PC. It turns a topic file into a finished vertical TikTok video, 1080x1920, using only free local tools. A narrated video runs 45 to 90 seconds; a loop video runs 7 to 10 seconds with no voice. The video steps never upload or post anything; `tiktok.buffer` queues each week's batch on Buffer, which posts it to TikTok.
 
 Each video comes with these files:
 
@@ -18,11 +18,11 @@ Each video comes with these files:
 | `accounts/space` | Space Explainer (`@your.space.handle`), space shown to scale | Kokoro `af_heart`, American English |
 | `accounts/mechanisms` | Mechanism Explainer (`@your.mechanism.handle`), how everyday machines work | Kokoro `bm_george`, British English |
 
-`account.json` holds the brand name, TikTok handle, the YouTube handle kept for later Shorts uploads, bio, voice, accent colour and standing hashtags. Each topic is one file in `topics/`.
+`account.json` holds the brand name, TikTok handle, the YouTube handle kept for later Shorts uploads, bio, voice, accent colour and standing hashtags. Each topic is one file in `topics/`. `drafts/` holds topics made for later tests, such as loop and 3D versions; `make` renders them the same way, but `pack` packs only `topics/`.
 
 ## Setup
 
-Run `sh setup.sh` from Git Bash. It needs `uv` and `curl`. The script creates `.venv` with Python 3.12 and installs `requirements.txt`. It downloads the Kokoro-82M voice model (Apache 2.0) to `models/` and the Natural Earth 1:50m map layers (public domain) to `data/`. The fonts come from `C:/Windows/Fonts` (Segoe UI and Georgia).
+Run `sh setup.sh` from Git Bash. It needs `uv` and `curl`. The script creates `.venv` with Python 3.12 and installs `requirements.txt`. It downloads the Kokoro-82M voice model (Apache 2.0) to `models/`, the Natural Earth 1:50m map layers (public domain) to `data/`, the space photographs and planet textures listed in `tiktok/imagery.py` (CC BY 4.0) to `data/imagery/`, and portable Blender 5.3.1 (GPL, checked against its SHA-256) to `tools/`. The fonts come from `C:/Windows/Fonts` (Segoe UI and Georgia).
 
 After setup, add your own name, email address and any other private words to `private-words.txt`, one per line. That file is never committed. The pipeline refuses any script, caption or on-screen text that contains one of its lines.
 
@@ -34,12 +34,18 @@ A topic file lists:
 - `claims`: each fact, given as a quote copied word for word from one of those pages.
 - `derived`: any number worked out from quoted numbers, written as arithmetic the checker recomputes.
 - `beats`: each spoken sentence, the claims it rests on, and the visual scene under it.
+- `hook`: a title of 3 to 6 words, shown large from the first frame.
+- `search_phrase`: the words people type to find this topic. The caption must start with them, and the first spoken sentence must say them.
+- `format` and `seconds` (loops only): `"format": "loop"` makes a voiceless video `seconds` long, 7 to 10, whose beats carry no text.
+
+Every video opens on a moving scene, never a still number, and its last frames fade back into its first, so TikTok's replay runs on without a jump.
 
 The fact-checker downloads every source page through `curl` and caches it in `cache/sources/`. It fails the topic in any of these cases:
 
 - a quote is not on its page;
 - a number in the narration, the on-screen labels, the headline, the cover title or the caption appears in no cited quote or derivation;
-- a sentence cites no claim (the closing sentence is exempt).
+- a sentence cites no claim (the closing sentence is exempt);
+- the topic breaks one of the rules above on its title, search phrase, opening scene or loop length (`tiktok/rules.py`).
 
 Write numbers that are not years with a thousands comma (`1,600`, not `1600`), so the voice reads them as quantities. Write years as plain digits.
 
@@ -49,12 +55,14 @@ When a site refuses automated reads, save the page in a browser and cache that c
 .venv/Scripts/python.exe -m tiktok.sources <address> <saved .html file>
 ```
 
-Visuals are original drawings. Science topics use to-scale diagrams of the planets and, where a place on Earth helps, a Natural Earth map. Mechanism topics use moving cutaway diagrams of the parts. No scene uses AI-generated images.
+Visuals are original drawings. Science topics use to-scale diagrams of the planets and, where a place on Earth helps, a Natural Earth map. On an account whose `account.json` sets `"imagery": true`, the planets wear Solar System Scope's photographic textures over a Milky Way backdrop, and a scene can show a NASA, ESA or Webb photograph. Each video names its imagery and licence on screen under the source line, as CC BY 4.0 requires. Mechanism topics use moving cutaway diagrams of the parts. A mechanism scene of type `cutaway3d` is modelled and rendered in Blender instead, from a script in `tiktok/blender/`. No scene uses AI-generated images.
+
+Sound is made in code (`tiktok/sound.py`): a soft ambient chord bed that dips under the voice, and short ticks, clacks, chimes and whooshes timed to the motion in each scene. Nothing is downloaded, so no track can draw a copyright claim. The bed fits the video's length exactly, so it also replays without a seam.
 
 To look at a topic's scenes without making the voice or the video, draw a preview sheet. It has one panel per beat and the cover last:
 
 ```
-.venv/Scripts/python.exe -m tiktok.preview accounts/mechanisms/topics/02-geneva-drive.json preview.png --at 0.5
+.venv/Scripts/python.exe -m tiktok.preview accounts/mechanisms/topics/07-pin-tumbler-lock.json preview.png --at 0.5
 ```
 
 `--at` picks the moment in each beat (0 to 1, or several separated by commas), and `--beats` picks beats by number.
@@ -80,14 +88,36 @@ To look at a topic's scenes without making the voice or the video, draw a previe
 For each topic, `make` runs these steps in order:
 
 1. Fact-check the script.
-2. Check for private words.
-3. Synthesise the voice-over with Kokoro.
-4. Transcribe the voice-over with faster-whisper. At least 85% of the script's words must be heard, and the word timings drive the captions.
-5. Check that the length is 45 to 90 seconds.
-6. Render the video and the cover.
+2. Check the topic's shape (title, search phrase, opening scene, loop length) and look for private words.
+3. Synthesise the voice-over with Kokoro and transcribe it with faster-whisper. At least 85% of the script's words must be heard, and the word timings drive the captions. A loop has no voice and skips this step.
+4. Check that the narration lasts 45 to 90 seconds.
+5. Mix the voice with the synthesised effects and ambient bed.
+6. Render the video and the cover. A Blender scene is rendered first and cached in `cache/3d/`.
 7. Write the caption, the AI-label record and the manifest.
 
 A topic that fails a step stops there and says why. The other topics carry on.
+
+## Posting through Buffer
+
+```
+# plan the schedule from the upload packs; needs no key and changes nothing
+python -m tiktok.buffer sync --dry-run
+
+# with BUFFER_API_KEY set: check earlier posts, then queue the next week
+python -m tiktok.buffer sync
+```
+
+`sync` uses only the standard library and curl. It finds each account's TikTok channel on Buffer by its handle and reads back every post it queued before: whether it was sent or failed, its TikTok link, and each new reading of Buffer's metrics (views, average time watched, shares, comments, reactions). Buffer's free plan keeps metrics for 31 days, so the ledger is the lasting record. Then it uploads each verified video not yet queued and schedules it, one a day per account. Days alternate between the account's `post_slots_sydney` times, 7:30 AM and 7:30 PM Sydney time, to test which works better; once one wins, list only that one. A topic with a `post_on` date, such as a sky-event video posted 2 to 4 days before the event, goes out on that Sydney date. Each run queues at most 7 posts per account, plus one wild-card post when the style test has one, and keeps no more than 10 scheduled per channel, the limit of Buffer's free plan. When a week holds two video styles (a topic's `style` field), the days alternate between them. `TEST_PLAN.md` gives what each week of the 60-day test compares. The key goes to curl on its standard input and is never written down. The run writes `out/buffer/ledger.json`, one row per queued video, and `out/buffer/report.json`, the last run's outcome. It is safe to run again: a topic already in the ledger is never queued twice. To take back posts before they go out, list them in `out/buffer/withdraw.json` as `[{"account": ..., "topic": ..., "reason": ...}]`. The next `sync` deletes them from Buffer, marks them withdrawn in the ledger with the reason, and checks that Buffer no longer lists them. A withdrawn topic is never queued again. Its day goes to the next new topic at the same time, or stays empty if none is ready.
+
+```
+# read followers and each video's plays, shares, saves and length from TikTok's public pages
+python -m tiktok.stats --every-hours 6
+
+# write out/buffer/report-<date>.md from the ledger and those readings
+python -m tiktok.report
+```
+
+`stats` needs no key or sign-in. It appends every reading to `out/buffer/public-stats.jsonl`. Reading every few hours lets `report` work out each video's views at 48 hours from the readings either side. The report gives, per video, views at 48 hours, the share of the video watched on average, and likes, shares and saves per 1,000 views, with the medians of rival accounts for comparison. Per account it gives followers and each posting slot's median views at 48 hours, and once a week holds more than one style, each style's median likes and saves per 1,000 views.
 
 ## Tests
 
@@ -95,8 +125,8 @@ A topic that fails a step stops there and says why. The other topics carry on.
 python -m unittest discover -s tests -t .
 ```
 
-The fact-check tests need only the standard library. The speech tests need the packages in `.venv`.
+The fact-check and rules tests need only the standard library. The speech and sound tests need the packages in `.venv`.
 
 ## AI label
 
-TikTok's Community Guidelines ask creators to label AI-generated or significantly edited content "that shows realistic-looking scenes or people". These videos show only drawn diagrams and drawn maps, but the narration is a synthetic voice, so every post switches on TikTok's AI-generated content setting anyway. It costs nothing. `ai-label.json` records this for each video, and the upload packs carry it as the AI flag.
+TikTok's Community Guidelines ask creators to label AI-generated or significantly edited content "that shows realistic-looking scenes or people". These videos show drawn diagrams, drawn maps, Blender renders and real space photographs, none made by AI. The narration is a synthetic voice, which TikTok's help page asks to label, so every post switches on TikTok's AI-generated content setting. The voiceless loops keep it on too, so every post is marked the same way. It costs nothing. `ai-label.json` records this for each video, and the upload packs carry it as the AI flag.

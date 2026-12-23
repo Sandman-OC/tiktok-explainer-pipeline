@@ -29,8 +29,12 @@ def accounts():
 def pack(account, others):
     folder = OUT / account["slug"]
     # probe.json is written by `verify`, so a video it has not checked stays out.
+    # Drafts render into the same folder but are kept for later tests, so only
+    # videos made from topics/ are packed and queued.
+    topics = ACCOUNTS / account["slug"] / "topics"
     videos = sorted(p.parent for p in folder.glob("*/probe.json")
-                    if (p.parent / "video.mp4").exists())
+                    if (p.parent / "video.mp4").exists()
+                    and (topics / f"{p.parent.name}.json").exists())
     if len(account["bio"]) > BIO_LIMIT:
         raise ValueError(f"{account['slug']}: bio is {len(account['bio'])} characters; "
                          f"TikTok allows {BIO_LIMIT}")

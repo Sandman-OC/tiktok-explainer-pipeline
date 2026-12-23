@@ -1,6 +1,8 @@
 {
   "id": "04-zipper",
   "headline": "How a zipper actually locks",
+  "hook": "WHAT HOLDS A ZIPPER SHUT",
+  "search_phrase": "How a zipper works",
   "cover_title": "What really holds a zipper shut",
   "credit": "Wikipedia, Zipper",
   "sources": {
@@ -18,7 +20,7 @@
     "ykk": {"source": "wiki-zipper", "quote": "Japanese manufacturer YKK grew to become the industry giant by the 1980s. YKK held 45 percent of world market share"}
   },
   "beats": [
-    {"text": "A zipper holds a jacket shut with nothing but two rows of tiny teeth and one small slider. Here's the trick.", "claims": ["desc"],
+    {"text": "How a zipper works: it holds a jacket shut with nothing but two rows of tiny teeth and one small slider. Here's the trick.", "claims": ["desc"],
      "visual": {"type": "zipper", "from": 0.0, "to": 0.7}},
     {"text": "The teeth, metal or plastic, are designed to interlock. The slider runs along them.", "claims": ["desc"],
      "visual": {"type": "zipper", "from": 0.7, "to": 0.4, "labels": ["teeth", "slider"], "highlight": "teeth"}},
@@ -40,6 +42,6 @@
      "visual": {"type": "zipper", "from": 0.0, "to": 1.0}}
   ],
   "cover": {"beat": 3, "at": 0.6},
-  "caption": "A zipper's slider has a Y-shaped channel that meshes the two rows of cup-shaped teeth, one tooth at a time. Facts from Wikipedia's article on the zipper. Diagram drawn by us.",
+  "caption": "How a zipper works: A zipper's slider has a Y-shaped channel that meshes the two rows of cup-shaped teeth, one tooth at a time. Facts from Wikipedia's article on the zipper. Diagram drawn by us.",
   "hashtags": ["#zipper", "#design", "#everydaythings"]
 }

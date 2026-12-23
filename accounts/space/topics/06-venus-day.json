@@ -1,6 +1,8 @@
 {
   "id": "06-venus-day",
   "headline": "On Venus, a day is longer than a year",
+  "hook": "A DAY LONGER THAN A YEAR",
+  "search_phrase": "A day on Venus",
   "cover_title": "A day on Venus outlasts its year",
   "credit": "NASA Science, Venus facts",
   "sources": {
@@ -34,7 +36,7 @@
   },
   "beats": [
     {
-      "text": "On Venus, a single day lasts longer than a whole year.",
+      "text": "A day on Venus lasts longer than a whole year there.",
       "claims": [
         "day"
       ],
@@ -161,7 +163,7 @@
     "beat": 0,
     "at": 0.9
   },
-  "caption": "Venus takes 225 Earth days to orbit the Sun but 243 Earth days to turn once, so its day is longer than its year. Figures from NASA's Venus fact page.",
+  "caption": "A day on Venus is longer than its year. Venus takes 225 Earth days to orbit the Sun but 243 Earth days to turn once, so its day is longer than its year. Figures from NASA's Venus fact page.",
   "hashtags": [
     "#venus",
     "#planets",

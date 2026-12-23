@@ -1,0 +1,114 @@
+{
+  "id": "08-venus-morning-star",
+  "post_on": "2026-12-31",
+  "headline": "That bright morning star is Venus",
+  "hook": "THAT MORNING STAR IS VENUS",
+  "search_phrase": "Venus morning star",
+  "cover_title": "Venus, the morning star, at its widest from the Sun",
+  "credit": "Sea and Sky 2027 calendar, NASA Science, Wikipedia",
+  "sources": {
+    "seasky": "https://www.seasky.org/astronomy/astronomy-calendar-2027.html",
+    "elongation": "https://en.wikipedia.org/wiki/Elongation_(astronomy)",
+    "aspects": "https://en.wikipedia.org/wiki/Aspects_of_Venus",
+    "wiki-venus": "https://en.wikipedia.org/wiki/Venus",
+    "nasa-venus": "https://science.nasa.gov/venus/facts/",
+    "nasa-venus-facts": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  "claims": {
+    "jan3": {
+      "source": "seasky",
+      "quote": "January 3 - Venus at Greatest Western Elongation."
+    },
+    "morning-west": {
+      "source": "aspects",
+      "quote": "is a \"morning star\" when it has a western elongation"
+    },
+    "before-sunrise": {
+      "source": "elongation",
+      "quote": "When an inferior planet is visible before sunrise, it is near its greatest western elongation."
+    },
+    "range": {
+      "source": "elongation",
+      "quote": "that for Venus is between 45° and 47°"
+    },
+    "within47": {
+      "source": "wiki-venus",
+      "quote": "As an inferior planet, it always lies within about 47° of the Sun."
+    },
+    "overtakes": {
+      "source": "wiki-venus",
+      "quote": "Venus \"overtakes\" Earth every 584 days as it orbits the Sun."
+    },
+    "orbit": {
+      "source": "nasa-venus",
+      "quote": "or 0.72 astronomical units (1 astronomical unit, abbreviated AU, is the distance from the Sun to Earth)"
+    },
+    "brightest": {
+      "source": "nasa-venus-facts",
+      "quote": "From Earth, Venus is the brightest object in the night sky after our own Moon."
+    }
+  },
+  "beats": [
+    {
+      "text": "That bright Venus morning star you can see before sunrise this week is not a star at all.",
+      "claims": ["before-sunrise", "morning-west"],
+      "visual": {"type": "elongation", "ratio": 0.72, "side": "morning", "from_deg": 10,
+                 "angle_label": "47°", "note": "the morning side of the Sun"}
+    },
+    {
+      "text": "It's the planet Venus, the brightest thing in the night sky after the Moon.",
+      "claims": ["brightest"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Venus orbits closer to the Sun than we do, at 0.72 of Earth's distance.",
+      "claims": ["orbit"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "So from Earth it never strays far from the Sun. It always stays within about 47 degrees of it.",
+      "claims": ["within47"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "The widest it gets is called its greatest elongation, where our line of sight just grazes its orbit.",
+      "claims": ["range"],
+      "visual": {"type": "elongation", "ratio": 0.72, "side": "morning", "from_deg": 30,
+                 "angle_label": "47°", "note": "our sight line grazes its orbit"}
+    },
+    {
+      "text": "On January 3, Venus reaches its greatest western elongation.",
+      "claims": ["jan3"],
+      "visual": {"type": "stat", "body": "venus", "value": "January 3", "label": "greatest western elongation"}
+    },
+    {
+      "text": "West of the Sun means it rises before the Sun does. That's why it shines as a morning star.",
+      "claims": ["morning-west", "before-sunrise"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "For Venus, that widest angle is between 45 and 47 degrees, high in the dawn sky.",
+      "claims": ["range"],
+      "visual": {"type": "stat", "body": "venus", "value": "45° to 47°", "label": "from the Sun at its widest"}
+    },
+    {
+      "text": "Venus overtakes Earth every 584 days, swapping from evening star to morning star and back.",
+      "claims": ["overtakes"],
+      "visual": {"type": "stat", "body": "venus", "value": "584 days", "label": "until it lines up the same way again"}
+    },
+    {
+      "text": "Look east before sunrise. The brightest point there is Venus.",
+      "claims": ["before-sunrise", "brightest"],
+      "visual": {"type": "elongation", "ratio": 0.72, "side": "morning", "from_deg": 44, "to_deg": 44,
+                 "angle_label": "47°", "note": "look east before sunrise"}
+    },
+    {
+      "text": "Follow Space Explainer for the sky drawn to scale.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 4, "at": 0.99},
+  "caption": "Venus morning star: the bright point in the east before sunrise is Venus. It reaches its greatest western elongation on January 3. Orbits drawn to scale from NASA's figures.",
+  "hashtags": ["#venus", "#astronomy", "#space"]
+}

@@ -5,9 +5,14 @@
   "youtube_handle": null,
   "bio": "The universe, drawn to scale. A new space explainer every day.",
   "kind": "science",
+  "imagery": true,
   "voice": "af_heart",
   "lang": "en-us",
   "speed": 1.0,
+  "post_slots_sydney": [
+    "07:30",
+    "19:30"
+  ],
   "accent": "#ffd23f",
   "hashtags": [
     "#space",

@@ -1,0 +1,91 @@
+{
+  "id": "12-voyager-light-day",
+  "headline": "Voyager 1 is now one light-day away",
+  "hook": "A WHOLE DAY AT LIGHTSPEED",
+  "search_phrase": "Voyager 1 one light day",
+  "cover_title": "Voyager 1: a signal takes a whole day",
+  "credit": "NASA Science, Voyager 1, Wikipedia",
+  "sources": {
+    "wiki-voyager": "https://en.wikipedia.org/wiki/Voyager_1",
+    "nasa-voyager": "https://science.nasa.gov/mission/voyager/voyager-1/",
+    "nasa-earth": "https://science.nasa.gov/earth/facts/"
+  },
+  "claims": {
+    "light-day": {
+      "source": "wiki-voyager",
+      "quote": "Voyager 1 became the first spacecraft to reach a distance of one light-day (about 25.9 billion kilometers, or 16.1 billion miles) from Earth on November 18, 2026."
+    },
+    "speed": {
+      "source": "wiki-voyager",
+      "quote": "Voyager 1 is more than 160 astronomical units from the Sun, the most distant human-made object, moving at about 61,000 km/h relative to the Sun."
+    },
+    "launch": {
+      "source": "wiki-voyager",
+      "quote": "The Voyager 1 probe was launched on September 5, 1977"
+    },
+    "years": {
+      "source": "nasa-voyager",
+      "quote": "Now, more than 49 years into its mission, Voyager 1 has reached another unprecedented milestone - a distance one light-day away from Earth."
+    },
+    "interstellar": {
+      "source": "nasa-voyager",
+      "quote": "Voyager 1 is the first human-made object to venture into interstellar space."
+    },
+    "sun-light": {
+      "source": "nasa-earth",
+      "quote": "One Way Light Time to Sun 8.350022 minutes"
+    }
+  },
+  "derived": [
+    {"value": "24", "expr": "24", "note": "a light-day is the distance light covers in 24 hours"},
+    {"value": "48", "expr": "2 * 24", "note": "a question there and an answer back, one light-day each way"},
+    {"value": "170", "expr": "24 * 60 / 8.350022", "tolerance": 0.02, "note": "a light-day over the Sun's 8.350022 light-minutes"}
+  ],
+  "beats": [
+    {
+      "text": "Voyager 1, one light-day from Earth: a radio message to it now takes a whole day to arrive.",
+      "claims": ["light-day"],
+      "visual": {"type": "light_trip", "from": "earth", "to": "voyager", "seconds": 86400, "clock": "h",
+                 "label": "a radio signal to Voyager 1", "from_label": "Earth", "to_label": "Voyager 1"}
+    },
+    {
+      "text": "It became the first spacecraft ever to get that far on November 18, 2026.",
+      "claims": ["light-day"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "One light-day is about 25.9 billion kilometres, the distance light covers in 24 hours.",
+      "claims": ["light-day"],
+      "visual": {"type": "stat", "value": "25.9 billion km", "label": "one light-day", "size": 100}
+    },
+    {
+      "text": "Sunlight reaches us in about 8 minutes. Voyager is about 170 times farther from us than that.",
+      "claims": ["sun-light", "light-day"],
+      "visual": {"type": "stat", "body": "sun", "value": "170 times", "label": "as far as the Sun's light travels to us"}
+    },
+    {
+      "text": "So if engineers ask it a question, the answer comes back 48 hours later.",
+      "claims": ["light-day"],
+      "visual": {"type": "light_trip", "from": "voyager", "to": "earth", "seconds": 86400, "clock": "h",
+                 "label": "the answer coming home", "from_label": "Voyager 1", "to_label": "Earth"}
+    },
+    {
+      "text": "It launched on September 5, 1977, and has been flying for more than 49 years.",
+      "claims": ["launch", "years"],
+      "visual": {"type": "stat", "value": "49 years", "label": "and still sending data"}
+    },
+    {
+      "text": "It is the first human-made object to reach interstellar space, moving at about 61,000 kilometres an hour.",
+      "claims": ["interstellar", "speed"],
+      "visual": {"type": "stat", "value": "61,000 km/h", "label": "relative to the Sun"}
+    },
+    {
+      "text": "Follow Space Explainer for more of space at its real size.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 0, "at": 0.99},
+  "caption": "Voyager 1 one light day: on November 18, 2026, it became the first spacecraft to reach one light-day from Earth, about 25.9 billion km. A message takes a whole day to reach it.",
+  "hashtags": ["#voyager", "#nasa", "#space"]
+}

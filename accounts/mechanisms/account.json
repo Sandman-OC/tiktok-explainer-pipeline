@@ -3,11 +3,15 @@
   "brand": "Mechanism Explainer",
   "handle": "@your.mechanism.handle",
   "youtube_handle": null,
-  "bio": "How everyday machines really work, one gear at a time. New explainer daily.",
+  "bio": "How everyday tech really works, explained simply. New explainer daily.",
   "kind": "mechanism",
   "voice": "bm_george",
   "lang": "en-gb",
   "speed": 1.0,
+  "post_slots_sydney": [
+    "07:30",
+    "19:30"
+  ],
   "accent": "#ff9f1c",
   "hashtags": [
     "#howitworks",

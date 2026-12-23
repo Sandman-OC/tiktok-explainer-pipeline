@@ -1,0 +1,100 @@
+{
+  "id": "10-seatbelt-lock",
+  "headline": "Why your seatbelt locks when you brake hard",
+  "hook": "WHY YOUR SEATBELT LOCKS",
+  "search_phrase": "How does a seatbelt lock",
+  "cover_title": "A swinging weight locks your seatbelt",
+  "credit": "Wikipedia: Seat belt",
+  "sources": {
+    "belt": "https://en.wikipedia.org/wiki/Seat_belt"
+  },
+  "claims": {
+    "elr": {
+      "source": "belt",
+      "quote": "The purpose of locking retractors (sometimes called emergency locking retractors, or ELRs) is to provide the seated occupant the convenience of some free movement of the upper torso within the compartment while providing a method of limiting this movement in the event of a crash."
+    },
+    "pendulum": {
+      "source": "belt",
+      "quote": "A vehicle-sensitive lock is based on a pendulum swung away from its plumb position by rapid deceleration or rollover of the vehicle."
+    },
+    "free": {
+      "source": "belt",
+      "quote": "In the absence of rapid deceleration or rollover, the reel is unlocked and the belt strap may be pulled from the reel against the spring tension of the reel."
+    },
+    "pawl": {
+      "source": "belt",
+      "quote": "When the pendulum swings away from its normal plumb position due to sudden deceleration or rollover, a pawl is engaged, the reel locks and the strap restrains the belted occupant in position."
+    },
+    "webbing": {
+      "source": "belt",
+      "quote": "A webbing-sensitive lock is based on a centrifugal clutch activated by the rapid acceleration of the strap (webbing) from the reel."
+    },
+    "sudden": {
+      "source": "belt",
+      "quote": "causes the reel to lock, restraining the occupant in position."
+    },
+    "bohlin": {
+      "source": "belt",
+      "quote": "The three-point seat belt was developed to its modern form by Swedish inventor Nils Bohlin for Volvo, which introduced it in 1959 as standard equipment."
+    },
+    "free-patent": {
+      "source": "belt",
+      "quote": "Volvo then made the new seat belt design patent open in the interest of safety and made it available to other car manufacturers for free."
+    }
+  },
+  "beats": [
+    {
+      "text": "How does a seatbelt lock? Pull it gently and it slides out. Brake hard and it grabs you.",
+      "claims": ["free", "pawl"],
+      "visual": {"type": "seatbelt", "mode": "pull", "labels": ["webbing"]}
+    },
+    {
+      "text": "The belt winds onto a spring-loaded reel, which keeps it snug against you.",
+      "claims": ["free"],
+      "visual": {"type": "seatbelt", "mode": "pull", "labels": ["spool", "webbing"]}
+    },
+    {
+      "text": "On the side of the reel is a toothed ratchet wheel. And below it hangs a small pendulum.",
+      "claims": ["pendulum"],
+      "visual": {"type": "seatbelt", "mode": "pull", "labels": ["ratchet", "pendulum"], "highlight": "pendulum"}
+    },
+    {
+      "text": "Normally the pendulum hangs straight down, so the reel turns freely.",
+      "claims": ["free", "pendulum"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "But when the car slows suddenly, the pendulum keeps going and swings forward.",
+      "claims": ["pendulum"],
+      "visual": {"type": "seatbelt", "mode": "brake", "labels": ["pendulum", "pawl"]}
+    },
+    {
+      "text": "That tips a pawl up into the teeth, the reel locks, and the belt holds you in place.",
+      "claims": ["pawl"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "There's a second lock too. Yank the belt fast and a spinning catch inside the reel flies out and locks it.",
+      "claims": ["webbing", "sudden"],
+      "visual": {"type": "seatbelt", "mode": "jerk", "labels": ["flyweight"]}
+    },
+    {
+      "text": "Nils Bohlin developed the modern three-point belt for Volvo, which made it standard in 1959.",
+      "claims": ["bohlin"],
+      "visual": {"type": "stat", "value": "1959", "label": "the three-point belt becomes standard"}
+    },
+    {
+      "text": "Volvo then made the design free for every other carmaker to use.",
+      "claims": ["free-patent"],
+      "visual": {"type": "stat", "value": "Free", "label": "Volvo opened the patent to everyone"}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 5, "at": 0.99},
+  "caption": "How does a seatbelt lock? A pendulum swings forward when the car slows suddenly and tips a pawl into the reel's ratchet; a fast yank trips a second, spinning catch. Based on Wikipedia's seat belt article.",
+  "hashtags": ["#howitworks", "#cars", "#safety"]
+}

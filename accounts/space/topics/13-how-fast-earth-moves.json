@@ -1,0 +1,94 @@
+{
+  "id": "13-how-fast-earth-moves",
+  "headline": "You are moving faster than you think",
+  "hook": "YOU ARE MOVING RIGHT NOW",
+  "search_phrase": "How fast is Earth moving",
+  "cover_title": "720,000 km/h around the galaxy",
+  "credit": "NASA planetary fact sheet, NASA Science Sun facts",
+  "sources": {
+    "nssdc": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "nasa-sun": "https://science.nasa.gov/sun/facts/"
+  },
+  "claims": {
+    "diameter": {
+      "source": "nssdc",
+      "quote": "Diameter (km) 4879 12,104 12,756"
+    },
+    "day": {
+      "source": "nssdc",
+      "quote": "Length of Day (hours) 4222.6 2802.0 24.0"
+    },
+    "orbit": {
+      "source": "nssdc",
+      "quote": "Orbital Velocity (km/s) 47.4 35.0 29.8"
+    },
+    "galaxy": {
+      "source": "nasa-sun",
+      "quote": "Our solar system is moving with an average velocity of 450,000 miles per hour (720,000 kilometers per hour)."
+    },
+    "trip": {
+      "source": "nasa-sun",
+      "quote": "But even at this speed, it takes about 230 million years for the Sun to make one complete trip around the Milky Way."
+    }
+  },
+  "derived": [
+    {"value": "1,670", "expr": "3.14159 * 12756 / 24.0", "tolerance": 0.01, "note": "Earth's equator, pi times 12,756 km, once every 24.0 hours"},
+    {"value": "107,000", "expr": "29.8 * 3600", "tolerance": 0.01, "note": "29.8 km/s in km/h"},
+    {"value": "6", "expr": "720000 / 107280", "tolerance": 0.15, "note": "the galactic speed over the orbital speed (6.7)"}
+  ],
+  "beats": [
+    {
+      "text": "How fast is Earth moving? Sitting still, you're actually racing in three ways at once.",
+      "claims": ["day", "orbit", "galaxy"],
+      "visual": {"type": "speeds", "log": true,
+                 "bars": [{"label": "Earth spinning (at the equator)", "value": 1670, "shown": "1,670 km/h"},
+                          {"label": "Earth around the Sun", "value": 107000, "shown": "107,000 km/h"},
+                          {"label": "the Sun around the galaxy", "value": 720000, "shown": "720,000 km/h"}]}
+    },
+    {
+      "text": "First, Earth spins. Its equator is 12,756 kilometres across and goes round once a day.",
+      "claims": ["diameter", "day"],
+      "visual": {"type": "stat", "body": "earth", "spin": true, "spin_rate": 1.2, "value": "1,670 km/h", "label": "at the equator"}
+    },
+    {
+      "text": "So if you stand on the equator, you're moving at about 1,670 kilometres an hour.",
+      "claims": ["diameter", "day"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Second, Earth orbits the Sun at 29.8 kilometres every second.",
+      "claims": ["orbit"],
+      "visual": {"type": "orbit", "body": "earth", "year_days": 365.25, "day_days": 1, "days": 365.25, "note": "29.8 km every second"}
+    },
+    {
+      "text": "That's about 107,000 kilometres an hour.",
+      "claims": ["orbit"],
+      "visual": {"type": "stat", "body": "earth", "value": "107,000 km/h", "label": "around the Sun"}
+    },
+    {
+      "text": "Third, the whole solar system moves around the Milky Way at 720,000 kilometres an hour.",
+      "claims": ["galaxy"],
+      "visual": {"type": "stat", "body": "sun", "value": "720,000 km/h", "label": "around the galaxy"}
+    },
+    {
+      "text": "That's over 6 times faster than our trip around the Sun.",
+      "claims": ["galaxy", "orbit"],
+      "visual": {"type": "speeds", "log": false,
+                 "bars": [{"label": "Earth around the Sun", "value": 107000, "shown": "107,000 km/h"},
+                          {"label": "the Sun around the galaxy", "value": 720000, "shown": "720,000 km/h"}]}
+    },
+    {
+      "text": "And even at that speed, one lap of the galaxy takes about 230 million years.",
+      "claims": ["trip"],
+      "visual": {"type": "stat", "body": "sun", "value": "230 million years", "size": 96, "label": "for one lap of the Milky Way"}
+    },
+    {
+      "text": "Follow Space Explainer for more of space at its real size and speed.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 0, "at": 0.99},
+  "caption": "How fast is Earth moving? About 1,670 km/h spinning at the equator, 107,000 km/h around the Sun, and 720,000 km/h with the Sun around the galaxy. Worked out from NASA's figures.",
+  "hashtags": ["#earth", "#space", "#physics"]
+}

@@ -194,10 +194,15 @@ class Starfield:
                        rnd.uniform(0.25, 1.0), rnd.uniform(0, math.tau), rnd.uniform(0.2, 1.0))
                       for _ in range(n)]
 
-    def draw(self, c, t, top="#05070f", bottom="#0b1430"):
-        gradient_rect(c, skia.Rect(0, 0, W, H), [rgb(top), rgb(bottom)])
+    def draw(self, c, t, top="#05070f", bottom="#0b1430", backdrop=False):
+        """Over a photograph (backdrop) only the brightest third of the
+        stars are drawn, and no gradient."""
+        if not backdrop:
+            gradient_rect(c, skia.Rect(0, 0, W, H), [rgb(top), rgb(bottom)])
         p = skia.Paint(AntiAlias=True)
         for x, y, r, a, ph, depth in self.stars:
+            if backdrop and a < 0.75:
+                continue
             yy = (y + t * 6 * depth) % H
             tw = 0.75 + 0.25 * math.sin(t * 1.7 + ph)
             p.setColor(skia.Color(235, 240, 255, int(255 * a * tw)))

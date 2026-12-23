@@ -8,8 +8,9 @@ import math
 import skia
 
 from .bodies import draw_body
-from .config import SAFE_LEFT, SAFE_RIGHT, STAGE_BOTTOM, STAGE_TOP, W
+from .config import H, SAFE_LEFT, SAFE_RIGHT, STAGE_BOTTOM, STAGE_TOP, W
 from .draw import (clamp, ease, ease_out, gradient_rect, lerp, paint, phase, rgb)
+from .sound import count_events
 from .draw import keep_inside as _inside
 from .draw import label as _label
 
@@ -254,7 +255,7 @@ def stat(c, t, dur, spec, ctx):
     if spec.get("body"):
         draw_body(c, spec["body"], W / 2, MID_Y - 140, 170 * (0.8 + 0.2 * a),
                   spin=t * spec.get("spin_rate", 0.6), alpha=a)
-    _label(c, spec["value"], W / 2, MID_Y + 170, 120, ACCENT, alpha=a)
+    _label(c, spec["value"], W / 2, MID_Y + 170, spec.get("size", 120), ACCENT, alpha=a)
     _label(c, spec.get("label", ""), W / 2, MID_Y + 250, 46, alpha=ease(phase(t, 0.4, 0.6)))
 
 
@@ -310,11 +311,232 @@ def seasons(c, t, dur, spec, ctx):
     _label(c, spec.get("label", ""), W / 2, STAGE_BOTTOM - 10, 40, alpha=ease(phase(t, 0.8, 0.6)))
 
 
+def elongation(c, t, dur, spec, ctx):
+    """Venus's orbit inside Earth's, seen from above, with Earth at the
+    bottom. Venus moves round its orbit until our line of sight just grazes
+    it: its greatest elongation, where the angle between the Sun and Venus
+    is widest.
+
+    spec: ratio (Venus's orbit radius over Earth's), from_deg and to_deg
+    (Venus's angle round the Sun from the Sun-Earth line, over the beat;
+    to_deg defaults to the grazing point), side ("morning", to the left of
+    the Sun as seen from Earth, or "evening"), angle_label (shown at the
+    grazing point), note."""
+    ratio = spec.get("ratio", 0.72)
+    sx, sy = W / 2, MID_Y - 150
+    re = 300
+    rv = re * ratio
+    ex, ey = sx, sy + re
+    c.drawCircle(sx, sy, re, paint(rgb("#ffffff", 0.18), stroke=3))
+    c.drawCircle(sx, sy, rv, paint(rgb("#ffffff", 0.35), stroke=3))
+    draw_body(c, "sun", sx, sy, 58)
+    draw_body(c, "earth", ex, ey, 34, spin=t * 0.8)
+    side = -1 if spec.get("side", "morning") == "morning" else 1
+    # The sight line grazes the orbit where the angle at Venus is a right
+    # angle, so the Sun-Venus line makes acos(ratio) with the Sun-Earth line.
+    graze = math.degrees(math.acos(ratio))
+    p = ease(phase(t, 0.3, dur * 0.6))
+    want = lerp(spec.get("from_deg", 15.0), spec.get("to_deg", graze), p)
+    a = math.radians(want)
+    vx, vy = sx + side * rv * math.sin(a), sy + rv * math.cos(a)
+    c.drawLine(ex, ey, sx, sy, paint(rgb("#ffffff", 0.7), stroke=4))
+    c.drawLine(ex, ey, ex + (vx - ex) * 1.3, ey + (vy - ey) * 1.3, paint(rgb(ACCENT, 0.9), stroke=5))
+    draw_body(c, "venus", vx, vy, 24, spin=t * 0.2)
+    sight = math.degrees(math.atan2(vy - ey, vx - ex))
+    r_arc = 110
+    c.drawArc(skia.Rect(ex - r_arc, ey - r_arc, ex + r_arc, ey + r_arc), -90.0, sight + 90.0,
+              False, paint(rgb(ACCENT), stroke=6))
+    grazing = abs(want - graze) < 0.5
+    shown = spec["angle_label"] if grazing and spec.get("angle_label") else f"{abs(sight + 90):.0f}°"
+    _label(c, shown, ex + side * 190, ey - 40, 60, ACCENT)
+    if grazing:
+        c.drawLine(sx, sy, vx, vy, paint(rgb("#ffffff", 0.45), stroke=3))
+        ux, uy = (sx - vx) / rv, (sy - vy) / rv
+        lx, ly = ex - vx, ey - vy
+        ln = math.hypot(lx, ly)
+        lx, ly = lx / ln, ly / ln
+        q = 24
+        sq = skia.Path()
+        sq.moveTo(vx + ux * q, vy + uy * q)
+        sq.lineTo(vx + (ux + lx) * q, vy + (uy + ly) * q)
+        sq.lineTo(vx + lx * q, vy + ly * q)
+        c.drawPath(sq, paint(rgb("#ffffff", 0.8), stroke=3))
+    fade = ease(phase(t, 0.2, 0.5))
+    _label(c, "Sun", sx, sy - 84, 36, alpha=fade)
+    _label(c, "Earth", ex, ey + 80, 36, alpha=fade)
+    _label(c, "Venus", _inside("Venus", vx + side * 80, 36), vy + 12, 36, alpha=fade)
+    _label(c, spec.get("note", ""), W / 2, STAGE_BOTTOM - 10, 40, alpha=ease(phase(t, 0.8, 0.6)))
+
+
+def light_trip(c, t, dur, spec, ctx):
+    """A pulse of light crossing from one place to another while a clock
+    counts the real travel time.
+
+    spec: from and to (body names, or "voyager"), seconds (the real travel
+    time), clock ("m:s" for minutes and seconds, "h" for hours), label,
+    from_label, to_label, note."""
+    ax, bx, y = SAFE_LEFT + 110, SAFE_RIGHT - 70, MID_Y - 40
+    src, dst = spec.get("from", "sun"), spec.get("to", "earth")
+    for body, x, r in ((src, ax, 95 if src == "sun" else 40), (dst, bx, 40)):
+        if body == "voyager":
+            _voyager(c, x, y)
+        else:
+            draw_body(c, body, x, y, r, spin=t * 0.4)
+    p = phase(t, 0.6, max(0.1, dur - 1.6))
+    x0 = ax + (100 if src == "sun" else 45)
+    c.drawLine(x0, y, bx - 45, y, paint(rgb("#ffffff", 0.18), stroke=3))
+    head = lerp(x0, bx - 45, p)
+    if p > 0:
+        gradient_rect(c, skia.Rect(x0, y - 4, head, y + 4), [rgb(ACCENT, 0.05), rgb(ACCENT, 0.9)],
+                      vertical=False)
+    if 0 < p < 1:
+        c.drawCircle(head, y, 12, paint(rgb("#fff6c8")))
+    secs = spec["seconds"] * p
+    if spec.get("clock", "m:s") == "h":
+        shown = f"{secs / 3600:.0f} hours"
+    else:
+        shown = f"{int(secs // 60)} min {int(secs % 60):02d} s"
+    _label(c, shown, W / 2, y - 200, 92, ACCENT)
+    _label(c, spec.get("label", ""), W / 2, y - 130, 40, alpha=ease(phase(t, 0.3, 0.6)))
+    fade = ease(phase(t, 0.2, 0.5))
+    _label(c, spec.get("from_label", ""), _inside(spec.get("from_label", ""), ax, 36), y + 150, 36, alpha=fade)
+    _label(c, spec.get("to_label", ""), _inside(spec.get("to_label", ""), bx, 36), y + 110, 36, alpha=fade)
+    _label(c, spec.get("note", ""), W / 2, STAGE_BOTTOM - 20, 40, alpha=ease(phase(t, 1.0, 0.6)))
+
+
+def _voyager(c, x, y):
+    """A small drawing of the Voyager probe: its dish, body and boom."""
+    grey = rgb("#d8dde3")
+    c.drawRect(skia.Rect(x - 18, y - 12, x + 18, y + 12), paint(grey))
+    dish = skia.Path()
+    dish.moveTo(x - 42, y - 26)
+    dish.quadTo(x, y - 6, x + 42, y - 26)
+    dish.close()
+    c.drawPath(dish, paint(grey))
+    c.drawLine(x + 18, y + 4, x + 80, y + 30, paint(rgb("#9aa4ad"), stroke=4))
+    c.drawLine(x - 18, y + 4, x - 60, y + 40, paint(rgb("#9aa4ad"), stroke=4))
+
+
+def speeds(c, t, dur, spec, ctx):
+    """Bars for speeds, growing in turn on one scale, each with its figure.
+
+    spec: bars [{label, value, shown, color?}], log (true draws the lengths
+    on a log scale, for speeds hundreds of times apart)."""
+    bars = spec["bars"]
+    top = MID_Y - 75 * len(bars) + 40
+    big = max(b["value"] for b in bars)
+    small = min(b["value"] for b in bars)
+    width = SAFE_RIGHT - SAFE_LEFT
+    step = min(dur * 0.22, 2.5)
+    for i, b in enumerate(bars):
+        g = ease_out(phase(t, 0.4 + i * step, 1.2))
+        if spec.get("log"):
+            frac = 0.1 + 0.9 * math.log(b["value"] / small) / math.log(big / small)
+        else:
+            frac = b["value"] / big
+        y = top + i * 150
+        if g > 0:
+            c.drawRRect(skia.RRect.MakeRectXY(
+                skia.Rect(SAFE_LEFT, y, SAFE_LEFT + max(54, width * frac * g), y + 54), 27, 27),
+                paint(rgb(b.get("color", ACCENT), 0.9)))
+        _label(c, b["label"], SAFE_LEFT, y - 18, 36, alpha=g, align="left")
+        inside = frac * g > 0.55
+        _label(c, b["shown"], SAFE_LEFT + (24 if inside else max(54, width * frac * g) + 20), y + 41, 38,
+               alpha=ease(phase(t, 0.9 + i * step, 0.5)), align="left")
+    if spec.get("log"):
+        _label(c, "bar lengths on a log scale", W / 2, STAGE_BOTTOM - 10, 30, alpha=0.7)
+
+
+def pulsar(c, t, dur, spec, ctx):
+    """A spinning neutron star with two beams swinging round like a
+    lighthouse's, slowed down so the eye can follow, over an optional
+    photograph.
+
+    spec: shown_rate (drawn turns a second), real (the real rate, as text),
+    label, backdrop (an imagery name), fade_in (false keeps the photo up from
+    the first frame, as a loop needs)."""
+    from . import imagery
+    name = spec.get("backdrop")
+    if name and imagery.enabled() and imagery.available(name):
+        fade = ease(phase(t, 0, 0.8)) if spec.get("fade_in", True) else 1.0
+        imagery.draw_photo(c, name, skia.Rect(0, 0, W, H), alpha=0.75 * fade)
+    cx, cy = W / 2, MID_Y - 40
+    ang = math.tau * spec.get("shown_rate", 0.5) * t
+    tilt = math.radians(28)
+    for d in (ang, ang + math.pi):
+        # The beams sit off the spin axis, so each sweeps a cone; seen from
+        # the side the far end swings left and right and brightens as it
+        # turns toward us.
+        toward = math.cos(d)
+        up = 1 if d == ang else -1
+        tip_x = cx + math.sin(tilt) * math.sin(d) * 900
+        tip_y = cy - up * math.cos(tilt) * 560
+        half = 50 + 50 * max(0.0, toward)
+        beam = skia.Path()
+        beam.moveTo(cx, cy)
+        beam.lineTo(tip_x - half, tip_y)
+        beam.lineTo(tip_x + half, tip_y)
+        beam.close()
+        c.drawPath(beam, paint(rgb("#bfe3ff", 0.2 + 0.6 * max(0.0, toward))))
+    c.drawLine(cx, cy - 320, cx, cy + 320, paint(rgb("#ffffff", 0.3), stroke=3))
+    glow = paint(rgb("#9fd2ff", 0.6))
+    glow.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 18))
+    c.drawCircle(cx, cy, 46, glow)
+    c.drawCircle(cx, cy, 30, paint(rgb("#eef7ff")))
+    fade = ease(phase(t, 0.3, 0.6))
+    _label(c, spec.get("real", ""), W / 2, STAGE_BOTTOM - 80, 76, ACCENT, alpha=fade)
+    _label(c, spec.get("label", ""), W / 2, STAGE_BOTTOM - 20, 40, alpha=fade)
+
+
 def _map(c, t, dur, spec, ctx):
     from .mapview import map_scene
     map_scene(c, t, dur, spec, ctx)
 
 
 SCENES = {f.__name__: f for f in (compare, fill, line_up, heights, rings, float_tub,
-                                   orbit, tilt, stat, spot, seasons)}
+                                   orbit, tilt, stat, spot, seasons, elongation,
+                                   light_trip, speeds, pulsar)}
 SCENES["map"] = _map
+
+
+# Sounds: [(seconds into the beat, kind)] from the same timing the scenes draw.
+
+def _line_up_sounds(spec, dur):
+    n = spec["count"]
+    return count_events(lambda t: n * phase(t, 0.6, dur * 0.7), dur, "pop")
+
+
+def _heights_sounds(spec, dur):
+    return [(0.4 + i * dur * 0.25, "thump") for i in range(len(spec["peaks"]))
+            if 0.4 + i * dur * 0.25 < dur]
+
+
+def _stat_sounds(spec, dur):
+    return [(0.1, "chime")]
+
+
+def _speeds_sounds(spec, dur):
+    step = min(dur * 0.22, 2.5)
+    return [(0.4 + i * step, "pop") for i in range(len(spec["bars"])) if 0.4 + i * step < dur]
+
+
+def _light_trip_sounds(spec, dur):
+    # A chime as the light arrives.
+    at = 0.6 + max(0.1, dur - 1.6)
+    return [(at, "chime")] if at < dur else []
+
+
+def _pulsar_sounds(spec, dur):
+    # A tick each time a beam swings past the front, at the drawn rate.
+    rate = spec.get("shown_rate", 0.5)
+    return count_events(lambda t: 2 * rate * t + 0.5, dur, "tick")
+
+
+def _elongation_sounds(spec, dur):
+    # A chime when Venus reaches the grazing point.
+    return [(0.3 + dur * 0.6, "chime")]
+
+
+SOUNDS = {"line_up": _line_up_sounds, "heights": _heights_sounds, "stat": _stat_sounds,
+          "speeds": _speeds_sounds, "light_trip": _light_trip_sounds,
+          "pulsar": _pulsar_sounds, "elongation": _elongation_sounds}

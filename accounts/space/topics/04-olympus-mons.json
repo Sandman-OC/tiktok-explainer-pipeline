@@ -1,6 +1,8 @@
 {
   "id": "04-olympus-mons",
   "headline": "The volcano that makes Everest look small",
+  "hook": "THE VOLCANO THAT DWARFS EVEREST",
+  "search_phrase": "Olympus Mons",
   "cover_title": "Olympus Mons vs Mount Everest",
   "credit": "NASA Science, Mars facts",
   "sources": {
@@ -18,7 +20,7 @@
     {"value": "4.5", "expr": "40000 / 8848", "note": "Olympus Mons, 40 km, over Everest, 8,848 m"}
   ],
   "beats": [
-    {"text": "Mount Everest is Earth's highest peak. Now meet the volcano that dwarfs it.", "claims": ["everest"],
+    {"text": "Mount Everest is Earth's highest peak. Now meet Olympus Mons, the volcano that dwarfs it.", "claims": ["everest"],
      "visual": {"type": "heights", "top_km": 45, "tick_km": 10,
                 "peaks": [{"name": "Mount Everest", "height_km": 8.848, "width_km": 20, "label": "8,848 m", "color": "#e8e8f0", "color2": "#6d7385"},
                           {"name": "Olympus Mons", "height_km": 40, "width_km": 46, "label": "40 km", "color": "#e0703a", "color2": "#5a2412"}]}},

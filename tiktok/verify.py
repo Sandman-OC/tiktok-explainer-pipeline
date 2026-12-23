@@ -3,9 +3,10 @@
     python -m tiktok.verify [out/<account>/<topic> ...]
 
 For each folder: the video is H.264 + AAC, 1080x1920 at 30 fps, 45-90 s
-long, with no title or author metadata; the cover, caption, AI-label record
-and a passed fact-check are present. It also writes contact.png, five frames
-side by side, for a quick look."""
+long (7-10 s for the loop format), with no title or author metadata; its
+last frame matches its first, so TikTok's replay has no jump; the cover,
+caption, AI-label record and a passed fact-check are present. It also writes
+contact.png, five frames side by side, for a quick look."""
 import json
 import re
 import subprocess
@@ -14,7 +15,17 @@ from pathlib import Path
 
 import imageio_ffmpeg
 
+import numpy as np
+
 from .config import FPS, H, MAX_SECONDS, MIN_SECONDS, OUT, W
+from .rules import LOOP_SECONDS
+
+# Mean difference, in 0-255 grey levels at a quarter of full size, below
+# which the last frame counts as the first one again. Measured on rendered
+# videos: a returning end leaves about 0.3, while a frame one to three seconds
+# before the end leaves only 3 to 4.5, because the title, brand and dark
+# backdrop stay put. The limit sits between the two.
+SEAM_LIMIT = 1.5
 
 
 def probe(video: Path) -> dict:
@@ -43,6 +54,21 @@ def contact_sheet(video: Path, seconds: float, path: Path):
                     "-frames:v", "1", str(path)], check=True)
 
 
+def _grey(args):
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    raw = subprocess.run([ff, "-loglevel", "error", *args, "-vf", "scale=270:480,format=gray",
+                          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    frames = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270)
+    return frames.astype(np.float32)
+
+
+def loop_seam(video: Path) -> float:
+    """Mean grey-level difference between the first and the last frame."""
+    first = _grey(["-i", str(video), "-frames:v", "1"])[0]
+    last = _grey(["-sseof", "-0.5", "-i", str(video)])[-1]
+    return float(np.mean(np.abs(first - last)))
+
+
 def check(folder: Path) -> list:
     problems = []
     for name in ("video.mp4", "cover.png", "caption.txt", "ai-label.json", "factcheck.md"):
@@ -55,8 +81,15 @@ def check(folder: Path) -> list:
         problems.append(f"size {p['width']}x{p['height']}")
     if abs(p["fps"] - FPS) > 0.01:
         problems.append(f"{p['fps']} fps")
-    if not MIN_SECONDS <= p["seconds"] <= MAX_SECONDS:
+    manifest = folder / "manifest.json"
+    fmt = json.loads(manifest.read_text(encoding="utf-8")).get("format") if manifest.exists() else None
+    lo, hi = LOOP_SECONDS if fmt == "loop" else (MIN_SECONDS, MAX_SECONDS)
+    # A container's duration can run a frame past its last frame's time.
+    if not lo <= p["seconds"] <= hi + 1.5 / FPS:
         problems.append(f"{p['seconds']:.1f} s long")
+    p["loop_seam"] = round(loop_seam(folder / "video.mp4"), 2)
+    if p["loop_seam"] > SEAM_LIMIT:
+        problems.append(f"last frame differs from the first by {p['loop_seam']} grey levels")
     if p["vcodec"] != "h264" or p["acodec"] != "aac":
         problems.append(f"codecs {p['vcodec']}/{p['acodec']}")
     if p["metadata"]:

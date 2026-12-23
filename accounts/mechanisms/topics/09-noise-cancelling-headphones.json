@@ -1,0 +1,109 @@
+{
+  "id": "09-noise-cancelling-headphones",
+  "headline": "How headphones cancel noise with more sound",
+  "hook": "HOW HEADPHONES ERASE NOISE",
+  "search_phrase": "How do noise cancelling headphones work",
+  "cover_title": "Sound that cancels sound",
+  "credit": "Wikipedia: Active noise control, Noise-cancelling headphones",
+  "sources": {
+    "anc": "https://en.wikipedia.org/wiki/Active_noise_control",
+    "headphones": "https://en.wikipedia.org/wiki/Noise-cancelling_headphones"
+  },
+  "claims": {
+    "what": {
+      "source": "headphones",
+      "quote": "a technology that electronically minimizes external noise by generating sound waves that interfere destructively with incoming sounds"
+    },
+    "pressure": {
+      "source": "anc",
+      "quote": "Sound is a pressure wave, which consists of alternating periods of compression and rarefaction."
+    },
+    "mic": {
+      "source": "headphones",
+      "quote": "Feedforward systems place microphones on the outside of the earcups to monitor environmental noise before it reaches the ear"
+    },
+    "antiphase": {
+      "source": "anc",
+      "quote": "A noise-cancellation speaker emits a sound wave with the same amplitude but with an inverted phase (also known as antiphase) relative to the original sound."
+    },
+    "opposing": {
+      "source": "anc",
+      "quote": "An opposing signal is then generated in the headphones to compensate for"
+    },
+    "interference": {
+      "source": "anc",
+      "quote": "The waves combine to form a new wave, in a process called interference, and effectively cancel each other out - an effect which is called destructive interference."
+    },
+    "low": {
+      "source": "headphones",
+      "quote": "The technology is generally most effective at reducing constant low-frequency sounds such as aircraft engines, air conditioning systems, road noise, and train rumble."
+    },
+    "sudden": {
+      "source": "headphones",
+      "quote": "Sudden or irregular sounds, including speech, alarms, or nearby conversations, are more difficult to eliminate"
+    },
+    "periodic": {
+      "source": "anc",
+      "quote": "Periodic sounds, even complex ones, are easier to cancel than random sounds due to the repetition in the waveform."
+    },
+    "lueg": {
+      "source": "headphones",
+      "quote": "In 1936, German physicist Paul Lueg patented a theoretical system for cancelling sound waves through destructive interference."
+    }
+  },
+  "beats": [
+    {
+      "text": "How do noise-cancelling headphones work? They fight sound with more sound.",
+      "claims": ["what"],
+      "visual": {"type": "anc", "mode": "waves", "show": ["noise", "anti", "sum"], "cancel_from": 0.0, "cancel_to": 1.0}
+    },
+    {
+      "text": "Sound is a pressure wave: air squeezed together, then stretched apart, over and over, all the way to your ear.",
+      "claims": ["pressure"],
+      "visual": {"type": "anc", "mode": "waves", "show": ["noise"], "caption": "squeeze, stretch, squeeze"}
+    },
+    {
+      "text": "A microphone on the outside of each earcup hears that noise before it reaches you.",
+      "claims": ["mic"],
+      "visual": {"type": "anc", "mode": "cup", "labels": ["noise", "microphone"], "highlight": "microphone"}
+    },
+    {
+      "text": "A chip then builds the same wave, the same size, but flipped upside down.",
+      "claims": ["antiphase"],
+      "visual": {"type": "anc", "mode": "waves", "show": ["noise", "anti"], "cancel_from": 1.0, "cancel_to": 1.0, "caption": "same size, flipped"}
+    },
+    {
+      "text": "The speaker inside the earcup plays that flipped wave into your ear, along with your music.",
+      "claims": ["opposing"],
+      "visual": {"type": "anc", "mode": "cup", "cancel_from": 0.0, "cancel_to": 1.0, "labels": ["speaker", "earcup"], "highlight": "speaker"}
+    },
+    {
+      "text": "Where every squeeze meets a stretch, the two cancel out. That's called destructive interference.",
+      "claims": ["interference"],
+      "visual": {"type": "anc", "mode": "waves", "cancel_from": 0.4, "cancel_to": 1.0, "caption": "destructive interference"}
+    },
+    {
+      "text": "It works best on steady, low sounds, like aircraft engines, air conditioning and train rumble.",
+      "claims": ["low"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Sudden sounds, like speech or alarms, are harder, because they don't repeat, so the chip can't predict them.",
+      "claims": ["sudden", "periodic"],
+      "visual": {"type": "anc", "mode": "waves", "kind": "mixed", "cancel_from": 1.0, "cancel_to": 1.0, "caption": "sudden sounds get through"}
+    },
+    {
+      "text": "Paul Lueg patented the idea of cancelling sound with sound in 1936, decades before it fit over your ears.",
+      "claims": ["lueg"],
+      "visual": {"type": "stat", "value": "1936", "label": "the first patent for cancelling sound"}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 5, "at": 0.99},
+  "caption": "How do noise cancelling headphones work? A microphone hears the noise, and the speaker plays the same wave flipped, so the two cancel out. Explanation from Wikipedia's active noise control and noise-cancelling headphones articles.",
+  "hashtags": ["#howitworks", "#headphones", "#tech"]
+}

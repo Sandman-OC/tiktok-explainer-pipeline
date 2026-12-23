@@ -1,6 +1,8 @@
 {
   "id": "07-uranus-tilt",
   "headline": "The planet that rolls around the Sun",
+  "hook": "THE PLANET THAT ROLLS",
+  "search_phrase": "Uranus spins on its side",
   "cover_title": "Uranus spins on its side",
   "credit": "NASA Science, Uranus and Venus facts",
   "sources": {
@@ -47,7 +49,7 @@
   },
   "beats": [
     {
-      "text": "One planet goes around the Sun like a rolling ball.",
+      "text": "Uranus spins on its side, so it goes around the Sun like a rolling ball.",
       "claims": [
         "rolling"
       ],
@@ -195,7 +197,7 @@
     "beat": 0,
     "at": 0.95
   },
-  "caption": "Uranus is tilted by 97.77 degrees, so it orbits the Sun like a rolling ball, and each pole gets a 21-year dark winter. Figures from NASA's Uranus fact page.",
+  "caption": "Uranus spins on its side. Uranus is tilted by 97.77 degrees, so it orbits the Sun like a rolling ball, and each pole gets a 21-year dark winter. Figures from NASA's Uranus fact page.",
   "hashtags": [
     "#uranus",
     "#planets",

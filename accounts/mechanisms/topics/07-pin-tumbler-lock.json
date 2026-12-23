@@ -1,6 +1,8 @@
 {
   "id": "07-pin-tumbler-lock",
   "headline": "Why only your key opens your lock",
+  "hook": "WHY ONLY YOUR KEY WORKS",
+  "search_phrase": "How a key opens a lock",
   "cover_title": "How your key opens a lock",
   "credit": "Wikipedia, Pin tumbler lock",
   "sources": {
@@ -20,7 +22,7 @@
     "yale-jr": {"source": "wiki-lock", "quote": "Later, in 1861, his son Linus Yale Jr. invented and patented a smaller flat key with serrated edges, as well as pins of varying lengths within the lock itself, the same design of the pin-tumbler lock in use today."}
   },
   "beats": [
-    {"text": "A house key is just a strip of metal with bumps along one edge. So why does only yours open your door?", "claims": ["def"],
+    {"text": "How a key opens a lock: a house key is just a strip of metal with bumps along one edge. So why does only yours open your door?", "claims": ["def"],
      "visual": {"type": "lock", "key": "right", "insert": [0, 1], "turn": true}},
     {"text": "Most likely, it's a pin tumbler lock, one of the most widely used lock mechanisms in the world.", "claims": ["widely"],
      "visual": {"type": "lock", "key": "none"}},
@@ -41,6 +43,6 @@
     {"text": "Follow Mechanism Explainer for more machines, taken apart one moving part at a time.", "kind": "outro", "visual": {"continue": true}}
   ],
   "cover": {"beat": 6, "at": 0.98},
-  "caption": "The right key lifts every pin in a pin tumbler lock to the shear point, so the plug can turn. Facts from Wikipedia's article on the pin tumbler lock. Diagram drawn by us.",
+  "caption": "How a key opens a lock: The right key lifts every pin in a pin tumbler lock to the shear point, so the plug can turn. Facts from Wikipedia's article on the pin tumbler lock. Diagram drawn by us.",
   "hashtags": ["#lock", "#keys", "#security"]
 }

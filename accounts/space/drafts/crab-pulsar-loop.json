@@ -1,0 +1,37 @@
+{
+  "id": "crab-pulsar-loop",
+  "format": "loop",
+  "seconds": 8,
+  "headline": "The Crab Pulsar, turning 30 times a second",
+  "hook": "A DEAD STAR, STILL SPINNING",
+  "search_phrase": "Crab Pulsar",
+  "cover_title": "The Crab Nebula and its pulsar",
+  "credit": "Wikipedia: Crab Pulsar",
+  "sources": {
+    "crab": "https://en.wikipedia.org/wiki/Crab_Pulsar"
+  },
+  "claims": {
+    "crab-spin": {
+      "source": "crab",
+      "quote": "the pulsar \"beams\" perform 29.946 revolutions per second."
+    },
+    "crab-1054": {
+      "source": "crab",
+      "quote": "a remnant of the supernova SN 1054, which was widely observed on Earth in the year 1054."
+    }
+  },
+  "derived": [
+    {"value": "30", "expr": "29.946", "tolerance": 0.01, "note": "29.946 turns a second, rounded"}
+  ],
+  "beats": [
+    {
+      "text": "",
+      "claims": ["crab-spin", "crab-1054"],
+      "visual": {"type": "pulsar", "shown_rate": 0.5, "fade_in": false, "backdrop": "crab-webb",
+                 "real": "30 turns a second", "label": "shown slowed right down"}
+    }
+  ],
+  "cover": {"beat": 0, "at": 0.3},
+  "caption": "Crab Pulsar: the dead star at the heart of the Crab Nebula turns about 30 times a second, left by a supernova seen in 1054. Nebula image: NASA, ESA, CSA, STScI, T. Temim (Princeton University).",
+  "hashtags": ["#pulsar", "#crabnebula", "#space"]
+}

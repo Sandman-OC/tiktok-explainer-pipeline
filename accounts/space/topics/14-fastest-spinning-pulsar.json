@@ -1,0 +1,94 @@
+{
+  "id": "14-fastest-spinning-pulsar",
+  "headline": "A dead star spinning 716 times a second",
+  "hook": "A STAR SPINNING 716 TIMES",
+  "search_phrase": "Fastest spinning pulsar",
+  "cover_title": "716 turns a second",
+  "credit": "Wikipedia: Pulsar, Crab Pulsar, PSR J1748-2446ad, Neutron star",
+  "sources": {
+    "pulsar": "https://en.wikipedia.org/wiki/Pulsar",
+    "crab": "https://en.wikipedia.org/wiki/Crab_Pulsar",
+    "fastest": "https://en.wikipedia.org/wiki/PSR_J1748%E2%88%922446ad",
+    "neutron": "https://en.wikipedia.org/wiki/Neutron_star"
+  },
+  "claims": {
+    "lighthouse": {
+      "source": "pulsar",
+      "quote": "This radiation can be observed only when a beam of emission is pointing toward Earth (similar to the way a lighthouse can be seen only when the light is pointed in"
+    },
+    "neutron": {
+      "source": "neutron",
+      "quote": "Neutron stars have a radius on the order of 10 kilometers (6 miles) and a mass of about 1.4 solar masses"
+    },
+    "crab-spin": {
+      "source": "crab",
+      "quote": "The optical pulsar is roughly 20 kilometres (12 mi) in diameter and has a rotational period of 33.392 milliseconds, that is, the pulsar \"beams\" perform 29.946 revolutions per second."
+    },
+    "crab-1054": {
+      "source": "crab",
+      "quote": "The star is the central star in the Crab Nebula, a remnant of the supernova SN 1054, which was widely observed on Earth in the year 1054."
+    },
+    "fastest": {
+      "source": "fastest",
+      "quote": "PSR J1748−2446ad is the fastest-spinning pulsar known, at 716.35 Hz (times per second)"
+    },
+    "equator": {
+      "source": "fastest",
+      "quote": "At its equator it is spinning at approximately 24% of the speed of light, or over 70,000 km per second."
+    }
+  },
+  "derived": [
+    {"value": "30", "expr": "29.946", "tolerance": 0.01, "note": "the Crab Pulsar's 29.946 turns a second, rounded"},
+    {"value": "716", "expr": "716.35", "tolerance": 0.001, "note": "716.35 turns a second, rounded down"}
+  ],
+  "beats": [
+    {
+      "text": "The fastest spinning pulsar known turns 716 times every second. And it's a dead star.",
+      "claims": ["fastest"],
+      "visual": {"type": "pulsar", "shown_rate": 0.6, "real": "716 turns a second", "label": "shown slowed right down"}
+    },
+    {
+      "text": "A pulsar is a neutron star: the collapsed core left after a giant star explodes.",
+      "claims": ["neutron"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "It packs about 1.4 times the mass of our Sun into a ball roughly 10 kilometres in radius.",
+      "claims": ["neutron"],
+      "visual": {"type": "stat", "value": "1.4 Suns", "label": "in a ball about 10 km in radius"}
+    },
+    {
+      "text": "It shoots beams from its poles, and like a lighthouse, we only see it when a beam points at us.",
+      "claims": ["lighthouse"],
+      "visual": {"type": "pulsar", "shown_rate": 0.35, "real": "a beam sweeps past", "label": "like a lighthouse", "backdrop": "crab-webb"}
+    },
+    {
+      "text": "This is the Crab Nebula, left by a supernova seen on Earth in the year 1054.",
+      "claims": ["crab-1054"],
+      "visual": {"type": "pulsar", "shown_rate": 0.5, "real": "the Crab Pulsar", "label": "the Crab Nebula, from Webb", "backdrop": "crab-webb"}
+    },
+    {
+      "text": "The pulsar at its heart is about 20 kilometres wide and turns about 30 times a second.",
+      "claims": ["crab-spin"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "But the record holder spins 716 times a second.",
+      "claims": ["fastest"],
+      "visual": {"type": "stat", "value": "716 a second", "label": "PSR J1748-2446ad, the fastest known"}
+    },
+    {
+      "text": "At its equator, the surface moves at about 24% of the speed of light.",
+      "claims": ["equator"],
+      "visual": {"type": "stat", "value": "24%", "label": "of the speed of light, at its equator"}
+    },
+    {
+      "text": "Follow Space Explainer for more of space at its real size and speed.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 4, "at": 0.99},
+  "caption": "Fastest spinning pulsar: PSR J1748-2446ad turns 716 times a second. The Crab Pulsar turns about 30 times a second inside the Crab Nebula. Nebula image: NASA, ESA, CSA, STScI, T. Temim (Princeton University).",
+  "hashtags": ["#pulsar", "#neutronstar", "#space"]
+}

@@ -15,6 +15,10 @@ HASHTAG_LIMIT = 5
 AI_RULE = ("we require creators to label AI-generated or significantly edited "
            "content that shows realistic-looking scenes or people")
 AI_RULE_URL = "https://www.tiktok.com/community-guidelines/en/integrity-authenticity"
+# TikTok Support, "About AI-generated content", read 23 Dec 2026.
+AI_HELP = ("We also require creators to label all AI-generated content that contains "
+           "realistic images, audio and video, as explained in our Community Guidelines.")
+AI_HELP_URL = "https://www.tiktok.com/support/faq_detail?id=7636670084747893268"
 
 
 def caption(topic, account):
@@ -42,29 +46,38 @@ def utf16_length(text):
 
 def ai_label(topic, account):
     """Whether TikTok's AI-generated label applies to this video, and why."""
+    from . import imagery
     visuals = sorted({b["visual"]["type"] for b in topic["beats"] if "type" in b["visual"]})
     realistic_ai = bool(topic.get("realistic_ai_imagery", False))
-    # Every video's narration is a synthetic voice, so the label goes on for
-    # all of them: the profile setup's checklist asks for it, and TikTok lets
-    # any post carry the label at no cost.
+    loop = topic.get("format") == "loop"
+    # Every narrated video's voice is synthetic, realistic AI audio, which
+    # TikTok's help page asks to label. A loop has no voice, but its label
+    # stays on too so every post on both accounts is marked the same way:
+    # TikTok says the setting does not reduce a video's reach.
+    reason = ("No narration; the label stays on, as on every post of this account. "
+              if loop else
+              "The narration is a synthetic Kokoro voice, realistic AI-generated audio. ")
     return {
         "label_on": True,
-        "label_on_reason": "The narration is a synthetic Kokoro voice, so the post is "
-                           "marked as AI-generated content.",
+        "label_on_reason": reason + "TikTok asks creators \"to label all AI-generated content "
+                           "that contains realistic images, audio and video\".",
+        "label_on_source": AI_HELP_URL,
         "label_required": realistic_ai,
         "decision": ("Label required: the video shows realistic AI-made scenes or people."
                      if realistic_ai else
                      "Not required: nothing in the video is a realistic-looking AI-made scene or person."),
         "rule": AI_RULE,
         "rule_source": AI_RULE_URL,
+        "help_page_rule": AI_HELP,
         "visuals": {
             "drawn_by_code": visuals,
+            "real_imagery": imagery.records(topic, account),
             "ai_generated_pictures": [],
         },
-        "voice": (f"Synthetic narration from Kokoro-82M (voice {account['voice']}), a generic "
-                  "voice that imitates no real person. TikTok's rule names realistic scenes "
-                  "or people, not narration, but the label is switched on for this voice "
-                  "all the same (label_on)."),
+        "sound": "Effects and ambient bed synthesised in code; no music or downloaded audio.",
+        "voice": (None if loop else
+                  f"Synthetic narration from Kokoro-82M (voice {account['voice']}), a generic "
+                  "voice that imitates no real person."),
         "checked": date.today().isoformat(),
     }
 

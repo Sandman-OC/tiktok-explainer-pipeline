@@ -1,6 +1,8 @@
 {
   "id": "03-jupiter-grape",
   "headline": "If Earth were a grape, how big is Jupiter?",
+  "hook": "EARTH IS A GRAPE",
+  "search_phrase": "How big is Jupiter compared to Earth",
   "cover_title": "Earth is a grape. Jupiter is a basketball.",
   "credit": "NASA Science, Jupiter facts",
   "sources": {
@@ -42,7 +44,7 @@
   },
   "beats": [
     {
-      "text": "If Earth were the size of a grape, how big would Jupiter be?",
+      "text": "How big is Jupiter compared to Earth? If Earth were the size of a grape, how big would Jupiter be?",
       "claims": [
         "jup-size"
       ],
@@ -191,7 +193,7 @@
     "beat": 0,
     "at": 0.99
   },
-  "caption": "Jupiter is 11 times wider than Earth: if Earth were a grape, Jupiter would be a basketball. Its Great Red Spot is twice as wide as Earth. Figures from NASA's Jupiter fact page. Sizes drawn to scale.",
+  "caption": "How big is Jupiter compared to Earth? Jupiter is 11 times wider than Earth: if Earth were a grape, Jupiter would be a basketball. Its Great Red Spot is twice as wide as Earth. Figures from NASA's Jupiter fact page. Sizes drawn to scale.",
   "hashtags": [
     "#jupiter",
     "#planets",

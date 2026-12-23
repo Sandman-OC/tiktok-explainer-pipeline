@@ -1,0 +1,113 @@
+{
+  "id": "01-microwave-oven",
+  "headline": "How a microwave really heats your food",
+  "hook": "HOW MICROWAVES HEAT FOOD",
+  "search_phrase": "How does a microwave heat food",
+  "cover_title": "How a microwave heats food",
+  "credit": "Wikipedia: Microwave oven",
+  "sources": {
+    "microwave": "https://en.wikipedia.org/wiki/Microwave_oven"
+  },
+  "claims": {
+    "rotate": {
+      "source": "microwave",
+      "quote": "This induces polar molecules in the food to rotate and produce thermal energy (heat) in a process known as dielectric heating."
+    },
+    "magnetron": {
+      "source": "microwave",
+      "quote": "The development of the cavity magnetron in the United Kingdom made possible the production of electromagnetic waves of a small enough wavelength (microwaves) to efficiently heat up water molecules."
+    },
+    "frequency": {
+      "source": "microwave",
+      "quote": "Typically, consumer ovens work around a nominal 2.45 gigahertz (GHz)"
+    },
+    "cage": {
+      "source": "microwave",
+      "quote": "The cooking chamber is similar to a Faraday cage to prevent the waves from coming out of the oven."
+    },
+    "door": {
+      "source": "microwave",
+      "quote": "microwave radiation cannot pass through the door, while visible light (with its much shorter wavelength) can."
+    },
+    "depth": {
+      "source": "microwave",
+      "quote": "despite the common misconception that microwaved food cooks from the inside out, 2.45 GHz microwaves can only penetrate approximately 1 cm (0.4 in) into most foods."
+    },
+    "conducted": {
+      "source": "microwave",
+      "quote": "The inside portions of thicker foods are mainly heated by heat conducted from the outer 1 cm."
+    },
+    "turntable": {
+      "source": "microwave",
+      "quote": "Between 1964 and 1966, Sharp introduced the first microwave oven with a turntable, an alternative means to promote more even heating of food."
+    },
+    "spencer": {
+      "source": "microwave",
+      "quote": "In 1945, the heating effect of a high-power microwave beam was independently and accidentally discovered by Percy Spencer"
+    },
+    "radarange": {
+      "source": "microwave",
+      "quote": "the Raytheon \"Radarange\", which was first sold in 1947"
+    }
+  },
+  "beats": [
+    {
+      "text": "How does a microwave heat food? It makes the water molecules inside your food twist back and forth.",
+      "claims": ["rotate", "magnetron"],
+      "visual": {"type": "microwave", "mode": "molecules", "heat_from": 0.0, "heat_to": 0.5}
+    },
+    {
+      "text": "Behind the control panel, a part called a magnetron makes microwaves, at about 2.45 gigahertz.",
+      "claims": ["magnetron", "frequency"],
+      "visual": {"type": "microwave", "mode": "oven", "labels": ["magnetron"], "highlight": "magnetron"}
+    },
+    {
+      "text": "The waves fill a metal box that works like a cage, so they can't get out.",
+      "claims": ["cage"],
+      "visual": {"type": "microwave", "mode": "oven", "labels": ["metal box"], "highlight": "metal box"}
+    },
+    {
+      "text": "Even the door stops them, but light, with its much shorter waves, gets through, so you can watch.",
+      "claims": ["door"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Water molecules are lopsided, with a charge at each end. As the waves' field flips, they twist to follow it.",
+      "claims": ["rotate"],
+      "visual": {"type": "microwave", "mode": "molecules", "heat_from": 0.0, "heat_to": 0.4, "labels": ["water molecule"]}
+    },
+    {
+      "text": "All that twisting turns into heat. It's called dielectric heating.",
+      "claims": ["rotate"],
+      "visual": {"type": "microwave", "mode": "molecules", "heat_from": 0.4, "heat_to": 1.0, "caption": "dielectric heating"}
+    },
+    {
+      "text": "And it doesn't cook from the inside out. The waves only reach about 1 centimetre into most food.",
+      "claims": ["depth"],
+      "visual": {"type": "microwave", "mode": "depth", "heat_from": 0.0, "heat_to": 0.35, "labels": ["outer 1 cm"]}
+    },
+    {
+      "text": "The middle only warms up as heat spreads in from that outer layer.",
+      "claims": ["conducted"],
+      "visual": {"type": "microwave", "mode": "depth", "heat_from": 0.35, "heat_to": 1.0, "labels": ["middle"]}
+    },
+    {
+      "text": "The turntable carries your food through the waves, for more even heating. Sharp added it between 1964 and 1966.",
+      "claims": ["turntable"],
+      "visual": {"type": "microwave", "mode": "oven", "heat_from": 0.3, "heat_to": 1.0, "labels": ["turntable", "food"], "highlight": "turntable"}
+    },
+    {
+      "text": "Percy Spencer discovered the heating effect by accident in 1945, and the first microwave oven went on sale in 1947.",
+      "claims": ["spencer", "radarange"],
+      "visual": {"type": "stat", "value": "1945", "label": "microwave heating discovered by accident"}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 8, "at": 0.95},
+  "caption": "How does a microwave heat food? Its waves make the water molecules in food twist back and forth, and that turns into heat, starting in the outer centimetre. Facts from Wikipedia's microwave oven article.",
+  "hashtags": ["#howitworks", "#microwave", "#kitchen"]
+}

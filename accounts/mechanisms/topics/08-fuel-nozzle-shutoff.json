@@ -1,0 +1,97 @@
+{
+  "id": "08-fuel-nozzle-shutoff",
+  "headline": "How a fuel nozzle knows your tank is full",
+  "hook": "HOW THE PUMP KNOWS",
+  "search_phrase": "How does a gas pump know when to stop",
+  "cover_title": "The tiny hole that stops the pump",
+  "credit": "Wikipedia: Fuel dispenser, Venturi effect",
+  "sources": {
+    "dispenser": "https://en.wikipedia.org/wiki/Fuel_dispenser",
+    "venturi": "https://en.wikipedia.org/wiki/Venturi_effect"
+  },
+  "claims": {
+    "cutoff": {
+      "source": "dispenser",
+      "quote": "Most modern pumps have an automatic cut-off feature that stops the flow when the tank is full."
+    },
+    "tube": {
+      "source": "dispenser",
+      "quote": "This is done with an auxiliary sensing tube running from just inside the mouth of the nozzle to a Venturi pump in the pump handle."
+    },
+    "valve": {
+      "source": "dispenser",
+      "quote": "A mechanical valve in the pump handle detects a change of pressure and closes, preventing the flow of fuel."
+    },
+    "venturi": {
+      "source": "venturi",
+      "quote": "The Venturi effect is the reduction in fluid pressure that results when a moving fluid speeds up as it is funneled from one section of a pipe to another, smaller section."
+    },
+    "corson": {
+      "source": "dispenser",
+      "quote": "The shut-off valve was invented in Olean, New York, in 1939 by Richard C. Corson."
+    },
+    "toilet": {
+      "source": "dispenser",
+      "quote": "The sound of a toilet flushing later gave him the idea for a \"butterfly float.\""
+    },
+    "topping": {
+      "source": "dispenser",
+      "quote": "Forcing the pump to deliver a few extra liters may have unexpected deleterious results, including flooding the vapor trap."
+    }
+  },
+  "beats": [
+    {
+      "text": "How does a gas pump know when to stop? The trick is a tiny hole near the tip of the nozzle.",
+      "claims": ["cutoff", "tube"],
+      "visual": {"type": "nozzle", "level_from": 0.2, "level_to": 0.5, "labels": ["sensing hole"]}
+    },
+    {
+      "text": "A thin sensing tube runs from that hole, up inside the spout, to the handle.",
+      "claims": ["tube"],
+      "visual": {"type": "nozzle", "level_from": 0.5, "level_to": 0.6, "labels": ["sensing tube"], "highlight": "sensing tube"}
+    },
+    {
+      "text": "As fuel rushes through a narrow throat in the handle, it speeds up and its pressure drops.",
+      "claims": ["venturi", "tube"],
+      "visual": {"type": "nozzle", "level_from": 0.6, "level_to": 0.65, "labels": ["venturi"]}
+    },
+    {
+      "text": "That low pressure sucks air in through the hole and up the tube. You can see the bubbles.",
+      "claims": ["venturi", "tube"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Now the tank fills. Fuel rises up the neck and covers the hole.",
+      "claims": ["cutoff"],
+      "visual": {"type": "nozzle", "level_from": 0.65, "level_to": 0.95, "labels": ["sensing hole", "fuel"]}
+    },
+    {
+      "text": "No air can get in, so the suction pulls on a diaphragm in the handle.",
+      "claims": ["valve"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "The diaphragm trips a latch, and the valve snaps shut. Click.",
+      "claims": ["valve"],
+      "visual": {"type": "nozzle", "level_from": 0.95, "level_to": 0.95, "labels": ["diaphragm", "valve"], "highlight": "diaphragm"}
+    },
+    {
+      "text": "Richard Corson invented the shut-off valve in 1939, after a flushing toilet gave him the idea.",
+      "claims": ["corson", "toilet"],
+      "visual": {"type": "stat", "value": "1939", "label": "the first automatic shut-off valve"}
+    },
+    {
+      "text": "So when it clicks, stop. Forcing in a few extra litres can flood the car's vapour trap.",
+      "claims": ["topping"],
+      "visual": {"type": "stat", "value": "Stop at the click", "size": 96, "label": "topping up can flood the vapour trap"}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 4, "at": 0.99},
+  "caption": "How does a gas pump know when to stop? A sensing tube near the nozzle tip sucks in air; when fuel covers it, the suction trips a valve in the handle. Mechanism from Wikipedia's fuel dispenser article.",
+  "hashtags": ["#howitworks", "#engineering", "#cars"]
+}

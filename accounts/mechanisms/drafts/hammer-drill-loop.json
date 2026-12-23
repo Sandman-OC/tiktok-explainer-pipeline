@@ -1,0 +1,38 @@
+{
+  "id": "hammer-drill-loop",
+  "format": "loop",
+  "seconds": 8,
+  "headline": "How a hammer drill hammers while it spins",
+  "hook": "SPIN AND HAMMER AT ONCE",
+  "search_phrase": "How does a hammer drill work",
+  "cover_title": "Two ribbed discs make the hammer",
+  "credit": "Wikipedia: Hammer drill",
+  "sources": {
+    "drill": "https://en.wikipedia.org/wiki/Hammer_drill"
+  },
+  "claims": {
+    "cams": {
+      "source": "drill",
+      "quote": "Hammer drills have a cam-action or percussion hammering mechanism, in which two sets of toothed gears mechanically interact with each other to hammer while rotating the drill bit."
+    },
+    "chuck": {
+      "source": "drill",
+      "quote": "With cam-action drills, the chuck has a mechanism whereby the entire chuck and bit move forward and backward on the axis of rotation."
+    },
+    "rotation": {
+      "source": "drill",
+      "quote": "it is the rotation over the cams which causes the hammer motion."
+    }
+  },
+  "beats": [
+    {
+      "text": "",
+      "claims": ["cams", "chuck", "rotation"],
+      "visual": {"type": "hammer_drill", "turns": 1, "labels": ["turning disc", "fixed disc"],
+                 "caption": "ribs ride over ribs: a blow each time"}
+    }
+  ],
+  "cover": {"beat": 0, "at": 0.2},
+  "caption": "How does a hammer drill work? Two toothed discs ride over each other as the bit turns, knocking the chuck and bit forward and back. Mechanism from Wikipedia's hammer drill article.",
+  "hashtags": ["#howitworks", "#tools", "#mechanism"]
+}

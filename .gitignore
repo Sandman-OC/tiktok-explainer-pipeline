@@ -2,6 +2,7 @@
 .venv/
 models/
 data/
+tools/
 # Cached source pages and rendered output
 cache/
 out/

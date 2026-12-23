@@ -7,16 +7,27 @@ import imageio_ffmpeg
 import numpy as np
 import skia
 
-from . import scenes_mechanism, scenes_science
-from .config import (CAPTION_Y, CREDIT_Y, FPS, H, HEADLINE_Y, SAFE_LEFT, W)
+from . import imagery, scenes_household, scenes_mechanism, scenes_science
+from .config import CAPTION_Y, CREDIT_Y, FPS, H, HEADLINE_Y, SAFE_LEFT, SAFE_RIGHT, W
 from .draw import Starfield, draw_block, draw_text, font, gradient_rect, no_text, paint, rgb, text_width, wrap
 
 FADE = 0.35   # crossfade between scenes, seconds
+# Over the last half second the picture fades back to the first frame, so the
+# video ends where it began and TikTok's replay runs on without a jump. The
+# voice-over's silent tail is longer than this, so no caption is on screen.
+LOOP_FADE = 0.5
 _stars = Starfield()
 
 
+MODULES = {"science": (scenes_science,), "mechanism": (scenes_mechanism, scenes_household)}
+
+
 def scene_table(kind):
-    return {"science": scenes_science, "mechanism": scenes_mechanism}[kind].SCENES
+    return {k: v for m in MODULES[kind] for k, v in m.SCENES.items()}
+
+
+def sound_table(kind):
+    return {k: v for m in MODULES[kind] for k, v in m.SOUNDS.items()}
 
 
 def groups(beats, spans, total):
@@ -40,10 +51,33 @@ def draw_scene(c, beats, timing, i, t, ctx):
     s0, s1, o = timing[i]
     spec = beats[o]["visual"]
     if ctx["kind"] == "science":
-        _stars.draw(c, t)
+        if ctx.get("backdrop"):
+            imagery.draw_backdrop(c, t, ctx["backdrop"])
+        _stars.draw(c, t, backdrop=bool(ctx.get("backdrop")))
     elif ctx["kind"] == "mechanism":
         scenes_mechanism.background(c, t)
     scene_table(ctx["kind"])[spec["type"]](c, t - s0, s1 - s0, spec, ctx)
+
+
+def sound_events(beats, timing, ctx, total):
+    """Every sound effect in the video as [(seconds, kind)]: each scene's own
+    clicks and ticks, a whoosh as a new scene comes in, and one as the
+    picture loops back to the start."""
+    sounds = sound_table(ctx["kind"])
+    events, seen = [], set()
+    for i, (s0, s1, o) in enumerate(timing):
+        if o in seen:
+            continue
+        seen.add(o)
+        spec = beats[o]["visual"]
+        if o > 0:
+            events.append((max(0.0, s0 - 0.3), "whoosh"))
+        fn = sounds.get(spec.get("type"))
+        if fn:
+            events += [(s0 + at, kind) for at, kind in fn(spec, s1 - s0) if at < s1 - s0]
+    if len(seen) > 1:
+        events.append((max(0.0, total - LOOP_FADE - 0.3), "whoosh"))
+    return events
 
 
 def _chunks(words, max_words=3, max_chars=20):
@@ -87,7 +121,29 @@ def draw_captions(c, chunks, t, accent):
         return
 
 
+_overlay_cache = {}
+
+
 def draw_overlay(c, t, topic, account, chunks):
+    """Everything drawn over the scene: the still layer (scrims, brand, hook
+    title, credits), then the captions for time t."""
+    key = (topic["id"], topic["hook"], account["slug"])
+    img = _overlay_cache.get(key)
+    if img is None:
+        # The still layer costs about 60 ms to draw, more than the scene
+        # itself, so it is drawn once per video and reused on every frame.
+        arr = np.zeros((H, W, 4), np.uint8)
+        layer = skia.Surface(arr, colorType=skia.kBGRA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
+        with layer as lc:
+            _still_overlay(lc, topic, account)
+        img = layer.makeImageSnapshot()
+        _overlay_cache.clear()
+        _overlay_cache[key] = img
+    c.drawImage(img, 0, 0)
+    draw_captions(c, chunks, t, account["accent"])
+
+
+def _still_overlay(c, topic, account):
     # Top scrim for the headline, bottom scrim for the captions.
     gradient_rect(c, skia.Rect(0, 0, W, 600), [skia.Color(0, 0, 0, 190), skia.Color(0, 0, 0, 0)])
     # Fades out again below the credit line so the scrim leaves no hard edge.
@@ -100,11 +156,30 @@ def draw_overlay(c, t, topic, account, chunks):
     bw = text_width(brand, bf)
     c.drawCircle(W / 2 - bw / 2 - 22, 196, 8, paint(rgb(account["accent"])))
     draw_text(c, brand, W / 2 + 0, 206, bf, rgb("#ffffff", 0.85), shadow=False)
-    draw_block(c, topic["headline"], W / 2, HEADLINE_Y + 56, font("black", 62), rgb("#ffffff"),
-               900, line_h=72, outline=9, outline_color=rgb("#000000"))
-    draw_captions(c, chunks, t, account["accent"])
-    draw_text(c, "Source: " + topic["credit"], SAFE_LEFT, CREDIT_Y, font("semibold", 30),
-              rgb("#ffffff", 0.8), align="left", outline=5, outline_color=rgb("#000000", 0.7))
+    # The short hook title is on screen from the first frame; the longer
+    # headline goes in the caption.
+    draw_block(c, topic["hook"].upper(), W / 2, HEADLINE_Y + 76, font("black", 84), rgb("#ffffff"),
+               920, line_h=94, outline=12, outline_color=rgb("#000000"))
+    lines = credit_lines(topic, account)
+    one = " · ".join(lines)
+    f = font("semibold", 30 if len(lines) == 1 else 26)
+    if text_width(one, f) <= SAFE_RIGHT - SAFE_LEFT:
+        lines = [one]
+    # Two lines start higher so the second stays above TikTok's caption area.
+    y = CREDIT_Y - 32 * (len(lines) - 1)
+    for k, line in enumerate(lines):
+        draw_text(c, line, SAFE_LEFT, y + k * 32, f, rgb("#ffffff", 0.8), align="left",
+                  outline=5, outline_color=rgb("#000000", 0.7))
+
+
+def credit_lines(topic, account):
+    """The source credit, then one line naming the imagery and its licence
+    when the video shows any (CC BY 4.0 asks for the credit on screen)."""
+    lines = ["Source: " + topic["credit"]]
+    used = imagery.credit(topic, account)
+    if used:
+        lines.append("Imagery: " + used)
+    return lines
 
 
 def _surface():
@@ -126,6 +201,11 @@ def frame(c, t, beats, timing, ctx, topic, account, chunks):
         c.restore()
     else:
         draw_scene(c, beats, timing, i, t, ctx)
+    end = ctx.get("end")
+    if end and t > end - LOOP_FADE:
+        c.saveLayerAlpha(None, int(round(255 * min(1.0, (t - (end - LOOP_FADE)) / LOOP_FADE))))
+        draw_scene(c, beats, timing, 0, 0.0, ctx)
+        c.restore()
     draw_overlay(c, t, topic, account, chunks)
 
 
@@ -133,9 +213,13 @@ def render_video(path, wav, total, beats, spans, words, ctx, topic, account):
     timing = groups(beats, spans, total)
     chunks = _chunks(words)
     n = int(math.ceil(total * FPS))
+    ctx = {**ctx, "end": (n - 1) / FPS}
     cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-i", str(wav), "-map", "0:v", "-map", "1:a",
+           # The voice can end a fraction of a frame before the last frame, and
+           # -shortest would then drop that frame, which completes the fade back
+           # to the start; padding the audio keeps every frame.
+           "-i", str(wav), "-map", "0:v", "-map", "1:a", "-af", "apad",
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
            "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
            "-shortest", "-movflags", "+faststart", "-map_metadata", "-1",

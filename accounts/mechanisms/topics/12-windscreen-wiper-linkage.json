@@ -1,0 +1,100 @@
+{
+  "id": "12-windscreen-wiper-linkage",
+  "headline": "How a motor that only spins makes wipers sweep",
+  "hook": "SPIN IN, SWEEP OUT",
+  "search_phrase": "How do windshield wipers work",
+  "cover_title": "Four bars turn a spin into a sweep",
+  "credit": "Wikipedia: Windscreen wiper, Four-bar linkage",
+  "sources": {
+    "wiper": "https://en.wikipedia.org/wiki/Windscreen_wiper",
+    "fourbar": "https://en.wikipedia.org/wiki/Four-bar_linkage"
+  },
+  "claims": {
+    "linkages": {
+      "source": "wiper",
+      "quote": "most in use today are powered by an electric motor through a series of mechanical components, typically two 4-bar linkages in series or parallel."
+    },
+    "coupler": {
+      "source": "fourbar",
+      "quote": "the floating link, which is also called a coupler or connecting rod because it connects an input to the output."
+    },
+    "crank": {
+      "source": "fourbar",
+      "quote": "A crank: can rotate a full 360 degrees"
+    },
+    "rocker": {
+      "source": "fourbar",
+      "quote": "A rocker: can rotate through a limited range of angles which does not include 0° or 180°"
+    },
+    "grashof": {
+      "source": "fourbar",
+      "quote": "If the sum of the shortest and longest link of a planar quadrilateral linkage is less than or equal to the sum of the remaining two links, then the shortest link can rotate fully with respect to a neighboring link."
+    },
+    "anderson": {
+      "source": "wiper",
+      "quote": "American inventor Mary Anderson is popularly credited with devising the first operational windscreen wiper in 1903."
+    },
+    "three": {
+      "source": "wiper",
+      "quote": "At least three inventors patented windscreen cleaning devices at around the same time in 1903; Mary Anderson, Robert Douglass, and John Apjohn."
+    }
+  },
+  "derived": [
+    {"value": "360", "expr": "360", "note": "a full turn in degrees"}
+  ],
+  "beats": [
+    {
+      "text": "How do windshield wipers work, when the motor behind them only ever spins one way?",
+      "claims": ["linkages"],
+      "visual": {"type": "wiper", "speed": 0.5, "labels": ["wiper arm"]}
+    },
+    {
+      "text": "The answer is a four-bar linkage, usually two of them working together.",
+      "claims": ["linkages"],
+      "visual": {"type": "wiper", "speed": 0.5, "labels": ["motor", "crank", "coupler", "rocker"]}
+    },
+    {
+      "text": "The motor turns a short crank, all the way round, a full 360 degrees.",
+      "claims": ["crank"],
+      "visual": {"type": "wiper", "speed": 0.5, "labels": ["crank"], "highlight": "crank"}
+    },
+    {
+      "text": "A long rod, called the coupler, connects the crank to a rocker on the wiper's spindle.",
+      "claims": ["coupler"],
+      "visual": {"type": "wiper", "speed": 0.5, "labels": ["coupler", "rocker"], "highlight": "coupler"}
+    },
+    {
+      "text": "The rocker can't go all the way round. It only swings back and forth through a limited angle.",
+      "claims": ["rocker"],
+      "visual": {"type": "wiper", "speed": 0.5, "labels": ["rocker"], "highlight": "rocker"}
+    },
+    {
+      "text": "Fix the wiper arm to that rocker, and a steady spin becomes a sweep across the glass.",
+      "claims": ["rocker", "crank"],
+      "visual": {"type": "wiper", "speed": 0.5, "labels": ["wiper arm"], "highlight": "wiper arm"}
+    },
+    {
+      "text": "It only works if the lengths are right: the shortest and longest bars together can't be longer than the other two.",
+      "claims": ["grashof"],
+      "visual": {"type": "wiper", "speed": 0.5, "labels": ["crank", "coupler", "rocker"]}
+    },
+    {
+      "text": "Mary Anderson is usually credited with the first working wiper, in 1903.",
+      "claims": ["anderson"],
+      "visual": {"type": "stat", "value": "1903", "label": "the first working windscreen wiper"}
+    },
+    {
+      "text": "Though at least three inventors patented windscreen cleaners that same year.",
+      "claims": ["three"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"type": "wiper", "speed": 0.5, "labels": []}
+    }
+  ],
+  "cover": {"beat": 1, "at": 0.6},
+  "caption": "How do windshield wipers work? The motor spins a crank, and a four-bar linkage turns that spin into the arm's back-and-forth sweep. Based on Wikipedia's windscreen wiper and four-bar linkage articles.",
+  "hashtags": ["#howitworks", "#cars", "#engineering"]
+}

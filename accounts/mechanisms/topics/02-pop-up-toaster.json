@@ -1,0 +1,219 @@
+{
+  "id": "02-pop-up-toaster",
+  "headline": "How your toaster knows when to pop",
+  "hook": "HOW TOASTERS KNOW TO POP",
+  "search_phrase": "How does a toaster know when to pop",
+  "cover_title": "How a toaster knows when to pop",
+  "credit": "Wikipedia: Toaster, Bimetallic strip",
+  "sources": {
+    "toaster": "https://en.wikipedia.org/wiki/Toaster",
+    "bimetal": "https://en.wikipedia.org/wiki/Bimetallic_strip"
+  },
+  "claims": {
+    "lever": {
+      "source": "toaster",
+      "quote": "A lever on the side of the toaster is pressed down, lowering the bread into the toaster and activating the heating elements."
+    },
+    "nichrome": {
+      "source": "toaster",
+      "quote": "cooked using heating elements, often made of nichrome wire, to generate heat and toast the bread"
+    },
+    "marsh": {
+      "source": "toaster",
+      "quote": "The problem of the heating element was solved in 1905 by a young engineer named Albert Marsh, who designed an alloy of nickel and chromium, which came to be known as nichrome."
+    },
+    "maillard": {
+      "source": "toaster",
+      "quote": "When cooked the bread browns due to the maillard reaction."
+    },
+    "done": {
+      "source": "toaster",
+      "quote": "when an internal device determines that the toasting cycle is complete, the toaster turns off and the toast pops up out of the slots"
+    },
+    "sensor": {
+      "source": "toaster",
+      "quote": "The completion of toasting may be determined by a timer (sometimes manually set) or by a thermal sensor, such as a bimetallic strip, located close to the toast."
+    },
+    "strip": {
+      "source": "bimetal",
+      "quote": "A bimetallic strip or bimetal strip is a strip that consists of two strips of different metals which expand at different rates as they are heated."
+    },
+    "bend": {
+      "source": "bimetal",
+      "quote": "The different expansion rates cause the strip to bend one way if heated"
+    },
+    "metals": {
+      "source": "bimetal",
+      "quote": "usually steel and copper, or in some cases steel and brass"
+    },
+    "watts": {
+      "source": "toaster",
+      "quote": "A typical modern two-slice pop-up toaster can draw from 600 to 1200 watts."
+    },
+    "strite": {
+      "source": "toaster",
+      "quote": "The automatic pop-up toaster, which ejects the toast after toasting it, was first patented by Charles Strite in 1921."
+    }
+  },
+  "derived": [
+    {
+      "value": "1,200",
+      "expr": "1200",
+      "note": "the quoted 1200 watts, written with a thousands comma for the voice"
+    }
+  ],
+  "beats": [
+    {
+      "text": "How does a toaster know when to pop? Inside, there's a strip of metal that bends when it gets hot.",
+      "claims": [
+        "sensor",
+        "bend"
+      ],
+      "visual": {
+        "type": "toaster",
+        "stage": "toast",
+        "brown_from": 0.1,
+        "brown_to": 0.5,
+        "bend_from": 0.0,
+        "bend_to": 0.8
+      }
+    },
+    {
+      "text": "Press the lever down, and it lowers the bread and switches on the heating elements.",
+      "claims": [
+        "lever"
+      ],
+      "visual": {
+        "type": "toaster",
+        "stage": "load",
+        "labels": [
+          "lever",
+          "bread"
+        ],
+        "highlight": "lever"
+      }
+    },
+    {
+      "text": "Those elements are usually nichrome wire, an alloy of nickel and chromium, first made for heating elements in 1905.",
+      "claims": [
+        "nichrome",
+        "marsh"
+      ],
+      "visual": {
+        "type": "toaster",
+        "stage": "toast",
+        "brown_from": 0.0,
+        "brown_to": 0.2,
+        "labels": [
+          "heating element"
+        ],
+        "highlight": "heating element"
+      }
+    },
+    {
+      "text": "A typical two-slice toaster draws 600 to 1,200 watts, and the bread browns through what's called the Maillard reaction.",
+      "claims": [
+        "watts",
+        "maillard"
+      ],
+      "visual": {
+        "type": "toaster",
+        "stage": "toast",
+        "brown_from": 0.2,
+        "brown_to": 0.6
+      }
+    },
+    {
+      "text": "Some toasters just use a timer. Others use a bimetallic strip, sitting close to the toast.",
+      "claims": [
+        "sensor"
+      ],
+      "visual": {
+        "type": "toaster",
+        "stage": "toast",
+        "brown_from": 0.6,
+        "brown_to": 0.7,
+        "bend_from": 0.0,
+        "bend_to": 0.3,
+        "labels": [
+          "bimetal strip"
+        ],
+        "highlight": "bimetal strip"
+      }
+    },
+    {
+      "text": "It's two metals bonded together, usually steel and copper, and they expand at different rates as they heat up.",
+      "claims": [
+        "strip",
+        "metals"
+      ],
+      "visual": {
+        "type": "toaster",
+        "mode": "bimetal",
+        "bend_from": 0.0,
+        "bend_to": 0.4,
+        "labels": [
+          "copper",
+          "steel"
+        ]
+      }
+    },
+    {
+      "text": "One side grows more than the other, so the whole strip bends.",
+      "claims": [
+        "bend"
+      ],
+      "visual": {
+        "type": "toaster",
+        "mode": "bimetal",
+        "bend_from": 0.4,
+        "bend_to": 1.0,
+        "labels": [
+          "heat"
+        ]
+      }
+    },
+    {
+      "text": "When the toast is done, the toaster switches off, and the toast pops up out of the slots.",
+      "claims": [
+        "done"
+      ],
+      "visual": {
+        "type": "toaster",
+        "stage": "pop",
+        "brown_from": 0.75,
+        "labels": [
+          "spring"
+        ]
+      }
+    },
+    {
+      "text": "Charles Strite patented the automatic pop-up toaster in 1921.",
+      "claims": [
+        "strite"
+      ],
+      "visual": {
+        "type": "stat",
+        "value": "1921",
+        "label": "the pop-up toaster is patented"
+      }
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {
+        "continue": true
+      }
+    }
+  ],
+  "cover": {
+    "beat": 4,
+    "at": 0.95
+  },
+  "caption": "How does a toaster know when to pop? A timer, or a bimetallic strip of steel and copper that bends as it heats, ends the cycle and the toast pops up. Facts from Wikipedia's toaster and bimetallic strip articles.",
+  "hashtags": [
+    "#howitworks",
+    "#toaster",
+    "#kitchen"
+  ]
+}

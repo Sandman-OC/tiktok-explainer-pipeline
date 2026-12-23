@@ -4,7 +4,7 @@ import json
 import unittest
 
 from tiktok.config import ACCOUNTS
-from tiktok.post import caption
+from tiktok.post import ai_label, caption
 
 
 def load(path):
@@ -42,6 +42,24 @@ class Caption(unittest.TestCase):
         self.topic["caption"] = "🪐" * 1090
         with self.assertRaises(ValueError):
             caption(self.topic, self.account)
+
+
+class AiLabel(unittest.TestCase):
+    """Every post on both accounts carries TikTok's AI-generated label, the
+    voiceless loops included, so the accounts mark every post the same way."""
+
+    def test_a_loop_without_narration_keeps_the_label_on(self):
+        account = load("mechanisms/account.json")
+        topic = load("mechanisms/drafts/hammer-drill-loop.json")
+        label = ai_label(topic, account)
+        self.assertIs(label["label_on"], True)
+        self.assertIsNone(label["voice"])
+
+    def test_a_narrated_video_names_its_synthetic_voice(self):
+        account = load("space/account.json")
+        label = ai_label(load("space/topics/03-jupiter-grape.json"), account)
+        self.assertIs(label["label_on"], True)
+        self.assertIn(account["voice"], label["voice"])
 
 
 if __name__ == "__main__":

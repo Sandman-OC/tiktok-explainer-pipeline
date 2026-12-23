@@ -1,6 +1,9 @@
 {
   "id": "02-earths-to-moon",
+  "post_on": "2026-12-24",
   "headline": "How far away is the Moon, really?",
+  "hook": "HOW FAR IS THE MOON?",
+  "search_phrase": "How far away is the Moon",
   "cover_title": "30 Earths fit between us and the Moon",
   "credit": "NASA Science, Moon and Earth facts",
   "sources": {
@@ -190,7 +193,7 @@
     "beat": 0,
     "at": 0.99
   },
-  "caption": "The Moon is on average 384,400 km away: room for 30 Earths in between. Figures from NASA's Moon and Earth fact pages. The line-up is drawn to scale.",
+  "caption": "How far away is the Moon? The Moon is on average 384,400 km away: room for 30 Earths in between. Figures from NASA's Moon and Earth fact pages. The line-up is drawn to scale.",
   "hashtags": [
     "#moon",
     "#earth",

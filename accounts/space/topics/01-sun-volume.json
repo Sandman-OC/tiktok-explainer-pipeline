@@ -1,6 +1,8 @@
 {
   "id": "01-sun-volume",
   "headline": "How many Earths would fit inside the Sun?",
+  "hook": "HOW MANY EARTHS FIT?",
+  "search_phrase": "How many Earths fit inside the Sun",
   "cover_title": "1.3 million Earths fit inside the Sun",
   "credit": "NASA Science, Sun and Earth facts",
   "sources": {
@@ -15,7 +17,7 @@
     "door-nickel": {"source": "nasa-earth", "quote": "If the Sun were as tall as a typical front door, Earth would be the size of a nickel."}
   },
   "beats": [
-    {"text": "How many Earths would it take to fill the Sun? Make a guess before the end.", "claims": ["sun-volume"],
+    {"text": "How many Earths fit inside the Sun? Make a guess before the end.", "claims": ["sun-volume"],
      "visual": {"type": "compare", "bodies": [{"body": "earth", "radius_km": 6378, "label": "Earth"}, {"body": "sun", "radius_km": 700000, "label": "Sun"}],
                 "from": 0, "to": 1, "fit": 0.6, "gap_km": 60000}},
     {"text": "Start with width. The Sun is about 100 times wider than Earth.", "claims": ["sun-wider"], "visual": {"continue": true}},
@@ -33,6 +35,6 @@
     {"text": "Follow Space Explainer to see the rest of space at its real size.", "kind": "outro", "visual": {"continue": true}}
   ],
   "cover": {"beat": 4, "at": 0.95},
-  "caption": "The Sun is about 100 times wider than Earth, but volume grows in three directions, so it would take 1.3 million Earths to fill it. Figures from NASA's Sun and Earth fact pages. Diagrams are drawn to scale.",
+  "caption": "How many Earths fit inside the Sun? The Sun is about 100 times wider than Earth, but volume grows in three directions, so it would take 1.3 million Earths to fill it. Figures from NASA's Sun and Earth fact pages. Diagrams are drawn to scale.",
   "hashtags": ["#sun", "#earth", "#astronomy"]
 }

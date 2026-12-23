@@ -1,10 +1,12 @@
-"""Stylised planets, moons and the Sun. These are diagrams, not photographs:
-flat colours with simple shading, so nobody mistakes them for real imagery."""
+"""Planets, moons and the Sun. With imagery switched on (see imagery.py) each
+body wears its real surface map, credited on screen; otherwise it is a flat
+stylised drawing with simple shading."""
 import math
 import random
 
 import skia
 
+from . import imagery
 from .draw import draw_image, paint, rgb, sprite
 
 STYLE = {
@@ -80,6 +82,20 @@ def draw_body(c: skia.Canvas, body: str, x: float, y: float, r: float,
     box = skia.Rect(x - r, y - r, x + r, y + r)
     c.save()
     c.clipPath(skia.Path.Circle(x, y, r), doAntiAlias=True)
+    if imagery.enabled() and imagery.available(body):
+        draw_image(c, imagery.sphere(body, r, spin), box)
+        if body != "sun":
+            draw_image(c, _shade(), box)
+    else:
+        _drawn_surface(c, body, x, y, r, spin, box)
+    c.restore()
+    if body == "saturn":
+        _rings(c, x, y, r, ring_tilt, back=False)
+    if alpha < 1:
+        c.restore()
+
+
+def _drawn_surface(c, body, x, y, r, spin, box):
     draw_image(c, _sphere(body), box)
     if r > 3:
         if body == "earth":
@@ -115,11 +131,6 @@ def draw_body(c: skia.Canvas, body: str, x: float, y: float, r: float,
             c.drawOval(skia.Rect.MakeXYWH(x - r * 0.4, y - r * 1.02, r * 0.8, r * 0.22), paint(rgb("#ffffff", 0.8)))
         # Night side, so every body reads as a ball lit from the upper left.
         draw_image(c, _shade(), box)
-    c.restore()
-    if body == "saturn":
-        _rings(c, x, y, r, ring_tilt, back=False)
-    if alpha < 1:
-        c.restore()
 
 
 def _rings(c, x, y, r, tilt, back):

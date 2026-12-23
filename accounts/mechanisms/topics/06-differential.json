@@ -1,6 +1,8 @@
 {
   "id": "06-differential",
   "headline": "How a car's wheels turn at different speeds",
+  "hook": "HOW CARS TURN CORNERS",
+  "search_phrase": "How a car differential works",
   "cover_title": "The gear that lets cars turn corners",
   "credit": "Wikipedia, Differential",
   "sources": {
@@ -18,7 +20,7 @@
     "clock": {"source": "wiki-diff", "quote": "The first proven use of a differential was by Joseph Williamson in a clock in 1720"}
   },
   "beats": [
-    {"text": "When a car turns a corner, its two driven wheels have to spin at different speeds. Here's the gear that makes that possible.", "claims": ["use"],
+    {"text": "How a car differential works. When a car turns a corner, its two driven wheels have to spin at different speeds, and this gear makes that possible.", "claims": ["use"],
      "visual": {"type": "corner"}},
     {"text": "On a bend, the outer wheels travel farther than the inner ones, because they're on a larger radius.", "claims": ["corner"],
      "visual": {"continue": true}},
@@ -39,6 +41,6 @@
     {"text": "Follow Mechanism Explainer for more machines, taken apart one moving part at a time.", "kind": "outro", "visual": {"continue": true}}
   ],
   "cover": {"beat": 6, "at": 0.8},
-  "caption": "A differential lets a car's driven wheels turn at different speeds in a corner, while their average always matches the engine's drive. Facts from Wikipedia's article on the differential. Diagram drawn by us as racks and a gear.",
+  "caption": "How a car differential works: A differential lets a car's driven wheels turn at different speeds in a corner, while their average always matches the engine's drive. Facts from Wikipedia's article on the differential. Diagram drawn by us as racks and a gear.",
   "hashtags": ["#cars", "#gears", "#carmechanic"]
 }

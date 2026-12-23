@@ -1,0 +1,98 @@
+{
+  "id": "10-planets-by-size",
+  "headline": "The planets in order of size, smallest to largest",
+  "hook": "EVERY PLANET, SMALLEST TO BIGGEST",
+  "search_phrase": "Planets in order of size",
+  "cover_title": "All eight planets to scale",
+  "credit": "NASA planetary fact sheet",
+  "sources": {
+    "nssdc": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+  },
+  "claims": {
+    "diameters": {
+      "source": "nssdc",
+      "quote": "Diameter (km) 4879 12,104 12,756 3475 6792 142,984 120,536 51,118 49,528 2376"
+    }
+  },
+  "derived": [
+    {"value": "4,879", "expr": "4879", "note": "Mercury's diameter, with a thousands comma"},
+    {"value": "6,792", "expr": "6792", "note": "Mars's diameter, with a thousands comma"},
+    {"value": "11", "expr": "142984 / 12756", "tolerance": 0.03, "note": "Jupiter's diameter over Earth's"},
+    {"value": "29", "expr": "142984 / 4879", "tolerance": 0.02, "note": "Jupiter's diameter over Mercury's"}
+  ],
+  "beats": [
+    {
+      "text": "Here are the planets in order of size, from the smallest to the biggest, all drawn to scale.",
+      "claims": ["diameters"],
+      "visual": {"type": "compare", "align": "bottom", "from": 0, "to": 1, "fit": 0.3, "gap_km": 2500,
+                 "bodies": [{"body": "mercury", "radius_km": 2439.5, "label": "Mercury"},
+                            {"body": "mars", "radius_km": 3396, "label": "Mars"}]}
+    },
+    {
+      "text": "Mercury is the smallest, just 4,879 kilometres across. Then Mars, at 6,792.",
+      "claims": ["diameters"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Venus and Earth are nearly twins: 12,104 and 12,756 kilometres.",
+      "claims": ["diameters"],
+      "visual": {"type": "compare", "align": "bottom", "from": 0, "to": 3, "fit": 0.3, "gap_km": 2500,
+                 "bodies": [{"body": "mercury", "radius_km": 2439.5, "label": "Mercury"},
+                            {"body": "mars", "radius_km": 3396, "label": "Mars"},
+                            {"body": "venus", "radius_km": 6052, "label": "Venus"},
+                            {"body": "earth", "radius_km": 6378, "label": "Earth"}]}
+    },
+    {
+      "text": "Then a big jump. Neptune is 49,528 kilometres wide, and Uranus a little bigger at 51,118.",
+      "claims": ["diameters"],
+      "visual": {"type": "compare", "align": "bottom", "from": 1, "to": 3, "fit": 0.32, "gap_km": 6000,
+                 "bodies": [{"body": "venus", "radius_km": 6052, "label": "Venus"},
+                            {"body": "earth", "radius_km": 6378, "label": "Earth"},
+                            {"body": "neptune", "radius_km": 24764, "label": "Neptune"},
+                            {"body": "uranus", "radius_km": 25559, "label": "Uranus"}]}
+    },
+    {
+      "text": "Saturn comes next, 120,536 kilometres across, not counting its rings.",
+      "claims": ["diameters"],
+      "visual": {"type": "compare", "align": "bottom", "from": 0, "to": 1, "fit": 0.3, "gap_km": 30000,
+                 "bodies": [{"body": "uranus", "radius_km": 25559, "label": "Uranus"},
+                            {"body": "saturn", "radius_km": 60268, "label": "Saturn"}]}
+    },
+    {
+      "text": "And the biggest of all is Jupiter, at 142,984 kilometres.",
+      "claims": ["diameters"],
+      "visual": {"type": "compare", "align": "bottom", "from": 0, "to": 1, "fit": 0.4, "gap_km": 30000,
+                 "bodies": [{"body": "saturn", "radius_km": 60268, "label": "Saturn"},
+                            {"body": "jupiter", "radius_km": 71492, "label": "Jupiter"}]}
+    },
+    {
+      "text": "That's about 11 Earths side by side, or 29 Mercurys.",
+      "claims": ["diameters"],
+      "visual": {"type": "compare", "align": "bottom", "from": 1, "to": 0, "fit": 0.5, "gap_km": 6000,
+                 "bodies": [{"body": "jupiter", "radius_km": 71492, "label": "Jupiter"},
+                            {"body": "earth", "radius_km": 6378, "label": "Earth"},
+                            {"body": "mercury", "radius_km": 2439.5, "label": "Mercury"}]}
+    },
+    {
+      "text": "Smallest to biggest: Mercury, Mars, Venus, Earth, Neptune, Uranus, Saturn, Jupiter.",
+      "claims": ["diameters"],
+      "visual": {"type": "compare", "align": "bottom", "from": 0, "to": 7, "fit": 0.3, "gap_km": 3000,
+                 "bodies": [{"body": "mercury", "radius_km": 2439.5, "label": "Mercury"},
+                            {"body": "mars", "radius_km": 3396, "label": "Mars"},
+                            {"body": "venus", "radius_km": 6052, "label": "Venus"},
+                            {"body": "earth", "radius_km": 6378, "label": "Earth"},
+                            {"body": "neptune", "radius_km": 24764, "label": "Neptune"},
+                            {"body": "uranus", "radius_km": 25559, "label": "Uranus"},
+                            {"body": "saturn", "radius_km": 60268, "label": "Saturn"},
+                            {"body": "jupiter", "radius_km": 71492, "label": "Jupiter"}]}
+    },
+    {
+      "text": "Follow Space Explainer for more of space at its real size.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 5, "at": 0.99},
+  "caption": "Planets in order of size: Mercury, Mars, Venus, Earth, Neptune, Uranus, Saturn, Jupiter. Diameters from NASA's planetary fact sheet, drawn to scale.",
+  "hashtags": ["#planets", "#solarsystem", "#space"]
+}

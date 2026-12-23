@@ -1,0 +1,96 @@
+{
+  "id": "14-toilet-float-valve",
+  "headline": "How a toilet cistern knows when to stop filling",
+  "hook": "HOW THE TOILET STOPS FILLING",
+  "search_phrase": "How does a toilet fill valve work",
+  "cover_title": "A float on a lever shuts the water off",
+  "credit": "Wikipedia: Ballcock",
+  "sources": {
+    "ballcock": "https://en.wikipedia.org/wiki/Ballcock"
+  },
+  "claims": {
+    "what": {
+      "source": "ballcock",
+      "quote": "A ballcock (also balltap or float valve) is a mechanism or machine for filling water tanks, such as those found in flush toilets, while avoiding overflow"
+    },
+    "basic": {
+      "source": "ballcock",
+      "quote": "In its most basic form the ballcock consists of a valve connected to a hollow, sealed float by means of a lever mounted near the top of the tank."
+    },
+    "rises": {
+      "source": "ballcock",
+      "quote": "When the water level rises, the float rises with it; once it rises to a pre-set level, the lever mechanism forces the valve closed and shuts off the water flow."
+    },
+    "falls": {
+      "source": "ballcock",
+      "quote": "As the water level falls, the float falls with the water and, as the lever arm rotates about the pivot, the piston and washer are moved away from the valve seat, allowing water to enter from the inlet."
+    },
+    "feedback": {
+      "source": "ballcock",
+      "quote": "This is an example of negative feedback and of proportional control."
+    },
+    "alzate": {
+      "source": "ballcock",
+      "quote": "The modern ballcock was invented by José Antonio de Alzate y Ramírez, a Mexican priest and scientist, who described the device in 1790 in the Gaceta de Literatura Méxicana."
+    },
+    "float-cup": {
+      "source": "ballcock",
+      "quote": "An alternative to the traditional ballcock is the float cup, pioneered in 1957 by the Fluidmaster founder Adolf Schoepe, which is integrated with the tank's fill valve and so consumes less space."
+    }
+  },
+  "beats": [
+    {
+      "text": "How does a toilet fill valve work? After a flush, the tank refills and stops all by itself.",
+      "claims": ["what"],
+      "visual": {"type": "float_valve", "level_from": 0.1, "level_to": 0.35, "labels": ["inlet pipe"]}
+    },
+    {
+      "text": "Inside is a hollow, sealed float on the end of a lever arm.",
+      "claims": ["basic"],
+      "visual": {"type": "float_valve", "level_from": 0.35, "level_to": 0.5, "labels": ["float", "float arm"], "highlight": "float"}
+    },
+    {
+      "text": "The other end of the lever works a valve on the water inlet.",
+      "claims": ["basic"],
+      "visual": {"type": "float_valve", "level_from": 0.5, "level_to": 0.6, "labels": ["washer"], "highlight": "washer"}
+    },
+    {
+      "text": "With the tank low, the float hangs down, the washer is pulled off its seat, and water pours in.",
+      "claims": ["falls"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "As the water rises, the float rises with it, and the lever pushes the washer closer to the seat.",
+      "claims": ["rises"],
+      "visual": {"type": "float_valve", "level_from": 0.6, "level_to": 0.9, "labels": ["float", "washer"]}
+    },
+    {
+      "text": "So the flow slows as the tank fills, and at the set level the valve shuts completely.",
+      "claims": ["rises", "feedback"],
+      "visual": {"type": "float_valve", "level_from": 0.9, "level_to": 1.0, "labels": ["washer"]}
+    },
+    {
+      "text": "Engineers call that negative feedback: the fuller it gets, the less it lets in.",
+      "claims": ["feedback"],
+      "visual": {"type": "stat", "value": "Negative feedback", "size": 96, "label": "the fuller it gets, the less it lets in"}
+    },
+    {
+      "text": "The modern version was described in 1790 by José Antonio de Alzate, a Mexican priest and scientist.",
+      "claims": ["alzate"],
+      "visual": {"type": "stat", "value": "1790", "label": "the modern ballcock is described"}
+    },
+    {
+      "text": "Many newer toilets use a compact float cup instead, first made in 1957, but it works the same way.",
+      "claims": ["float-cup"],
+      "visual": {"type": "stat", "value": "1957", "label": "the float cup arrives"}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 4, "at": 0.99},
+  "caption": "How does a toilet fill valve work? A float on a lever rides up with the water and presses a washer onto the inlet, so the tank shuts itself off at the set level. Based on Wikipedia's ballcock article.",
+  "hashtags": ["#howitworks", "#plumbing", "#engineering"]
+}
