@@ -1,7 +1,7 @@
 """The weekly report gives each video's views at 48 hours and its likes,
 shares and saves per 1,000 views, and per style the median likes and saves
 per 1,000 views the style test is judged on. Sources: the growth research's
-changes for the 60-day TikTok test, and the captain's choice of the style
+changes for the 60-day TikTok test, and the owner's choice of the style
 test."""
 import unittest
 from datetime import datetime, timezone

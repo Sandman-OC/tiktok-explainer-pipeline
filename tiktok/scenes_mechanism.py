@@ -11,10 +11,10 @@ import math
 import skia
 
 from .config import SAFE_LEFT, SAFE_RIGHT, STAGE_BOTTOM, STAGE_TOP, W, H
-from .cutaway3d import cutaway3d
+from .cutaway3d import cutaway3d, sounds as _cutaway3d_sounds
 from .sound import count_events
 from .draw import (clamp, quiet, draw_block, ease, ease_out, font, gradient_rect, keep_inside, label,
-                   lerp, paint, phase, rgb)
+                   lerp, lowest_baseline, paint, phase, rgb)
 
 MID_Y = (STAGE_TOP + STAGE_BOTTOM) / 2
 ACCENT = "#ff9f1c"
@@ -53,10 +53,12 @@ def _rot(x, y, cx, cy, a):
 
 
 def _tag(c, text, x, y, tx, ty, alpha, size=38):
-    """A label at (tx, ty) with a thin leader line to the point (x, y)."""
+    """A label at (tx, ty) with a thin leader line to the point (x, y). The
+    label never goes below lowest_baseline(), and its line follows it."""
     if alpha <= 0 or quiet():
         return
     tx = keep_inside(text, tx, size)
+    ty = min(ty, lowest_baseline(size))
     c.drawLine(x, y, tx, ty + (14 if ty < y else -size * 0.9),
                paint(rgb("#ffffff", 0.7 * alpha), stroke=3))
     c.drawCircle(x, y, 6, paint(rgb("#ffffff", alpha)))
@@ -287,7 +289,8 @@ def freewheel(c, t, dur, spec, ctx):
     slide up each gentle slope, then snap down with a click) or "still";
     speed (turns per second); clicks (show a click counter)."""
     teeth = spec.get("teeth", 24)
-    cx, cy = W / 2, MID_Y - 30
+    # Low enough that the labels over the ring clear a two-line hook title.
+    cx, cy = W / 2, MID_Y - 10
     r_out, r_in, depth = 330, 272, 34
     r_hub = 180
     mode = spec.get("mode", "coast")
@@ -345,12 +348,12 @@ def freewheel(c, t, dur, spec, ctx):
 
     fade = ease(phase(t, 0.3, 0.5))
     if _show("ratchet ring", spec):
-        _tag(c, "ratchet teeth", cx + r_in * 0.72, cy - r_in * 0.68, cx + 220, cy - r_out - 50, fade)
+        _tag(c, "ratchet teeth", cx + r_in * 0.72, cy - r_in * 0.68, cx + 220, cy - r_out - 30, fade)
     if _show("pawls", spec):
-        _tag(c, "pawl", tips[0][0], tips[0][1] + 10, cx - 230, cy - r_out - 50, fade)
+        _tag(c, "pawl", tips[0][0], tips[0][1] + 10, cx - 230, cy - r_out - 30, fade)
     if _show("carrier", spec):
         _tag(c, spec.get("carrier_name", "pawl carrier (pedal side)"), cx + 40, cy - 120,
-             cx, cy - r_out - 50, fade, 36)
+             cx, cy - r_out - 30, fade, 36)
     if spec.get("clicks") and mode == "coast":
         label(c, f"{int(2 * ring_a / pitch)} clicks", W / 2, STAGE_TOP + 10, 56, ACCENT, alpha=fade)
     default = {"drive": "pedalling: the pawls catch", "coast": "coasting: the pawls slip",
@@ -507,7 +510,9 @@ def engine(c, t, dur, spec, ctx):
 
     fade = ease(phase(t, 0.3, 0.5))
     if spec.get("stroke_name", True):
-        label(c, name, W / 2, STAGE_TOP, 64, ACCENT)
+        # Set like the other scenes' counters, low and small enough to sit
+        # between a two-line hook title and the top of the spark plug.
+        label(c, name, W / 2, STAGE_TOP + 20, 56, ACCENT)
     tags = {"spark plug": (cx, head_y - 130, cx + 270, head_y - 170),
             "intake valve": (cx - 80, head_y + 4, cx - 280, head_y + 60),
             "exhaust valve": (cx + 80, head_y + 4, cx + 280, head_y + 60),
@@ -646,7 +651,8 @@ def lock(c, t, dur, spec, ctx):
     spec: key ("right", "wrong" or "none"), insert ([from, to]: how far the
     key is pushed in over the beat), turn (the plug turns once the pins line
     up; drawn as the plug dropping, since this is a side view)."""
-    shear = MID_Y - 40
+    # Low enough that the labels over the housing clear a two-line hook title.
+    shear = MID_Y
     floor_y = shear + 210                  # bottom of each pin hole, at the keyway
     house_top = shear - 330
     left, right = SAFE_LEFT, SAFE_RIGHT
@@ -833,5 +839,4 @@ def _stat_sounds(spec, dur):
 SOUNDS = {"escapement": _escapement_sounds, "geneva": _geneva_sounds,
           "freewheel": _freewheel_sounds, "zipper": _zipper_sounds, "engine": _engine_sounds,
           "lock": _lock_sounds, "stat": _stat_sounds,
-          # The 3D Geneva drive turns by the same kinematics as the drawn one.
-          "cutaway3d": _geneva_sounds}
+          "cutaway3d": _cutaway3d_sounds}

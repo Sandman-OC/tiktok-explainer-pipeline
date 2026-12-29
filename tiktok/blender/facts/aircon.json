@@ -1,0 +1,50 @@
+{
+  "model": "aircon",
+  "sources": {
+    "ac": "https://en.wikipedia.org/wiki/Air_conditioning",
+    "vc": "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration"
+  },
+  "claims": {
+    "carry": {
+      "source": "ac",
+      "quote": "Most air conditioners use vapor-compression refrigeration, in which a refrigerant changes between gas and liquid to carry heat out of a space."
+    },
+    "split": {
+      "source": "ac",
+      "quote": "consist of two heat exchangers, an outside unit (the condenser) from which heat is rejected to the environment and an internal heat exchanger (the evaporator, or Fan Coil Unit, FCU) with the piped refrigerant being circulated between the two."
+    },
+    "four": {
+      "source": "vc",
+      "quote": "All such systems have four components: a compressor, a condenser, a thermal expansion valve (also called a throttle valve), and an evaporator."
+    }
+  },
+  "parts": {
+    "indoor unit": [
+      "split"
+    ],
+    "outdoor unit": [
+      "split"
+    ],
+    "evaporator": [
+      "split",
+      "four"
+    ],
+    "condenser": [
+      "split",
+      "four"
+    ],
+    "compressor": [
+      "four"
+    ],
+    "expansion valve": [
+      "four"
+    ],
+    "fan": [
+      "split"
+    ],
+    "refrigerant": [
+      "carry",
+      "split"
+    ]
+  }
+}

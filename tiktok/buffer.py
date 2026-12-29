@@ -257,7 +257,7 @@ def plan(account, packed, rows, now):
 
     A `wildcard` post is the style test's weekly extra, so it takes no day
     of its own: it goes WILDCARD_GAP after the middle day's post."""
-    done = {r["topic"] for r in rows if r.get("post_id")}
+    done = {r["topic"] for r in rows if r.get("post_id") and not r.get("replace")}
     todo = [p for p in packed if p["topic"] not in done]
     wild = [p for p in todo if p.get("wildcard")]
     todo = [p for p in todo if not p.get("wildcard")]
@@ -377,12 +377,16 @@ def record_metrics(row, node):
 def withdraw(key, ledger, now, report):
     """Take back the posts withdraw.json names, before they post. Each entry
     is {account, topic, reason}; the ledger keeps the row, marked withdrawn
-    with the reason, so the topic is never queued again."""
+    with the reason, so the topic is never queued again.
+
+    An entry that also names the `post_id` takes back that one post so a
+    corrected render of the same topic can be queued. Without the id, the
+    next run would take the corrected post back too."""
     if not WITHDRAW.exists():
         return
     for w in json.loads(WITHDRAW.read_text(encoding="utf-8")):
         rows = [r for r in ledger if r["account"] == w["account"] and r["topic"] == w["topic"]
-                and r.get("post_id")]
+                and r.get("post_id") and w.get("post_id", r["post_id"]) == r["post_id"]]
         for r in rows:
             if r.get("status") == "withdrawn":
                 continue
@@ -395,7 +399,7 @@ def withdraw(key, ledger, now, report):
                 report["errors"].append(f"{w['account']} {w['topic']}: {res.get('message')}")
                 continue
             r.update({"status": "withdrawn", "withdrawn_at": iso(now),
-                      "withdraw_reason": w["reason"]})
+                      "withdraw_reason": w["reason"], "replace": "post_id" in w})
             report.setdefault("withdrawn", []).append(
                 {"account": w["account"], "topic": w["topic"], "due_at": r["due_at"]})
         save(LEDGER, ledger)

@@ -4,7 +4,9 @@
 
 For each folder: the video is H.264 + AAC, 1080x1920 at 30 fps, 45-90 s
 long (7-10 s for the loop format), with no title or author metadata; its
-last frame matches its first, so TikTok's replay has no jump; the cover,
+last frame matches its first, so TikTok's replay has no jump; no diagram
+label sits in the caption line or on another label or the title, on any
+frame (from the render's layout.json, tiktok/layout.py); the cover,
 caption, AI-label record and a passed fact-check are present. It also writes
 contact.png, five frames side by side, for a quick look."""
 import json
@@ -17,6 +19,7 @@ import imageio_ffmpeg
 
 import numpy as np
 
+from . import gamehold, layout
 from .config import FPS, H, MAX_SECONDS, MIN_SECONDS, OUT, W
 from .rules import LOOP_SECONDS
 
@@ -70,6 +73,7 @@ def loop_seam(video: Path) -> float:
 
 
 def check(folder: Path) -> list:
+    gamehold.wait_while_playing(f"verify of {folder.name}")
     problems = []
     for name in ("video.mp4", "cover.png", "caption.txt", "ai-label.json", "factcheck.md"):
         if not (folder / name).exists():
@@ -90,6 +94,7 @@ def check(folder: Path) -> list:
     p["loop_seam"] = round(loop_seam(folder / "video.mp4"), 2)
     if p["loop_seam"] > SEAM_LIMIT:
         problems.append(f"last frame differs from the first by {p['loop_seam']} grey levels")
+    problems += layout.check(folder)
     if p["vcodec"] != "h264" or p["acodec"] != "aac":
         problems.append(f"codecs {p['vcodec']}/{p['acodec']}")
     if p["metadata"]:

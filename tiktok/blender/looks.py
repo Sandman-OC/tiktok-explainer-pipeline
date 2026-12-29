@@ -26,6 +26,15 @@ PASTEL = {
     # Saturated orange, as in the studio look, so a highlighted part stands
     # apart from the coral key pins and the peach plug.
     "accent": (1.0, 0.42, 0.04),
+    # Roles the household models add: white and black plastic housings,
+    # see-through covers, and glowing state colours (heat, cold, light, signal).
+    "plastic": (0.97, 0.93, 0.9),
+    "black": (0.36, 0.36, 0.5),
+    "glass": (0.8, 0.92, 1.0),
+    "hot": (1.0, 0.36, 0.3),
+    "cold": (0.36, 0.7, 1.0),
+    "glow": (1.0, 0.93, 0.55),
+    "signal": (0.5, 1.0, 0.62),
 }
 
 
@@ -46,7 +55,9 @@ def sides(n):
     return max(6, n // 8) if low() else n
 
 
-def material(name, color, metallic, rough, emit=0.0, role=None):
+def material(name, color, metallic, rough, emit=0.0, role=None, alpha=1.0):
+    """alpha below 1 makes a see-through part, such as a glass cover, in
+    either look; it is blended, so parts behind it still show."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
@@ -62,6 +73,11 @@ def material(name, color, metallic, rough, emit=0.0, role=None):
     if emit:
         b.inputs["Emission Color"].default_value = (*color, 1)
         b.inputs["Emission Strength"].default_value = emit
+    # Kept so a model can fade a part's glow up and down (kit.glow).
+    m["emit"] = emit
+    if alpha < 1:
+        b.inputs["Alpha"].default_value = alpha
+        m.surface_render_method = "BLENDED"
     return m
 
 

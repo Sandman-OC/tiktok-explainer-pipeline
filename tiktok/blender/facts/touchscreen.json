@@ -1,0 +1,47 @@
+{
+  "model": "touchscreen",
+  "sources": {
+    "ts": "https://en.wikipedia.org/wiki/Touchscreen"
+  },
+  "claims": {
+    "cross": {
+      "source": "ts",
+      "quote": "crossing of one electrical conductor with another electrical conductor, but with no direct electrical contact, forms a capacitor"
+    },
+    "finger": {
+      "source": "ts",
+      "quote": "Any significant change in the strength of the signal sensed is used to determine if a finger is present or not at an intersection."
+    },
+    "grid": {
+      "source": "ts",
+      "quote": "The capacitance change at every intersection on the grid can be measured to accurately determine one or more touch locations."
+    },
+    "role": {
+      "source": "ts",
+      "quote": "Each trace of an x/y mutual capacitance array only has one function, it is either an input or an output."
+    }
+  },
+  "parts": {
+    "cover glass": [
+      "finger"
+    ],
+    "drive lines": [
+      "cross",
+      "role"
+    ],
+    "sense lines": [
+      "cross",
+      "role"
+    ],
+    "display": [
+      "grid"
+    ],
+    "finger": [
+      "finger"
+    ],
+    "touch point": [
+      "grid",
+      "finger"
+    ]
+  }
+}

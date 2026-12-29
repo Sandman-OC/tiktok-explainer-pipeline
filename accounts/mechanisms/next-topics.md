@@ -19,20 +19,22 @@ Each line gives the question people search, which becomes the topic's `search_ph
 
 ## Next
 
-1. How does a fridge keep cold: the refrigerant boils inside, and its heat leaves through the coils at the back.
-2. How does a touchscreen work: your finger changes the charge on a grid of fine wires.
-3. How does a car key fob unlock the car: a coded radio signal that changes every press.
-4. How does a kettle switch itself off: steam heats a bimetal disc until it snaps.
-5. How does an induction cooktop work: a changing magnetic field heats the pan itself.
-6. How does a smoke alarm detect smoke: smoke breaks a light beam, or slows a current through ionised air.
-7. How does tap to pay work: the card is powered by the reader's field and answers with a one-time code.
-8. How do automatic doors know you're there: a radar or infrared sensor sees you coming.
-9. How does a barcode scanner read a barcode: light reflects off the white bars, not the black ones.
-10. How does a clicky pen work: a rotating cam that turns a little every click.
-11. How does a washing machine spin clothes dry: the drum throws water out through its holes.
-12. How does an air conditioner cool a room: a heat pump moves heat outside.
-13. How does wireless charging work: two coils, one in the pad and one in the phone.
-14. How does an LED light work: electrons drop into holes and give off light.
+Each of these has a Blender model in `tiktok/blender/` for the 3D studio and low-poly test, named after the line. Its fact record in `tiktok/blender/facts/` holds the source quotes a topic can cite.
+
+1. How does a fridge keep cold: the refrigerant boils inside, and its heat leaves through the coils at the back (model `fridge`).
+2. How does a touchscreen work: your finger changes the charge on a grid of fine wires (model `touchscreen`).
+3. How does a car key fob unlock the car: a coded radio signal that changes every press (model `keyfob`).
+4. How does a kettle switch itself off: steam heats a bimetallic strip until it flexes and trips the switch (model `kettle`).
+5. How does an induction cooktop work: a changing magnetic field heats the pan itself (model `induction`).
+6. How does a smoke alarm detect smoke: smoke scatters a light beam onto a sensor, or slows a current through ionised air (model `smokealarm`, kinds `photo` and `ion`).
+7. How does tap to pay work: the card is powered by the reader's field and answers with a one-time code (model `tappay`).
+8. How do automatic doors know you're there: a radar or infrared sensor sees you coming (model `autodoor`).
+9. How does a barcode scanner read a barcode: light reflects off the white spaces, not the black bars (model `barcode`).
+10. How does a clicky pen work: a rotating cam that turns a little every click (model `clickpen`).
+11. How does a washing machine spin clothes dry: the drum throws water out through its holes (model `washer`).
+12. How does an air conditioner cool a room: a heat pump moves heat outside (model `aircon`).
+13. How does wireless charging work: two coils, one in the pad and one in the phone (model `wireless`).
+14. How does an LED light work: electrons drop into holes and give off light (model `led`).
 
 ## Loops
 

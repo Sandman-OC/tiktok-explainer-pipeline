@@ -1,0 +1,55 @@
+{
+  "model": "led",
+  "sources": {
+    "led": "https://en.wikipedia.org/wiki/Light-emitting_diode",
+    "phys": "https://en.wikipedia.org/wiki/Light-emitting_diode_physics"
+  },
+  "claims": {
+    "recombine": {
+      "source": "led",
+      "quote": "Electrons in the semiconductor recombine with electron holes, thereby releasing energy in the form of photons."
+    },
+    "colour": {
+      "source": "led",
+      "quote": "The color of the light (corresponding to the energy of the photons) is determined by the energy required for electrons to cross the band gap of the semiconductor."
+    },
+    "reverse": {
+      "source": "led",
+      "quote": "No current flows and no light is emitted if voltage is applied in the reverse direction."
+    },
+    "junction": {
+      "source": "phys",
+      "quote": "The p-n junction in any direct band gap material emits light when electric current flows through it"
+    }
+  },
+  "parts": {
+    "LED": [
+      "recombine",
+      "reverse"
+    ],
+    "chip": [
+      "junction",
+      "colour"
+    ],
+    "p-type layer": [
+      "junction"
+    ],
+    "n-type layer": [
+      "junction"
+    ],
+    "junction": [
+      "junction",
+      "recombine"
+    ],
+    "electrons": [
+      "recombine"
+    ],
+    "holes": [
+      "recombine"
+    ],
+    "light": [
+      "recombine",
+      "colour"
+    ]
+  }
+}

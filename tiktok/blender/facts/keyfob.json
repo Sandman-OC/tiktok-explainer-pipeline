@@ -1,0 +1,54 @@
+{
+  "model": "keyfob",
+  "sources": {
+    "rks": "https://en.wikipedia.org/wiki/Remote_keyless_system",
+    "roll": "https://en.wikipedia.org/wiki/Rolling_code"
+  },
+  "claims": {
+    "send": {
+      "source": "rks",
+      "quote": "When a button is pushed, it sends a coded signal by radio waves to a receiver unit in the car, which locks or unlocks the door."
+    },
+    "rotate": {
+      "source": "rks",
+      "quote": "Modern systems since the mid-1990s implement encryption as well as rotating entry codes to prevent car thieves from intercepting and spoofing the signal."
+    },
+    "next": {
+      "source": "roll",
+      "quote": "Transmitter sends 'next' code in sequence Receiver compares 'next' to its calculated 'next' code"
+    },
+    "replay": {
+      "source": "roll",
+      "quote": "a simple form of replay attack, where an eavesdropper records the transmission and replays it at a later time"
+    }
+  },
+  "parts": {
+    "button": [
+      "send"
+    ],
+    "battery": [
+      "send"
+    ],
+    "chip": [
+      "rotate",
+      "next"
+    ],
+    "antenna": [
+      "send"
+    ],
+    "radio signal": [
+      "send"
+    ],
+    "code": [
+      "next",
+      "replay"
+    ],
+    "receiver": [
+      "send",
+      "next"
+    ],
+    "lock": [
+      "send"
+    ]
+  }
+}

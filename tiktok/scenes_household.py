@@ -157,7 +157,9 @@ def seatbelt(c, t, dur, spec, ctx):
     sharp tug: the spool's own catch flies out and locks it), labels,
     highlight, caption."""
     mode = spec.get("mode", "pull")
-    sx, sy = W / 2 - 60, MID_Y + 20
+    # The reel sits high enough that the pendulum hanging under it, and its
+    # label, stay inside the stage, above the captions.
+    sx, sy = W / 2 - 60, MID_Y - 80
     r_spool, r_ratchet = 150, 190
     teeth = 18
     lock_t = dur * 0.45
@@ -225,7 +227,7 @@ def seatbelt(c, t, dur, spec, ctx):
         "webbing": (sx + r_spool, STAGE_TOP + 150, sx + r_spool + 220, STAGE_TOP + 120),
         "spool": (sx + r_spool * 0.6, sy - r_spool * 0.6, sx + 330, sy - 80),
         "ratchet": (sx + r_ratchet - 10, sy + 40, sx + 330, sy + 120),
-        "pendulum": (bx, by, bx + 300, by + 60),
+        "pendulum": (bx, by, bx + 230, by - 22),
         "pawl": (tipx, tipy, pvx - 70, pvy + 120),
         "flyweight": (sx, sy - 90, sx - 260, sy - 230),
     })
@@ -457,7 +459,7 @@ def lift_brake(c, t, dur, spec, ctx):
         "flyweights": (gx + 18, gy, gx - 300, gy + 140),
         "governor rope": (rope_x, MID_Y + 200, rope_x - 40, STAGE_BOTTOM - 40),
         "guide rail": (rail_l, MID_Y - 150, SAFE_LEFT + 100, MID_Y - 250),
-        "safety wedges": (rail_l + 30, top_of_car + 330 - lift, SAFE_LEFT + 150, top_of_car + 470),
+        "safety wedges": (rail_l + 30, top_of_car + 330 - lift, SAFE_LEFT + 120, top_of_car + 180),
         "car": (W / 2, top_of_car + 330, W / 2 - 30, top_of_car + 420),
     })
     _caption(c, spec, t)

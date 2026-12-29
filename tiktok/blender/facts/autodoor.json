@@ -1,0 +1,52 @@
+{
+  "model": "autodoor",
+  "sources": {
+    "op": "https://en.wikipedia.org/wiki/Sliding_door_operator",
+    "ad": "https://en.wikipedia.org/wiki/Automatic_door"
+  },
+  "claims": {
+    "sensor": {
+      "source": "op",
+      "quote": "Approach Sensor (such as a radar sensor) - the door opens when a user approaches it."
+    },
+    "above": {
+      "source": "op",
+      "quote": "The operator is placed in the space above the sliding door."
+    },
+    "belt": {
+      "source": "op",
+      "quote": "An electric motor, geared down to get a lower speed and a higher torque, drives a pulley at one end of a belt. The door is clamped to the belt. To open the door, the motor turns the pulley, which in turn turns the belt, which in turn drags the door."
+    },
+    "detect": {
+      "source": "ad",
+      "quote": "A person can be detected by microwave pulses, infrared sensors, or pressure-sensing pads."
+    }
+  },
+  "parts": {
+    "sensor": [
+      "sensor",
+      "detect"
+    ],
+    "radar waves": [
+      "sensor",
+      "detect"
+    ],
+    "motor": [
+      "above",
+      "belt"
+    ],
+    "pulley": [
+      "belt"
+    ],
+    "belt": [
+      "belt"
+    ],
+    "doors": [
+      "belt"
+    ],
+    "person": [
+      "sensor",
+      "detect"
+    ]
+  }
+}

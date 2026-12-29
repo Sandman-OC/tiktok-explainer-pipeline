@@ -1,0 +1,45 @@
+{
+  "model": "washer",
+  "sources": {
+    "wm": "https://en.wikipedia.org/wiki/Washing_machine",
+    "cf": "https://en.wikipedia.org/wiki/Centrifuge"
+  },
+  "claims": {
+    "drums": {
+      "source": "wm",
+      "quote": "This layout mounts the inner drum and outer drum horizontally, and loading is through a door at the front of the machine."
+    },
+    "g": {
+      "source": "wm",
+      "quote": "Higher spin speeds, along with the diameter of the drum, determine the g-force, and a higher g-force removes more residual water"
+    },
+    "pump": {
+      "source": "wm",
+      "quote": "The controller starts and stops many different processes including pumps and valves to fill and empty the drum with water"
+    },
+    "spin": {
+      "source": "cf",
+      "quote": "Washing machines are designed to act as centrifuges to get rid of excess water in laundry loads."
+    }
+  },
+  "parts": {
+    "inner drum": [
+      "drums",
+      "spin"
+    ],
+    "outer drum": [
+      "drums"
+    ],
+    "clothes": [
+      "spin",
+      "g"
+    ],
+    "water": [
+      "g",
+      "spin"
+    ],
+    "drain pump": [
+      "pump"
+    ]
+  }
+}

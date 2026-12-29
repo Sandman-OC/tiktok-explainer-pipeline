@@ -1,0 +1,43 @@
+{
+  "model": "induction",
+  "sources": {
+    "ic": "https://en.wikipedia.org/wiki/Induction_cooking"
+  },
+  "claims": {
+    "coil": {
+      "source": "ic",
+      "quote": "Below each cooking position there is a coil of copper wire with an alternating electric current passing through it."
+    },
+    "induce": {
+      "source": "ic",
+      "quote": "The resulting oscillating magnetic field induces an electrical current in the metal bottom of the cookware, which produces heat by flowing through resistance."
+    },
+    "eddy": {
+      "source": "ic",
+      "quote": "The magnetic field passes through the bottom of the pot A, inducing eddy currents within it."
+    },
+    "iron": {
+      "source": "ic",
+      "quote": "Typically, cookware must contain a ferromagnetic metal such as cast iron or some stainless steels."
+    }
+  },
+  "parts": {
+    "coil": [
+      "coil"
+    ],
+    "glass top": [
+      "coil"
+    ],
+    "magnetic field": [
+      "induce",
+      "eddy"
+    ],
+    "pan": [
+      "induce",
+      "iron"
+    ],
+    "eddy currents": [
+      "eddy"
+    ]
+  }
+}

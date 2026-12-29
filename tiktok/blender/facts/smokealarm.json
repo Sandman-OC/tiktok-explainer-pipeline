@@ -1,0 +1,55 @@
+{
+  "model": "smokealarm",
+  "sources": {
+    "sd": "https://en.wikipedia.org/wiki/Smoke_detector"
+  },
+  "claims": {
+    "scatter": {
+      "source": "sd",
+      "quote": "In other types, typically chamber types, the light source is directed away from the detector, and detects no reflected light in the absence of particles. However, once the air in the chamber contains particles (smoke or dust), the light is scattered with some of it reflected back to the detector, triggering the alarm."
+    },
+    "ion": {
+      "source": "sd",
+      "quote": "An ionization smoke detector uses a radioisotope, typically americium-241, to ionize air; a difference in current due to the presence of smoke is detected and an alarm is generated."
+    },
+    "current": {
+      "source": "sd",
+      "quote": "There is a potential difference (voltage) between pairs of electrodes in the chambers; the electrical charge on the ions allows an electric current to flow."
+    }
+  },
+  "parts": {
+    "light source": [
+      "scatter"
+    ],
+    "light sensor": [
+      "scatter"
+    ],
+    "light beam": [
+      "scatter"
+    ],
+    "chamber": [
+      "scatter"
+    ],
+    "smoke": [
+      "scatter",
+      "ion"
+    ],
+    "alarm": [
+      "scatter",
+      "ion"
+    ],
+    "radioactive source": [
+      "ion"
+    ],
+    "electrodes": [
+      "current"
+    ],
+    "ions": [
+      "current"
+    ],
+    "current": [
+      "ion",
+      "current"
+    ]
+  }
+}

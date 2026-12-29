@@ -1,0 +1,38 @@
+{
+  "model": "kettle",
+  "sources": {
+    "kettle": "https://en.wikipedia.org/wiki/Kettle",
+    "bimetal": "https://en.wikipedia.org/wiki/Bimetallic_strip"
+  },
+  "claims": {
+    "trip": {
+      "source": "kettle",
+      "quote": "A bimetallic strip, heated through a pipe by the steam produced as the water comes to the boil, flexes, and cuts off the current"
+    },
+    "bend": {
+      "source": "bimetal",
+      "quote": "expand at different rates as they are heated"
+    }
+  },
+  "parts": {
+    "element": [
+      "trip"
+    ],
+    "water": [
+      "trip"
+    ],
+    "steam": [
+      "trip"
+    ],
+    "steam tube": [
+      "trip"
+    ],
+    "bimetal strip": [
+      "trip",
+      "bend"
+    ],
+    "switch": [
+      "trip"
+    ]
+  }
+}

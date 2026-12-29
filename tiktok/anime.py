@@ -16,6 +16,7 @@ import math
 import numpy as np
 import skia
 
+from . import layout
 from .config import SAFE_LEFT, SAFE_RIGHT, STAGE_BOTTOM, STAGE_TOP, W
 from .draw import font
 
@@ -546,6 +547,8 @@ def _speech(c, chunk, t, x_speaker):
     c.drawRRect(r, strokep(INK, 7))
     c.drawPath(tail, fillp("#ffffff"))
     c.drawRRect(r, fillp("#ffffff"))
+    # The bubble is this style's caption line, and it covers what is behind it.
+    layout.note(c, "caption", " ".join(words), r.rect(), 1.0)
     x = cx - text_w / 2
     base = (y0 + y1) / 2 + 54 * 0.36
     for w, ww in zip(chunk, widths):

@@ -134,6 +134,34 @@ class Rendering(unittest.TestCase):
         self.assertNotEqual(a, b)
         self.assertEqual((pa["look"], pb["look"]), ("studio", "lowpoly"))
 
+    def test_a_part_not_on_show_gets_no_label(self):
+        # A key fob's radio signal exists only while it flies; its label
+        # pointed at empty air before and after. These are the anchors Blender
+        # wrote for the fob's first frame, before the button is pressed.
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        import skia
+
+        from tiktok import cutaway3d, scenes_mechanism
+        from tiktok.config import H, W
+        first = {"button": [290.2, 925.3], "battery": [281.4, 1023.2], "chip": [320.1, 963.1],
+                 "antenna": [341.8, 868.7], "radio signal": None, "code": None,
+                 "receiver": [675.5, 1031.8], "lock": [848.5, 845.3]}
+        spec = {"type": "cutaway3d", "model": "keyfob",
+                "labels": ["button", "antenna", "radio signal", "code", "receiver"]}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "anchors.json").write_text(json.dumps([first]), encoding="utf-8")
+            skia.Surface(W, H).makeImageSnapshot().save(str(out / "frame_0001.png"))
+            drawn = []
+            with mock.patch.object(cutaway3d, "ensure", return_value=out), \
+                    mock.patch.object(scenes_mechanism, "_tag",
+                                      side_effect=lambda c, part, *a: drawn.append(part)):
+                cutaway3d.cutaway3d(skia.Surface(W, H).getCanvas(), 9.0, 10.0, spec, {})
+        self.assertEqual(drawn, ["button", "antenna", "receiver"])
+
     def test_without_named_speakers_the_two_characters_take_turns(self):
         from tiktok.anime import speaker_of
         topic = load("mechanisms/drafts/differential-anime.json")

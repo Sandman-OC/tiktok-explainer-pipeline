@@ -7,7 +7,7 @@ import imageio_ffmpeg
 import numpy as np
 import skia
 
-from . import anime, imagery, planets3d, scenes_household, scenes_mechanism, scenes_science, styles
+from . import anime, gamehold, imagery, layout, planets3d, scenes_household, scenes_mechanism, scenes_science, styles
 from .config import CAPTION_Y, CREDIT_Y, FPS, H, HEADLINE_Y, SAFE_LEFT, SAFE_RIGHT, W
 from .draw import Starfield, draw_block, draw_text, font, gradient_rect, no_text, paint, rgb, text_width, wrap
 
@@ -25,7 +25,9 @@ MODULES = {"science": (scenes_science,), "mechanism": (scenes_mechanism, scenes_
 def context(topic, account):
     """What every frame of the topic draws with: the account's kind, its
     imagery and the topic's style. Switches the bodies' imagery and 3D
-    planets on or off to match, so make and preview draw alike."""
+    planets on or off to match, so make and preview draw alike. Every drawing
+    run starts here, layout sweeps included, so it first waits out a game."""
+    gamehold.wait_while_playing(f"drawing of {topic.get('id', 'topic')}")
     use_imagery = bool(account.get("imagery"))
     imagery.enable(use_imagery)
     planets3d.enable(use_imagery and styles.planets3d(topic))
@@ -134,7 +136,8 @@ def draw_captions(c, chunks, t, accent):
             for word in parts:
                 cur = ch[wi]
                 col = rgb(accent) if cur["start"] <= t < cur["end"] + 0.05 else rgb("#ffffff")
-                draw_text(c, word, x, y, f, col, align="left", outline=13, outline_color=rgb("#000000"))
+                draw_text(c, word, x, y, f, col, align="left", outline=13, outline_color=rgb("#000000"),
+                          role="caption")
                 x += text_width(word + " ", f)
                 wi += 1
             y += 92
@@ -144,22 +147,27 @@ def draw_captions(c, chunks, t, accent):
 _overlay_cache = {}
 
 
-def draw_overlay(c, t, topic, account, chunks):
-    """Everything drawn over the scene: the still layer (scrims, brand, hook
-    title, credits), then the captions for time t."""
+def still_layer(topic, account):
+    """The still layer as an image, and the layout notes of its text."""
     cast = styles.has_cast(topic)
     key = (topic["id"], topic["hook"], account["slug"], cast)
-    img = _overlay_cache.get(key)
-    if img is None:
+    if key not in _overlay_cache:
         # The still layer costs about 60 ms to draw, more than the scene
         # itself, so it is drawn once per video and reused on every frame.
         arr = np.zeros((H, W, 4), np.uint8)
         layer = skia.Surface(arr, colorType=skia.kBGRA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
-        with layer as lc:
+        with layer as lc, layout.recording() as notes:
             _still_overlay(lc, topic, account, cast)
-        img = layer.makeImageSnapshot()
         _overlay_cache.clear()
-        _overlay_cache[key] = img
+        _overlay_cache[key] = (layer.makeImageSnapshot(), notes)
+    return _overlay_cache[key]
+
+
+def draw_overlay(c, t, topic, account, chunks):
+    """Everything drawn over the scene: the still layer (scrims, brand, hook
+    title, credits), then the captions for time t."""
+    cast = styles.has_cast(topic)
+    img = still_layer(topic, account)[0]
     if cast:
         # The characters speak the captions in a bubble, under the title.
         anime.cast_layer(c, topic, t, chunks)
@@ -182,11 +190,16 @@ def _still_overlay(c, topic, account, cast=False):
     bf = font("bold", 30)
     bw = text_width(brand, bf)
     c.drawCircle(W / 2 - bw / 2 - 22, 196, 8, paint(rgb(account["accent"])))
-    draw_text(c, brand, W / 2 + 0, 206, bf, rgb("#ffffff", 0.85), shadow=False)
+    draw_text(c, brand, W / 2 + 0, 206, bf, rgb("#ffffff", 0.85), shadow=False, role="title")
     # The short hook title is on screen from the first frame; the longer
-    # headline goes in the caption.
-    draw_block(c, topic["hook"].upper(), W / 2, HEADLINE_Y + 76, font("black", 84), rgb("#ffffff"),
-               920, line_h=94, outline=12, outline_color=rgb("#000000"))
+    # headline goes in the caption. A third line would reach down into the
+    # stage, over the diagram's top labels, so a long hook is set a little
+    # smaller to keep to two.
+    hook, size = topic["hook"].upper(), 84
+    while size > 64 and len(wrap(hook, font("black", size), 920)) > 2:
+        size -= 2
+    draw_block(c, hook, W / 2, HEADLINE_Y + 76, font("black", size), rgb("#ffffff"),
+               920, line_h=94, outline=12, outline_color=rgb("#000000"), role="title")
     lines = credit_lines(topic, account)
     one = " · ".join(lines)
     f = font("semibold", 30 if len(lines) == 1 else 26)
@@ -195,9 +208,10 @@ def _still_overlay(c, topic, account, cast=False):
     # Two lines start higher so the second stays above TikTok's caption area;
     # the anime style keeps them under its screen, clear of the characters.
     y = anime.CREDIT_Y if cast else CREDIT_Y - 32 * (len(lines) - 1)
+    # draw_text scales the outline by the letters' 0.8 opacity, leaving it at 0.7.
     for k, line in enumerate(lines):
         draw_text(c, line, SAFE_LEFT, y + k * 32, f, rgb("#ffffff", 0.8), align="left",
-                  outline=5, outline_color=rgb("#000000", 0.7))
+                  outline=5, outline_color=rgb("#000000", 0.7 / 0.8), role="title")
 
 
 def credit_lines(topic, account):
@@ -219,25 +233,36 @@ def _surface():
 
 
 def frame(c, t, beats, timing, ctx, topic, account, chunks):
+    """Draw the frame at t. Each layer of a crossfade tells the layout record
+    how visible it leaves its text: the incoming scene covers the outgoing."""
     c.clear(skia.ColorBLACK)
     i = max(k for k in range(len(beats)) if timing[k][0] <= t or k == 0)
     s0, _, o = timing[i]
-    if i == o and i > 0 and t - s0 < FADE:
-        draw_scene(c, beats, timing, i - 1, s0 - 1e-3, ctx)
-        c.saveLayerAlpha(None, int(255 * (t - s0) / FADE))
-        draw_scene(c, beats, timing, i, t, ctx)
-        c.restore()
-    else:
-        draw_scene(c, beats, timing, i, t, ctx)
     end = ctx.get("end")
+    back = 0
     if end and t > end - LOOP_FADE:
-        c.saveLayerAlpha(None, int(round(255 * min(1.0, (t - (end - LOOP_FADE)) / LOOP_FADE))))
-        draw_scene(c, beats, timing, 0, 0.0, ctx)
+        back = int(round(255 * min(1.0, (t - (end - LOOP_FADE)) / LOOP_FADE)))
+    with layout.faded(1 - back / 255):
+        if i == o and i > 0 and t - s0 < FADE:
+            a = int(255 * (t - s0) / FADE)
+            with layout.faded(1 - a / 255):
+                draw_scene(c, beats, timing, i - 1, s0 - 1e-3, ctx)
+            c.saveLayerAlpha(None, a)
+            with layout.faded(a / 255):
+                draw_scene(c, beats, timing, i, t, ctx)
+            c.restore()
+        else:
+            draw_scene(c, beats, timing, i, t, ctx)
+    if back:
+        c.saveLayerAlpha(None, back)
+        with layout.faded(back / 255):
+            draw_scene(c, beats, timing, 0, 0.0, ctx)
         c.restore()
     draw_overlay(c, t, topic, account, chunks)
 
 
 def render_video(path, wav, total, beats, spans, words, ctx, topic, account):
+    gamehold.wait_while_playing(f"render and encode of {topic['id']}")
     timing = groups(beats, spans, total)
     chunks = _chunks(words)
     n = int(math.ceil(total * FPS))
@@ -254,13 +279,17 @@ def render_video(path, wav, total, beats, spans, words, ctx, topic, account):
            "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact", str(path)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     arr, surf = _surface()
+    frames = []
     with surf as c:
         for k in range(n):
-            frame(c, k / FPS, beats, timing, ctx, topic, account, chunks)
+            with layout.recording() as notes:
+                frame(c, k / FPS, beats, timing, ctx, topic, account, chunks)
+            frames.append(notes)
             proc.stdin.write(arr.tobytes())
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg failed while encoding " + str(path))
+    layout.write(path.with_name("layout.json"), FPS, still_layer(topic, account)[1], frames)
     return n
 
 

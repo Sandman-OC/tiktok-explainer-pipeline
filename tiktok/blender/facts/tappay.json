@@ -1,0 +1,49 @@
+{
+  "model": "tappay",
+  "sources": {
+    "card": "https://en.wikipedia.org/wiki/Contactless_smart_card",
+    "nfc": "https://en.wikipedia.org/wiki/Near-field_communication",
+    "emv": "https://www.emvco.com/emv-technologies/emv-contact-chip/"
+  },
+  "claims": {
+    "power": {
+      "source": "card",
+      "quote": "contactless cards do not have a battery. Instead, they use a built-in inductor, using the principle of resonant inductive coupling, to capture some of the incident electromagnetic signal, rectify it, and use it to power the card's electronics."
+    },
+    "field": {
+      "source": "nfc",
+      "quote": "the initiator actively generates an RF field that can power a passive target"
+    },
+    "code": {
+      "source": "emv",
+      "quote": "EMV Chip technology uses advanced cryptography to generate a one-time security code (cryptogram) for each transaction"
+    },
+    "once": {
+      "source": "emv",
+      "quote": "The security code is unique to each transaction and cannot be reused"
+    }
+  },
+  "parts": {
+    "reader": [
+      "field"
+    ],
+    "reader coil": [
+      "field"
+    ],
+    "magnetic field": [
+      "field",
+      "power"
+    ],
+    "card antenna": [
+      "power"
+    ],
+    "chip": [
+      "power",
+      "code"
+    ],
+    "code": [
+      "code",
+      "once"
+    ]
+  }
+}

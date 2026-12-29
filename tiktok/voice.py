@@ -11,6 +11,7 @@ import re
 import numpy as np
 import soundfile as sf
 
+from . import gamehold
 from .config import MODELS, SAMPLE_RATE
 
 GAP = 0.30        # silence between beats, seconds
@@ -77,6 +78,7 @@ class Voice:
 def build_voiceover(beats, voice: Voice, wav_path):
     """Speak every beat, join them with short gaps, write the WAV and
     return [(start, end)] per beat in seconds."""
+    gamehold.wait_while_playing("voice-over")
     sr = SAMPLE_RATE
     parts = [np.zeros(int(LEAD_IN * sr), np.float32)]
     spans, t = [], LEAD_IN
@@ -107,6 +109,7 @@ _whisper = None
 
 def transcribe(wav_path):
     global _whisper
+    gamehold.wait_while_playing("transcription")
     from faster_whisper import WhisperModel
     if _whisper is None:
         _whisper = WhisperModel("base.en", device="cpu", compute_type="int8",

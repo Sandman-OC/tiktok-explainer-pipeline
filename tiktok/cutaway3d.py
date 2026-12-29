@@ -20,6 +20,7 @@ import math
 import subprocess
 from pathlib import Path
 
+from . import gamehold
 from .config import CACHE, FPS, H, ROOT, W
 
 BLENDER = ROOT / "tools" / "blender-5.3.1-windows-x64" / "blender.exe"
@@ -42,8 +43,11 @@ def folder(spec, dur, look="studio"):
     frames = max(1, int(math.ceil(dur * FPS)))
     p = _params(spec, frames, look)
     script = SCRIPTS / f"{p['model']}.py"
-    # The shared looks module is part of every model's render.
+    # The shared looks module is part of every model's render, and the kit is
+    # part of every model built on it.
     code = script.read_bytes() + (SCRIPTS / "looks.py").read_bytes()
+    if b"import kit" in code:
+        code += (SCRIPTS / "kit.py").read_bytes()
     key = hashlib.sha256(json.dumps(p, sort_keys=True).encode() + code).hexdigest()
     return CACHE / "3d" / key[:16], p, script
 
@@ -55,6 +59,7 @@ def ensure(spec, dur, look="studio"):
         return out
     if not BLENDER.exists():
         raise FileNotFoundError(f"{BLENDER} is missing; run sh setup.sh")
+    gamehold.wait_while_playing(f"Blender render of {script.stem}")
     out.mkdir(parents=True, exist_ok=True)
     params = out / "params.json"
     params.write_text(json.dumps({**p, "out": str(out)}), encoding="utf-8")
@@ -76,6 +81,29 @@ def prepare(beats, timing, look="studio"):
 
 _frames = {}
 _anchors = {}
+_offsets = {}
+
+
+def offsets(out):
+    """Where each label sits from its part. A model built on the kit writes
+    its own; the lock keeps the table above."""
+    if out not in _offsets:
+        own = out / "offsets.json"
+        _offsets[out] = {**OFFSETS, **(json.loads(own.read_text(encoding="utf-8"))
+                                       if own.exists() else {})}
+    return _offsets[out]
+
+
+def sounds(spec, dur):
+    """The model's own sound events, recorded by Blender as it moved the
+    parts, from whichever look was rendered (the motion is the same in both).
+    A model without a record, such as the lock, keeps the drive's clacks."""
+    from .scenes_mechanism import _geneva_sounds
+    for look in ("studio", "lowpoly"):
+        own = folder(spec, dur, look)[0] / "sounds.json"
+        if own.exists():
+            return [tuple(e) for e in json.loads(own.read_text(encoding="utf-8"))]
+    return _geneva_sounds(spec, dur)
 
 
 def cutaway3d(c, t, dur, spec, ctx):
@@ -97,7 +125,9 @@ def cutaway3d(c, t, dur, spec, ctx):
     c.drawImageRect(img, skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear))
     at = _anchors[out][k]
     for j, part in enumerate(spec.get("labels", [])):
+        if at[part] is None:
+            continue
         x, y = at[part]
-        dx, dy = OFFSETS.get(part, (200, -120))
+        dx, dy = offsets(out).get(part, (200, -120))
         _tag(c, part, x, y, x + dx, y + dy, ease(phase(t, 0.4 + j * LABEL_STEP, 0.5)))
     _caption(c, spec, t)

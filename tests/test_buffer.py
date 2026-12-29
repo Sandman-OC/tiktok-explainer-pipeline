@@ -5,12 +5,16 @@ flag. Days alternate between 7:30 AM and 7:30 PM Sydney time, and a
 sky-event video goes out on its set day. From week 5 the style test
 alternates two styles and adds one wild-card post a week, 8 posts in all.
 Sources: the 60-day TikTok test's brief, the scheduler comparison behind it,
-the growth research's changes for the test, and the captain's choice of the
+the growth research's changes for the test, and the owner's choice of the
 style test."""
 import json
+import tempfile
 import unittest
 from datetime import datetime, timezone
+from pathlib import Path
+from unittest import mock
 
+from tiktok import buffer
 from tiktok.buffer import create_input, match_channels, plan, record_metrics
 from tiktok.config import ACCOUNTS
 
@@ -92,7 +96,7 @@ class Plan(unittest.TestCase):
 class Withdrawn(unittest.TestCase):
     """A withdrawn post's day is refilled by a new topic at its old time, or
     left empty; the withdrawn topic is never queued again. Source: the
-    captain's call to pull the clockwork posts from Mechanism Explainer' week 1."""
+    owner's call to pull the clockwork posts from Mechanism Explainer' week 1."""
 
     def rows(self):
         return [{"account": "mechanisms", "topic": "01-topic", "post_id": "p1",
@@ -109,6 +113,49 @@ class Withdrawn(unittest.TestCase):
 
     def test_the_withdrawn_topic_is_not_queued_again(self):
         self.assertEqual(plan(account("mechanisms"), packed(2), self.rows(), NOW), [])
+
+
+class Replaced(unittest.TestCase):
+    """A queued video found faulty is swapped for its corrected render once:
+    the old post is taken back, the topic is queued again on the same day,
+    and the next run leaves the corrected post alone. Source: week 2 videos
+    queued with labels hidden behind their captions."""
+
+    def withdraw(self, ledger):
+        deleted = []
+
+        def graphql(key, query, variables):
+            deleted.append(variables["id"])
+            return {"deletePost": {"id": variables["id"]}}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            listed = Path(tmp) / "withdraw.json"
+            listed.write_text(json.dumps([{"account": "mechanisms", "topic": "02-topic",
+                                           "post_id": "p2", "reason": "label fault"}]),
+                              encoding="utf-8")
+            with mock.patch.multiple(buffer, WITHDRAW=listed, FOLDER=Path(tmp),
+                                     LEDGER=Path(tmp) / "ledger.json", graphql=graphql):
+                buffer.withdraw("key", ledger, NOW, {"errors": []})
+        return deleted
+
+    def row(self, post_id):
+        return {"account": "mechanisms", "topic": "02-topic", "post_id": post_id,
+                "status": "scheduled", "due_at": "2026-12-25T08:30:00.000Z",
+                "slot_sydney": "19:30"}
+
+    def test_the_corrected_render_takes_the_same_day(self):
+        ledger = [self.row("p2")]
+        self.assertEqual(self.withdraw(ledger), ["p2"])
+        got = plan(account("mechanisms"), packed(2)[1:], ledger, NOW)
+        self.assertEqual([p["topic"] for p, _, _ in got], ["02-topic"])
+        self.assertEqual(times(got), ["2026-12-25T08:30:00+00:00"])
+
+    def test_the_next_run_keeps_the_corrected_post(self):
+        ledger = [self.row("p2")]
+        self.withdraw(ledger)
+        ledger.append(self.row("p3"))
+        self.assertEqual(self.withdraw(ledger), [])
+        self.assertEqual(plan(account("mechanisms"), packed(2)[1:], ledger, NOW), [])
 
 
 class StyleTest(unittest.TestCase):

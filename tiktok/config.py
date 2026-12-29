@@ -24,6 +24,10 @@ SAFE_TOP, SAFE_BOTTOM = 190, 1480
 HEADLINE_Y = 250          # top line of the headline block
 STAGE_TOP, STAGE_BOTTOM = 470, 1230
 CAPTION_Y = 1330          # centre line of the burned-in captions
+# The lowest pixel row a diagram label may reach. A one-line caption's tallest
+# letters and their outline start about 64 px above CAPTION_Y, so this keeps a
+# clear band between the two; verify checks the rarer two-line captions.
+LABEL_FLOOR = CAPTION_Y - 80
 CREDIT_Y = 1455           # source credit, just above TikTok's caption area
 
 FONT_DIR = Path("C:/Windows/Fonts")

@@ -1,0 +1,41 @@
+{
+  "model": "wireless",
+  "sources": {
+    "ic": "https://en.wikipedia.org/wiki/Inductive_charging"
+  },
+  "claims": {
+    "coils": {
+      "source": "ic",
+      "quote": "The primary coil in the charger induces a current in the secondary coil in the device being charged."
+    },
+    "field": {
+      "source": "ic",
+      "quote": "alternating current passes through an induction coil, generating a fluctuating magnetic field, which creates an induced alternating electric current in a nearby secondary coil."
+    },
+    "battery": {
+      "source": "ic",
+      "quote": "The alternating current can be rectified to a direct current which charges a battery"
+    },
+    "align": {
+      "source": "ic",
+      "quote": "Misalignment of more than 3 cm (1.2 in) can severely lower power transfer"
+    }
+  },
+  "parts": {
+    "pad coil": [
+      "coils",
+      "field"
+    ],
+    "phone coil": [
+      "coils",
+      "field",
+      "align"
+    ],
+    "magnetic field": [
+      "field"
+    ],
+    "battery": [
+      "battery"
+    ]
+  }
+}

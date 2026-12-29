@@ -5,7 +5,8 @@ import random
 
 import skia
 
-from .config import FONTS, H, SAFE_LEFT, SAFE_RIGHT, W
+from . import layout
+from .config import FONTS, H, LABEL_FLOOR, SAFE_LEFT, SAFE_RIGHT, W
 
 _typefaces = {}
 
@@ -100,34 +101,83 @@ def quiet() -> bool:
     return _quiet
 
 
+def text_box(s: str, f: skia.Font, x0: float, y: float, outline=0) -> skia.Rect:
+    """The rectangle the letters of s cover, outline included, when drawn
+    from x0 on baseline y."""
+    b = skia.Rect()
+    f.measureText(s, skia.TextEncoding.kUTF8, b)
+    pad = outline / 2
+    return skia.Rect.MakeLTRB(x0 + b.left() - pad, y + b.top() - pad,
+                              x0 + b.right() + pad, y + b.bottom() + pad)
+
+
 def draw_text(c: skia.Canvas, s: str, x: float, y: float, f: skia.Font, color,
-              align="center", outline=0, outline_color=None, shadow=True):
+              align="center", outline=0, outline_color=None, shadow=True, role="label"):
+    """Text on baseline y. The outline's and shadow's opacity are scaled by
+    the letters' own, so a word fading in shows no dark copy of itself first.
+    role says what the text is for the layout record (tiktok/layout.py)."""
     w = text_width(s, f)
     if _quiet:
         return w
     x0 = x - w / 2 if align == "center" else (x - w if align == "right" else x)
+    a = skia.ColorGetA(color) / 255
     if shadow:
-        sp = paint(skia.Color(0, 0, 0, 110))
+        sp = paint(skia.Color(0, 0, 0, round(110 * a)))
         sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, f.getSize() * 0.06))
         c.drawString(s, x0 + 2, y + 4, f, sp)
     if outline:
-        c.drawString(s, x0, y, f, paint(outline_color or rgb("#000000"), stroke=outline))
+        oc = outline_color or rgb("#000000")
+        c.drawString(s, x0, y, f, paint(skia.ColorSetA(oc, round(skia.ColorGetA(oc) * a)),
+                                        stroke=outline))
     c.drawString(s, x0, y, f, paint(color))
+    layout.note(c, role, s, text_box(s, f, x0, y, outline), a)
     return w
 
 
+def lowest_baseline(size: float) -> float:
+    """The lowest baseline a label of this size may take so that its letters
+    stay above LABEL_FLOOR, clear of the captions."""
+    return LABEL_FLOOR - font("bold", size).getMetrics().fDescent - size * 0.08
+
+
 def label(c, text, x, y, size=44, color="#ffffff", alpha=1.0, align="center"):
-    """A diagram label: bold, outlined so it reads over any drawing."""
+    """A diagram label: bold, outlined so it reads over any drawing, and
+    raised to lowest_baseline() if y would put it in the caption line."""
     if alpha <= 0 or not text:
         return
-    draw_text(c, text, x, y, font("bold", size), rgb(color, alpha), align=align,
-              outline=size * 0.16, outline_color=rgb("#000000", 0.8 * alpha))
+    draw_text(c, text, x, min(y, lowest_baseline(size)), font("bold", size), rgb(color, alpha),
+              align=align, outline=size * 0.16, outline_color=rgb("#000000", 0.8))
 
 
 def keep_inside(text, x, size):
     """Centre x moved so a label of this size stays inside TikTok's safe area."""
     half = text_width(text, font("bold", size)) / 2 + 10
     return clamp(x, SAFE_LEFT + half, SAFE_RIGHT - half)
+
+
+class Room:
+    """Space for labels that can crowd each other, such as the names of
+    bodies a zoom pushes together. Place them most important first: each one
+    fades as it comes within `gap` pixels of one placed before, by as much as
+    that one is visible, so of two labels that overlap at most one is ever
+    over half visible, and nothing pops in or out between frames."""
+
+    def __init__(self, gap=40):
+        self.gap, self.placed = gap, []
+
+    def place(self, text, x, y, size, most=1.0, avoid=()):
+        """How visible a centred label at (x, y) may be, up to `most`. It
+        keeps clear of the rectangles in `avoid` as if they were labels."""
+        f = font("bold", size)
+        y = min(y, lowest_baseline(size))
+        box = text_box(text, f, x - text_width(text, f) / 2, y, size * 0.16)
+        a = most
+        for other, shown in [*self.placed, *((r, 1.0) for r in avoid)]:
+            apart = max(other.left() - box.right(), box.left() - other.right(),
+                        other.top() - box.bottom(), box.top() - other.bottom())
+            a *= 1 - shown * (1 - clamp(apart / self.gap))
+        self.placed.append((box, a))
+        return a
 
 
 def draw_block(c, s, x, y, f, color, max_w, line_h=None, align="center", **kw):

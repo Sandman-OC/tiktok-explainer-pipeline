@@ -1,0 +1,55 @@
+{
+  "model": "fridge",
+  "sources": {
+    "vc": "https://en.wikipedia.org/wiki/Vapor-compression_refrigeration"
+  },
+  "claims": {
+    "four": {
+      "source": "vc",
+      "quote": "All such systems have four components: a compressor, a condenser, a thermal expansion valve (also called a throttle valve), and an evaporator."
+    },
+    "condenser": {
+      "source": "vc",
+      "quote": "heat is transferred from the circulating refrigerant to an external medium"
+    },
+    "valve": {
+      "source": "vc",
+      "quote": "abrupt reduction in pressure"
+    },
+    "cold": {
+      "source": "vc",
+      "quote": "colder than the temperature of the enclosed space to be refrigerated"
+    },
+    "evaporate": {
+      "source": "vc",
+      "quote": "causing evaporation"
+    },
+    "back": {
+      "source": "vc",
+      "quote": "is routed back into the compressor"
+    }
+  },
+  "parts": {
+    "compressor": [
+      "four",
+      "back"
+    ],
+    "condenser": [
+      "four",
+      "condenser"
+    ],
+    "expansion valve": [
+      "four",
+      "valve"
+    ],
+    "evaporator": [
+      "four",
+      "cold",
+      "evaporate"
+    ],
+    "refrigerant": [
+      "condenser",
+      "evaporate"
+    ]
+  }
+}

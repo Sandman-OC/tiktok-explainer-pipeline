@@ -168,7 +168,7 @@ def label(c, text, x, y, size=40, color="#ffffff", alpha=1.0, kind="bold"):
     if alpha <= 0:
         return
     draw_text(c, text, x, y, font(kind, size), rgb(color, alpha),
-              outline=size * 0.18, outline_color=rgb("#0b1a26", 0.9 * alpha), shadow=False)
+              outline=size * 0.18, outline_color=rgb("#0b1a26", 0.9), shadow=False)
 
 
 def map_scene(c, t, dur, spec, ctx):

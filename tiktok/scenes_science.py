@@ -9,13 +9,15 @@ import skia
 
 from .bodies import draw_body
 from .config import H, SAFE_LEFT, SAFE_RIGHT, STAGE_BOTTOM, STAGE_TOP, W
-from .draw import (clamp, ease, ease_out, gradient_rect, lerp, paint, phase, rgb)
+from .draw import (Room, clamp, ease, ease_out, gradient_rect, lerp, paint, phase, rgb)
 from .sound import count_events
 from .draw import keep_inside as _inside
 from .draw import label as _label
 
 MID_Y = (STAGE_TOP + STAGE_BOTTOM) / 2
 ACCENT = "#ffd23f"
+DOT = 6        # radius in pixels at or below which a body is a dot
+SMALL = 80     # radius in pixels below which a body's name may sit above it
 
 
 def compare(c, t, dur, spec, ctx):
@@ -44,6 +46,11 @@ def compare(c, t, dur, spec, ctx):
     # second one's edge comes in, instead of the frame filling with the big one.
     focus = lerp(f0, f1, ease(phase(t, dur * 0.12, dur * 0.7)) ** 2.5)
     base_y = MID_Y + 60
+    # A dot-sized body is named above with a tick to it, any other below. When
+    # a neighbour's name takes that spot, a dot's or small body's name can move
+    # to the other side of it, unless that puts it on another body, where it
+    # would name that one.
+    names, discs = [], []
     for i, b in enumerate(bodies):
         r = b["radius_km"] * s
         bx = W / 2 + (xs[i] - focus) * s
@@ -51,18 +58,38 @@ def compare(c, t, dur, spec, ctx):
         if bx + r < -50 or bx - r > W + 50:
             continue
         draw_body(c, b["body"], bx, by, r, spin=t * 0.5)
-        fade = ease(phase(t, 0.2, 0.5))
-        if b.get("label") and r > 6:
-            # A body wider than the frame has no centre on screen to label.
-            if r > W * 0.45 or not (0 <= bx <= W):
-                continue
+        # Saturn's rings reach 2.35 radii out on each side.
+        reach = r * 2.35 if b["body"] == "saturn" else r
+        disc = skia.Rect(bx - reach, by - r, bx + reach, by + r)
+        discs.append(disc)
+        text = b.get("label")
+        # A body wider than the frame has no centre on screen to label.
+        if not text or not (0 <= bx <= W) or r > W * 0.45:
+            continue
+        if r > DOT:
             ly = by + r + 62 if by + r + 62 < STAGE_BOTTOM else by + min(r * 0.2, 40)
-            _label(c, b["label"], _inside(b["label"], bx, 42), min(ly, STAGE_BOTTOM - 10), 42,
-                   alpha=fade)
-        elif b.get("label") and 0 <= bx <= W:
-            _label(c, b["label"], _inside(b["label"], bx, 36), by - 30, 36, alpha=fade)
-            c.drawLine(bx, by - 20, bx, by - 6, paint(rgb("#ffffff", 0.8), stroke=3))
-
+            names.append({"r": r, "text": text, "x": _inside(text, bx, 42), "y": min(ly, STAGE_BOTTOM - 10),
+                          "size": 42, "spare": by - r - 24 if r < SMALL else None, "disc": disc})
+        else:
+            names.append({"r": r, "text": text, "x": _inside(text, bx, 36), "y": by - 30, "size": 36,
+                          "spare": by + 50, "disc": disc, "dot": (bx, by)})
+    # Names are drawn after every body so none is covered, and the bigger
+    # body's name keeps a crowded spot.
+    names.sort(key=lambda n: -n["r"])
+    fade = ease(phase(t, 0.2, 0.5))
+    room = Room()
+    for n in names:
+        n["shown"] = room.place(n["text"], n["x"], n["y"], n["size"])
+    for n in names:
+        _label(c, n["text"], n["x"], n["y"], n["size"], alpha=fade * n["shown"])
+        if "dot" in n and n["shown"] > 0:
+            dx, dy = n["dot"]
+            c.drawLine(dx, dy - 20, dx, dy - 6, paint(rgb("#ffffff", 0.8 * fade * n["shown"]), stroke=3))
+    for n in names:
+        if n["spare"] is not None and n["shown"] < 1:
+            others = [d for d in discs if d is not n["disc"]]
+            a = room.place(n["text"], n["x"], n["spare"], n["size"], most=1 - n["shown"], avoid=others)
+            _label(c, n["text"], n["x"], n["spare"], n["size"], alpha=fade * a)
 
 
 def fill(c, t, dur, spec, ctx):
@@ -348,7 +375,9 @@ def elongation(c, t, dur, spec, ctx):
               False, paint(rgb(ACCENT), stroke=6))
     grazing = abs(want - graze) < 0.5
     shown = spec["angle_label"] if grazing and spec.get("angle_label") else f"{abs(sight + 90):.0f}°"
-    _label(c, shown, ex + side * 190, ey - 40, 60, ACCENT)
+    # Beside Earth's lower half: higher up, Venus's name passes over it as
+    # Venus moves out to the grazing point.
+    _label(c, shown, ex + side * 190, ey + 20, 60, ACCENT)
     if grazing:
         c.drawLine(sx, sy, vx, vy, paint(rgb("#ffffff", 0.45), stroke=3))
         ux, uy = (sx - vx) / rv, (sy - vy) / rv

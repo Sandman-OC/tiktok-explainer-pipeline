@@ -14,7 +14,7 @@ import math
 import subprocess
 from collections import OrderedDict
 
-from . import imagery
+from . import gamehold, imagery
 from .config import CACHE
 from .cutaway3d import BLENDER, SCRIPTS
 
@@ -61,6 +61,7 @@ def ensure(body):
         return out
     if not BLENDER.exists():
         raise FileNotFoundError(f"{BLENDER} is missing; run sh setup.sh")
+    gamehold.wait_while_playing(f"Blender render of {body}")
     out.mkdir(parents=True, exist_ok=True)
     params = out / "params.json"
     params.write_text(json.dumps({**p, "out": str(out)}), encoding="utf-8")

@@ -10,6 +10,7 @@ Each video comes with these files:
 - `factcheck.md`: every claim, the source quote that backs it, and every number it checked.
 - `ai-label.json`: whether TikTok's AI-generated content label is required, and why.
 - `voiceover.wav`, `manifest.json`, `probe.json` and `contact.png`: the voice track, what was made, and the checks on the finished file.
+- `layout.json`: where every word sat on every frame, so `verify` can check that no label is hidden.
 
 ## Accounts
 
@@ -34,7 +35,7 @@ A topic file lists:
 - `claims`: each fact, given as a quote copied word for word from one of those pages.
 - `derived`: any number worked out from quoted numbers, written as arithmetic the checker recomputes.
 - `beats`: each spoken sentence, the claims it rests on, and the visual scene under it.
-- `hook`: a title of 3 to 6 words, shown large from the first frame.
+- `hook`: a title of 3 to 6 words, shown large from the first frame. A hook too long for two lines is set a little smaller, so the title never reaches down into the diagram.
 - `search_phrase`: the words people type to find this topic. The caption must start with them, and the first spoken sentence must say them.
 - `format` and `seconds` (loops only): `"format": "loop"` makes a voiceless video `seconds` long, 7 to 10, whose beats carry no text.
 - `style` (optional): the look the video is made in, for the style test in `TEST_PLAN.md`. See Video styles below.
@@ -72,6 +73,8 @@ A topic's `style` field picks its look. `tiktok/styles.py` lists the styles and 
 | `wildcard-anime` | both | The weekly wild card: the topic's scenes play on a screen between two chibi anime characters, who take turns to speak the narration in a speech bubble. |
 
 - Both 3D looks come from the same model scripts. `tiktok/blender/looks.py` holds the materials, shading and lights of each look, so a new model gets both looks. A `3d-studio` or `3d-lowpoly` topic uses only `cutaway3d` scenes and `stat` figure cards, so the two looks are the only difference.
+- The household models (`fridge`, `touchscreen`, `keyfob`, `kettle`, `induction`, `smokealarm`, `tappay`, `autodoor`, `barcode`, `clickpen`, `washer`, `aircon`, `wireless` and `led`) build on `tiktok/blender/kit.py`: simple parts, one palette by part role, and the render loop that moves the camera and records where each labelled part sits. Each script's opening text says what it shows, the settings a scene's `visual` can pass and the labels it offers. A model can also say where each label sits from its part (`offsets.json`) and which sounds its motion makes (`sounds.json`).
+- Each household model has a fact record in `tiktok/blender/facts/`: the source quotes that back how the mechanism works, and which quotes back each labelled part, in a topic's `sources` and `claims` shape. `python -m tiktok.modelfacts` checks every quote against its page.
 - For `3d-planets`, Blender renders each planet once through a whole turn, one picture per degree (`tiktok/blender/planet.py`). The pictures are cached in `cache/3d/`, and every science scene draws them in place of the flat disc, still to scale. Saturn's rings stay drawn.
 - A wild card also sets `"wildcard": true`, and the buffer gives it no day of its own (see Posting through Buffer). An anime topic names its two characters in `cast`, left then right. A beat can name its `speaker`; otherwise the two characters take turns, beat by beat. Space Explainer's characters are `jupiter`, `earth`, `saturn`, `mars`, `moon` and `sun`. Mechanism Explainer has `small-gear` and `big-gear`. All of them are original designs drawn in code in `tiktok/anime.py`, not made by an AI tool or traced. Each one's colours and props come from the thing it stands for. They are cute chibis (big heads, big eyes, small bodies in hoodies), fully clothed, and only explain the topic.
 
@@ -110,10 +113,18 @@ For each topic, `make` runs these steps in order:
 3. Synthesise the voice-over with Kokoro and transcribe it with faster-whisper. At least 85% of the script's words must be heard, and the word timings drive the captions. A loop has no voice and skips this step.
 4. Check that the narration lasts 45 to 90 seconds.
 5. Mix the voice with the synthesised effects and ambient bed.
-6. Render the video and the cover. A Blender scene is rendered first and cached in `cache/3d/`.
+6. Render the video and the cover. A Blender scene is rendered first and cached in `cache/3d/`. Every word drawn is noted in `layout.json`.
 7. Write the caption, the AI-label record and the manifest.
 
 A topic that fails a step stops there and says why. The other topics carry on.
+
+### Game check
+
+Rendering, encoding and speech fill every core for minutes, which can make a game on the same PC freeze. So before each heavy step (the voice-over, its transcription, each Blender render, drawing a topic's frames, which covers previews and layout sweeps, rendering and encoding the video, verifying a video, and each test run) the pipeline checks whether a game is running and, if so, waits. It checks again every 15 seconds and starts the step once the game closes, printing a line when it starts and stops holding. A step that has already started always finishes.
+
+A game is a program running from a Steam library (a `steamapps/common` folder, except Steam's shared redistributables), or a foreground window that covers its whole monitor with no title bar, as full-screen and borderless games and full-screen video do. `tiktok/gamehold.py` reads both straight from Windows, so the check starts no programs and takes about 25 ms. Posting through Buffer, `stats`, `report` and `pack` never wait, so scheduled posts go out on time. Set `TIKTOK_GAME_HOLD=off` to run without the check.
+
+Besides the file checks, `verify` reads each video's `layout.json` and fails the video if, on any frame, a diagram label reaches into the rows the caption covers, or overlaps another label or the title, brand or credit. A label more than half faded counts as hidden, so two labels crossfading at a scene change are not a fault. A label drawn lower than the captions allow is raised above them, and the names of planets a zoom crowds together give way to the bigger planet's: a small planet's name moves to its other side, or fades out if there is no room there either. A video rendered before `layout.json` existed fails until it is rendered again.
 
 ## Posting through Buffer
 
@@ -125,7 +136,7 @@ python -m tiktok.buffer sync --dry-run
 python -m tiktok.buffer sync
 ```
 
-`sync` uses only the standard library and curl. It finds each account's TikTok channel on Buffer by its handle and reads back every post it queued before: whether it was sent or failed, its TikTok link, and each new reading of Buffer's metrics (views, average time watched, shares, comments, reactions). Buffer's free plan keeps metrics for 31 days, so the ledger is the lasting record. Then it uploads each verified video not yet queued and schedules it, one a day per account. Days alternate between the account's `post_slots_sydney` times, 7:30 AM and 7:30 PM Sydney time, to test which works better; once one wins, list only that one. A topic with a `post_on` date, such as a sky-event video posted 2 to 4 days before the event, goes out on that Sydney date. Each run queues at most 7 posts per account, plus one wild-card post when the style test has one, and keeps no more than 10 scheduled per channel, the limit of Buffer's free plan. When a week holds two video styles (a topic's `style` field), the days alternate between them. `TEST_PLAN.md` gives what each week of the 60-day test compares. The key goes to curl on its standard input and is never written down. The run writes `out/buffer/ledger.json`, one row per queued video, and `out/buffer/report.json`, the last run's outcome. It is safe to run again: a topic already in the ledger is never queued twice. To take back posts before they go out, list them in `out/buffer/withdraw.json` as `[{"account": ..., "topic": ..., "reason": ...}]`. The next `sync` deletes them from Buffer, marks them withdrawn in the ledger with the reason, and checks that Buffer no longer lists them. A withdrawn topic is never queued again. Its day goes to the next new topic at the same time, or stays empty if none is ready.
+`sync` uses only the standard library and curl. It finds each account's TikTok channel on Buffer by its handle and reads back every post it queued before: whether it was sent or failed, its TikTok link, and each new reading of Buffer's metrics (views, average time watched, shares, comments, reactions). Buffer's free plan keeps metrics for 31 days, so the ledger is the lasting record. Then it uploads each verified video not yet queued and schedules it, one a day per account. Days alternate between the account's `post_slots_sydney` times, 7:30 AM and 7:30 PM Sydney time, to test which works better; once one wins, list only that one. A topic with a `post_on` date, such as a sky-event video posted 2 to 4 days before the event, goes out on that Sydney date. Each run queues at most 7 posts per account, plus one wild-card post when the style test has one, and keeps no more than 10 scheduled per channel, the limit of Buffer's free plan. When a week holds two video styles (a topic's `style` field), the days alternate between them. `TEST_PLAN.md` gives what each week of the 60-day test compares. The key goes to curl on its standard input and is never written down. The run writes `out/buffer/ledger.json`, one row per queued video, and `out/buffer/report.json`, the last run's outcome. It is safe to run again: a topic already in the ledger is never queued twice. To take back posts before they go out, list them in `out/buffer/withdraw.json` as `[{"account": ..., "topic": ..., "reason": ...}]`. The next `sync` deletes them from Buffer, marks them withdrawn in the ledger with the reason, and checks that Buffer no longer lists them. A withdrawn topic is never queued again. Its day goes to the next new topic at the same time, or stays empty if none is ready. To swap a queued video for a corrected render of the same topic, render, verify and pack it first, then list the old post with its `post_id` from the ledger as well: only that post is deleted, and the same `sync` queues the new render.
 
 ```
 # read followers and each video's plays, shares, saves and length from TikTok's public pages

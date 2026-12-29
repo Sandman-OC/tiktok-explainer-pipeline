@@ -1,0 +1,39 @@
+{
+  "model": "clickpen",
+  "sources": {
+    "pen": "https://en.wikipedia.org/wiki/Retractable_pen"
+  },
+  "claims": {
+    "parts": {
+      "source": "pen",
+      "quote": "A click pen comprises the frame, a thruster, two cams, a guide pin, a spring, an ink cartridge"
+    },
+    "bistable": {
+      "source": "pen",
+      "quote": "The cams provide a bistable system where in one position the ink cartridge is retracted and in the other it is extended. When the button at the end of the pen is pressed, the system moves from one position to the other."
+    }
+  },
+  "parts": {
+    "button": [
+      "parts",
+      "bistable"
+    ],
+    "cam": [
+      "parts",
+      "bistable"
+    ],
+    "barrel ribs": [
+      "parts"
+    ],
+    "spring": [
+      "parts"
+    ],
+    "ink cartridge": [
+      "parts",
+      "bistable"
+    ],
+    "tip": [
+      "bistable"
+    ]
+  }
+}
