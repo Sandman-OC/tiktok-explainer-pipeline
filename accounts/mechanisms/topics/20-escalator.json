@@ -1,0 +1,108 @@
+{
+  "id": "20-escalator",
+  "min_sources": 2,
+  "headline": "Where escalator steps go",
+  "hook": "WHERE DO ESCALATOR STEPS GO?",
+  "search_phrase": "How does an escalator work",
+  "cover_title": "Two tracks keep steps level",
+  "credit": "Designing Buildings, Encyclopedia.com, Britannica, Wikipedia",
+  "sources": {
+    "designing": "https://www.designingbuildings.co.uk/wiki/Escalator_components",
+    "encyclopedia": "https://www.encyclopedia.com/manufacturing/news-wires-white-papers-and-books/escalator",
+    "britannica": "https://www.britannica.com/technology/escalator",
+    "wiki": "https://en.wikipedia.org/wiki/Escalator",
+    "patent": "https://patents.google.com/patent/US4535880A/en"
+  },
+  "claims": {
+    "loop": {
+      "source": "designing",
+      "quote": "The steps are linked by a continuous metal chain that forms a closed loop.",
+      "also": {"source": "patent", "quote": "the conveyor 12 is of the endless type"}
+    },
+    "motor": {
+      "source": "designing",
+      "quote": "The gears at the top of the escalator are turned by an electric motor, which in turn rotates the chain loops.",
+      "also": {"source": "encyclopedia", "quote": "The top platform contains the motor assembly and the main drive gear"}
+    },
+    "wheels": {
+      "source": "designing",
+      "quote": "This works by way of the two sets of wheels on each step.",
+      "also": {"source": "encyclopedia", "quote": "There are actually two tracks: one for the front wheels of the steps (called the step-wheel track) and one for the back wheels of the steps (called the trailer-wheel track)."}
+    },
+    "level": {
+      "source": "designing",
+      "quote": "always step level as they move",
+      "also": {"source": "wiki", "quote": "a pair of tracks which keep the step tread horizontal"}
+    },
+    "flat": {
+      "source": "designing",
+      "quote": "The steps create a flat platform at both the top and the bottom of the escalator",
+      "also": {"source": "encyclopedia", "quote": "This causes the stairs to lay in a flat sheet-like arrangement"}
+    },
+    "comb": {
+      "source": "encyclopedia",
+      "quote": "helps prevent objects from getting caught in the gap.",
+      "also": {"source": "britannica", "quote": "As the treads approach the landing, they pass through a comb device"}
+    },
+    "under": {
+      "source": "encyclopedia",
+      "quote": "The tracks carry the steps down along the underside of the truss",
+      "also": {"source": "patent", "quote": "having an upper load bearing run 18 on which passengers stand while being transported between the landings, a lower return run 20"}
+    },
+    "handrail": {
+      "source": "designing",
+      "quote": "The electric motor also powers the moving handrail",
+      "also": {"source": "wiki", "quote": "handrails that keep pace with the movement of the steps"}
+    }
+  },
+  "beats": [
+    {
+      "text": "How does an escalator work? The steps never run out, because they're all linked in one long loop.",
+      "claims": ["loop"],
+      "visual": {"type": "escalator", "view": "whole", "riders": true}
+    },
+    {
+      "text": "At the top, an electric motor turns a big wheel, which pulls the chain that carries the steps.",
+      "claims": ["motor", "loop"],
+      "visual": {"type": "escalator", "view": "top", "view_from": "whole", "labels": ["motor wheel"], "highlight": "motor wheel"}
+    },
+    {
+      "text": "Look at one step from the side. It has two sets of wheels, and each set runs on its own track.",
+      "claims": ["wheels"],
+      "visual": {"type": "escalator", "view": "step", "speed": 0.4, "labels": ["front wheels", "back wheels"]}
+    },
+    {
+      "text": "Those two tracks are shaped to hold the step level, all the way up the slope.",
+      "claims": ["level", "wheels"],
+      "visual": {"type": "escalator", "view": "step", "speed": 0.6, "labels": ["front track", "back track"]}
+    },
+    {
+      "text": "Near the top, the slope flattens out, and the steps line up into a platform you can simply walk off.",
+      "claims": ["flat"],
+      "visual": {"type": "escalator", "view": "top", "view_from": "step", "riders": true}
+    },
+    {
+      "text": "There, the grooves in each step slide between the teeth of a comb, which helps stop things getting caught.",
+      "claims": ["comb"],
+      "visual": {"type": "escalator", "view": "top", "labels": ["comb"], "highlight": "comb"}
+    },
+    {
+      "text": "Then each step goes round the wheel, and rides back down below you, out of sight.",
+      "claims": ["under"],
+      "visual": {"type": "escalator", "view": "whole", "view_from": "top", "riders": true}
+    },
+    {
+      "text": "Even the handrail runs off the same motor, so it keeps pace with your feet.",
+      "claims": ["handrail"],
+      "visual": {"type": "escalator", "view": "whole", "riders": true, "labels": ["handrail"], "highlight": "handrail"}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 2, "at": 0.9},
+  "caption": "How does an escalator work? Every step has two sets of wheels on two tracks, which keep it level on the way up before it rides back down underneath you. Checked against Britannica and Designing Buildings.",
+  "hashtags": ["#howitworks", "#escalator", "#engineering"]
+}

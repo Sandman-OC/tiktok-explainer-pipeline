@@ -1,0 +1,132 @@
+{
+  "id": "20-made-of-stardust",
+  "min_sources": 2,
+  "headline": "You are made of exploded stars",
+  "hook": "YOU ARE MADE OF STARS",
+  "search_phrase": "Are we made of stardust",
+  "cover_title": "Where each part of you came from",
+  "credit": "Chandra X-ray Center, Natural History Museum, Live Science",
+  "sources": {
+    "chandra": "https://chandra.si.edu/chemistry/",
+    "nhm": "https://www.nhm.ac.uk/discover/are-we-really-made-of-stardust.html",
+    "livescience": "https://www.livescience.com/3505-chemistry-life-human-body.html",
+    "sciencenotes": "https://sciencenotes.org/elements-in-the-human-body-and-what-they-do/",
+    "wiki-body": "https://en.wikipedia.org/wiki/Composition_of_the_human_body",
+    "livescience-common": "https://www.livescience.com/common-elements-in-human-body",
+    "nasa-universe": "https://science.nasa.gov/universe/overview/",
+    "nasa-stars": "https://science.nasa.gov/universe/stars/",
+    "wiki-oxygen": "https://en.wikipedia.org/wiki/Oxygen",
+    "wiki-alpha": "https://en.wikipedia.org/wiki/Triple-alpha_process",
+    "csiro": "https://www.atnf.csiro.au/outreach/education/senior/astrophysics/stellarevolution_postmain.html"
+  },
+  "claims": {
+    "mostly": {
+      "source": "nhm",
+      "quote": "Most of the elements that make up the human body were formed in stars.",
+      "also": {"source": "chandra", "quote": "The carbon in your body was made by nuclear fusion in the interior of stars, as was the oxygen."}
+    },
+    "water": {
+      "source": "livescience",
+      "quote": "Oxygen (65%) and hydrogen (10%)",
+      "also": {"source": "sciencenotes", "quote": "Hydrogen (H) - 10% of body weight"}
+    },
+    "carbon-share": {
+      "source": "livescience",
+      "quote": "Carbon (18%)",
+      "also": {"source": "wiki-body", "quote": "Oxygen O 65.0 24.0 Carbon C 18.5 12.0 Hydrogen H 9.5 62.0 Nitrogen N 2.6 1.1"}
+    },
+    "nitrogen-share": {
+      "source": "livescience",
+      "quote": "Nitrogen (3%)",
+      "also": {"source": "sciencenotes", "quote": "Nitrogen (N) - 3% of body weight"}
+    },
+    "hydrogen": {
+      "source": "chandra",
+      "quote": "The hydrogen in your body, present in every molecule of water, came from the Big Bang.",
+      "also": {"source": "nhm", "quote": "At that point, only the lightest elements, such as hydrogen, helium and minuscule amounts of lithium existed."}
+    },
+    "when": {
+      "source": "nhm",
+      "quote": "We think that the universe began about 13.8 billion years ago with the Big Bang.",
+      "also": {"source": "nasa-universe", "quote": "Around 13.8 billion years ago, the universe expanded faster than the speed of light for a fraction of a second"}
+    },
+    "carbon": {
+      "source": "csiro",
+      "quote": "As three helium nuclei, also known as alpha particles, are used it is called the triple alpha process.",
+      "also": {"source": "wiki-alpha", "quote": "by which three helium-4 nuclei (alpha particles) are transformed into carbon-12."}
+    },
+    "oxygen": {
+      "source": "chandra",
+      "quote": "All of the oxygen in the Solar System comes from exploding massive stars.",
+      "also": {"source": "wiki-oxygen", "quote": "16O is one of the dominant fusion products in massive stars."}
+    },
+    "recycled": {
+      "source": "nhm",
+      "quote": "When those stars went supernova, they expelled the elements they had produced and seeded the next generation of stars.",
+      "also": {"source": "nasa-stars", "quote": "Material cast into the cosmos by supernovae and other stellar events will enrich future molecular clouds and become incorporated into the next generation of stars."}
+    },
+    "by-count": {
+      "source": "wiki-body",
+      "quote": "but more hydrogen by atom-fraction than any other element",
+      "also": {"source": "livescience-common", "quote": "There are more hydrogen atoms in the human body than any other element"}
+    }
+  },
+  "derived": [
+    {"value": "4", "expr": "100 - 65 - 18 - 10 - 3", "tolerance": 0.01, "note": "what the four main elements leave over"}
+  ],
+  "beats": [
+    {
+      "text": "Are we made of stardust? Mostly, yes. Here's where each part of you came from.",
+      "claims": ["mostly"],
+      "visual": {"type": "body_makeup", "title": "you, by weight",
+                 "parts": [{"label": "oxygen 65%", "share": 65, "color": "#6fb7ff"},
+                           {"label": "carbon 18%", "share": 18, "color": "#aeb7c6"},
+                           {"label": "hydrogen 10%", "share": 10, "color": "#ffe08a"},
+                           {"label": "nitrogen 3%", "share": 3, "color": "#9be08a"},
+                           {"label": "the rest 4%", "share": 4, "color": "#ff9a7a"}]}
+    },
+    {
+      "text": "By weight, you're about 65% oxygen, 18% carbon and 10% hydrogen.",
+      "claims": ["water", "carbon-share", "nitrogen-share"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "The hydrogen is the oldest part. It came from the Big Bang, about 13.8 billion years ago.",
+      "claims": ["hydrogen", "when"],
+      "visual": {"type": "star_forge", "mode": "big_bang", "title": "the Big Bang", "note": "hydrogen: 13.8 billion years old"}
+    },
+    {
+      "text": "Your carbon was forged inside stars, where three helium nuclei fuse into one of carbon.",
+      "claims": ["mostly", "carbon"],
+      "visual": {"type": "star_forge", "mode": "burn", "title": "inside a star", "light": "helium", "heavy": "carbon"}
+    },
+    {
+      "text": "Your oxygen came from massive stars that burned out and exploded.",
+      "claims": ["oxygen"],
+      "visual": {"type": "star_forge", "mode": "burst", "title": "a massive star explodes",
+                 "atoms": [{"label": "oxygen", "color": "#6fb7ff"}, {"label": "carbon", "color": "#aeb7c6"}]}
+    },
+    {
+      "text": "Those explosions scattered new elements into space, and they became part of the next stars, the planets, and you.",
+      "claims": ["recycled", "mostly"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "There's one catch. Count atoms instead of weight, and most of yours are hydrogen, straight from the Big Bang.",
+      "claims": ["by-count", "hydrogen"],
+      "visual": {"type": "body_makeup", "title": "you, by number of atoms",
+                 "parts": [{"label": "hydrogen", "share": 62, "color": "#ffe08a"},
+                           {"label": "oxygen", "share": 24, "color": "#6fb7ff"},
+                           {"label": "carbon", "share": 12, "color": "#aeb7c6"},
+                           {"label": "the rest", "share": 2, "color": "#ff9a7a"}]}
+    },
+    {
+      "text": "Follow Space Explainer for more of space at its real size and speed.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 3, "at": 0.5},
+  "caption": "Are we made of stardust? By weight, mostly: your oxygen and carbon were made in stars. But most of your atoms are hydrogen from the Big Bang. Sources: Chandra X-ray Center and the Natural History Museum.",
+  "hashtags": ["#stardust", "#space", "#chemistry"]
+}

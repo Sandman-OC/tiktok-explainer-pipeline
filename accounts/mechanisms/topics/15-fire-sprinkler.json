@@ -1,0 +1,117 @@
+{
+  "id": "15-fire-sprinkler",
+  "min_sources": 2,
+  "headline": "How a fire sprinkler knows when to open",
+  "hook": "MOVIES GET SPRINKLERS WRONG",
+  "search_phrase": "How do fire sprinklers work",
+  "cover_title": "A glass bulb holds the water back",
+  "credit": "Fire Protection Association, Explain That Stuff, Wikipedia",
+  "sources": {
+    "fpa": "https://www.thefpa.co.uk/advice-and-guidance/advice-and-guidance-articles/how-do-fire-sprinklers-work-",
+    "charleston": "https://www.charleston-sc.gov/653/How-Fire-Sprinklers-Work",
+    "ets": "https://www.explainthatstuff.com/firesprinklers.html",
+    "wiki": "https://en.wikipedia.org/wiki/Fire_sprinkler",
+    "designing": "https://www.designingbuildings.co.uk/wiki/Sprinkler%20head",
+    "frederick": "https://frederickcountymd.gov/2350/Sprinkler-Myths-Facts"
+  },
+  "claims": {
+    "not-all": {
+      "source": "wiki",
+      "quote": "Contrary to motion picture representation, the entire sprinkler system does not activate at the same time, unless the system is a special deluge type.",
+      "also": {"source": "charleston", "quote": "fire sprinklers do not spray water all at once."}
+    },
+    "own": {
+      "source": "fpa",
+      "quote": "each sprinkler head operates independently in a fire, meaning that only the sprinkler heads directly in the area of the fire will operate",
+      "also": {"source": "charleston", "quote": "fire sprinklers activate independently."}
+    },
+    "plug": {
+      "source": "ets",
+      "quote": "Water under pressure in a pipe (1) is held in place by a small plug (2), itself held in place by a glass bulb filled with glycerin (3).",
+      "also": {"source": "wiki", "quote": "The glass bulb or link applies pressure to a pipe cap which acts as a plug which prevents water from flowing"}
+    },
+    "swell": {
+      "source": "fpa",
+      "quote": "causes the liquid in the bulb to expand.",
+      "also": {"source": "designing", "quote": "this liquid expands, causing the container to break and activate the sprinkler head"}
+    },
+    "at-68": {
+      "source": "fpa",
+      "quote": "At a predetermined temperature, which is usually 68°C, the liquid in the bulb will expand to a point where the glass shatters.",
+      "also": {"source": "designing", "quote": "Sprinkler heads normally activate at 68°C."}
+    },
+    "released": {
+      "source": "ets",
+      "quote": "When a fire breaks out, the bulb breaks, releasing the plug, allowing the water to hit the flower-shaped deflector, which spreads it around in a spray.",
+      "also": {"source": "wiki", "quote": "to push a plug out of the sprinkler orifice"}
+    },
+    "deflector": {
+      "source": "ets",
+      "quote": "the flower-shaped deflector, which spreads it around in a spray.",
+      "also": {"source": "wiki", "quote": "The water stream strikes a deflector that forms the water into a spray pattern"}
+    },
+    "smoke": {
+      "source": "charleston",
+      "quote": "They do not operate in response to smoke, burned toast, cooking vapors, steam, an activating smoke alarm, or anything other than high heat.",
+      "also": {"source": "frederick", "quote": "burned toast and cigarette smoke will not trigger sprinkler operation."}
+    },
+    "nearest": {
+      "source": "charleston",
+      "quote": "only the sprinkler closest to the fire will operate",
+      "also": {"source": "designing", "quote": "only those in the area of the fire will be activated."}
+    }
+  },
+  "derived": [
+    {"value": "155", "expr": "68 * 9 / 5 + 32", "tolerance": 0.01, "note": "68°C in Fahrenheit, as sprinkler makers rate it"}
+  ],
+  "beats": [
+    {
+      "text": "How do fire sprinklers work? Not the way films show it, with every one of them going off at once.",
+      "claims": ["not-all"],
+      "visual": {"type": "sprinkler", "mode": "room", "all": true, "temp_from": 68}
+    },
+    {
+      "text": "Each one works on its own, and the only thing holding back its water is a small glass bulb.",
+      "claims": ["own", "plug"],
+      "visual": {"type": "sprinkler", "labels": ["glass bulb"], "highlight": "glass bulb"}
+    },
+    {
+      "text": "The bulb props up a plug in the mouth of a pipe, and behind that plug is water under pressure.",
+      "claims": ["plug"],
+      "visual": {"type": "sprinkler", "labels": ["water", "plug", "glass bulb"]}
+    },
+    {
+      "text": "Inside the glass is a liquid. When a fire heats it up, the liquid swells and pushes on the glass.",
+      "claims": ["swell"],
+      "visual": {"type": "sprinkler", "temp_from": 21, "temp_to": 60}
+    },
+    {
+      "text": "At about 68 degrees Celsius the glass shatters, the plug drops out, and the water rushes through.",
+      "claims": ["at-68", "released"],
+      "visual": {"type": "sprinkler", "temp_from": 60, "temp_to": 68}
+    },
+    {
+      "text": "It hits a flower-shaped plate called the deflector, which throws it out in a wide spray.",
+      "claims": ["deflector"],
+      "visual": {"type": "sprinkler", "temp_from": 68, "labels": ["deflector"], "highlight": "deflector"}
+    },
+    {
+      "text": "So smoke can't set one off, and neither can burnt toast. It takes real heat.",
+      "claims": ["smoke"],
+      "visual": {"type": "sprinkler", "mode": "room", "smoke": true, "caption": "smoke, but not enough heat"}
+    },
+    {
+      "text": "And only the sprinklers nearest the fire open. The others stay shut.",
+      "claims": ["nearest", "own"],
+      "visual": {"type": "sprinkler", "mode": "room", "temp_from": 40, "temp_to": 110, "labels": ["only this one"]}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"type": "sprinkler", "mode": "room", "temp_from": 68, "labels": ["only this one"]}
+    }
+  ],
+  "cover": {"beat": 2, "at": 0.9},
+  "caption": "How do fire sprinklers work? A glass bulb holds each one shut until about 68°C (155°F), so they open one by one, and smoke or burnt toast won't do it. Checked against the Fire Protection Association and two fire departments.",
+  "hashtags": ["#howitworks", "#firesafety", "#engineering"]
+}

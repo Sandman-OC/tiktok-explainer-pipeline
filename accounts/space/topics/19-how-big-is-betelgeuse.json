@@ -1,0 +1,143 @@
+{
+  "id": "19-how-big-is-betelgeuse",
+  "min_sources": 2,
+  "headline": "This star would swallow Earth",
+  "hook": "THIS STAR WOULD SWALLOW EARTH",
+  "search_phrase": "How big is Betelgeuse",
+  "cover_title": "Betelgeuse where our Sun is",
+  "credit": "NASA, Star Facts, EarthSky, Wikipedia: Betelgeuse",
+  "sources": {
+    "nasa-watch": "https://www.nasa.gov/blogs/watch-the-skies/2024/09/06/betelgeuse-betelgeuse-betelgeuse-stargazers-wont-see-ghosts-but-supergiant-star-for-spooky-season",
+    "star-facts": "https://www.star-facts.com/betelgeuse/",
+    "wiki": "https://en.wikipedia.org/wiki/Betelgeuse",
+    "earthsky": "https://earthsky.org/brightest-stars/betelgeuse/",
+    "earthsky-explode": "https://earthsky.org/brightest-stars/betelgeuse-will-explode-someday/",
+    "nasa-sun": "https://science.nasa.gov/sun/facts/",
+    "wiki-sun": "https://en.wikipedia.org/wiki/Sun",
+    "nhm": "https://www.nhm.ac.uk/discover/are-we-really-made-of-stardust.html"
+  },
+  "claims": {
+    "radius": {
+      "source": "nasa-watch",
+      "quote": "We estimate its radius is approximately 724 times larger than our Sun.",
+      "also": {"source": "star-facts", "quote": "It has an estimated radius 640 to 764 times that of the Sun"}
+    },
+    "swallow": {
+      "source": "nasa-watch",
+      "quote": "If it sat at the center of our solar system, it would swallow the orbits of Mercury, Venus, Earth, and Mars.",
+      "also": {"source": "wiki", "quote": "its surface would lie beyond the asteroid belt and it would engulf the orbits of Mercury, Venus, Earth, and Mars."}
+    },
+    "where": {
+      "source": "earthsky",
+      "quote": "in the shoulder of the constellation Orion the Hunter",
+      "also": {"source": "star-facts", "quote": "Marking Orion's shoulder"}
+    },
+    "january": {
+      "source": "wiki",
+      "quote": "It can be seen rising in the east at the beginning of January of each year, just after sunset.",
+      "also": {"source": "earthsky", "quote": "can be seen easily with the unaided eye at this time of year."}
+    },
+    "age": {
+      "source": "nasa-watch",
+      "quote": "Betelgeuse is only 10 million years old, but already in the twilight of its life.",
+      "also": {"source": "star-facts", "quote": "Even though it is only 8 to 14 million years old, Betelgeuse is a massive star that has evolved quickly"}
+    },
+    "sun-age": {
+      "source": "nasa-sun",
+      "quote": "The Sun formed about 4.6 billion years ago",
+      "also": {"source": "wiki-sun", "quote": "The Sun formed about 4.6 billion years ago"}
+    },
+    "burn-fast": {
+      "source": "nhm",
+      "quote": "The bigger the star, the faster they burn their fuel.",
+      "also": {"source": "star-facts", "quote": "Like other highly massive stars, it has evolved very quickly"}
+    },
+    "end": {
+      "source": "star-facts",
+      "quote": "is already approaching the end of its life cycle. It will go out as a supernova in the relatively near future.",
+      "also": {"source": "earthsky-explode", "quote": "We know that someday, Betelgeuse will explode as a supernova."}
+    },
+    "when": {
+      "source": "wiki",
+      "quote": "expected to end its evolution with a supernova explosion, most likely within the next 100,000 years.",
+      "also": {"source": "star-facts", "quote": "the supernova would occur within the next 100,000 years"}
+    },
+    "daylight": {
+      "source": "star-facts",
+      "quote": "triggering a supernova that will be visible even in daylight",
+      "also": {"source": "earthsky-explode", "quote": "possibly be visible in broad daylight!"}
+    },
+    "distance": {
+      "source": "nasa-watch",
+      "quote": "Even some 400-600 light-years distant, it's typically one of the brightest stars visible in the night sky",
+      "also": {"source": "wiki", "quote": "current best estimates are of the order of 400-600 light-years from the Sun"}
+    },
+    "harmless": {
+      "source": "earthsky-explode",
+      "quote": "our planet Earth is too far away for this explosion to harm, much less destroy, life on Earth.",
+      "also": {"source": "wiki", "quote": "life on Earth will be unharmed."}
+    }
+  },
+  "derived": [
+    {"value": "700", "expr": "724", "tolerance": 0.05, "note": "NASA's estimate of 724 Sun radii, rounded; the other two pages give 640 to 764"}
+  ],
+  "beats": [
+    {
+      "text": "How big is Betelgeuse? Put it where our Sun is, and it would swallow Earth.",
+      "claims": ["swallow"],
+      "visual": {"type": "big_centre", "view_from_km": 300000000, "view_to_km": 680000000, "star_km": 504000000, "star_from": 0.02,
+                 "orbits": [{"body": "mercury", "km": 57900000, "label": "Mercury"},
+                            {"body": "venus", "km": 108200000, "label": "Venus"},
+                            {"body": "earth", "km": 149600000, "label": "Earth"},
+                            {"body": "mars", "km": 228000000, "label": "Mars"}]}
+    },
+    {
+      "text": "This red star marks the shoulder of Orion, and January evenings are a good time to find it.",
+      "claims": ["where", "january"],
+      "visual": {"type": "orion", "star": "Betelgeuse", "note": "the constellation Orion"}
+    },
+    {
+      "text": "NASA estimates it's about 700 times as wide as our Sun.",
+      "claims": ["radius"],
+      "visual": {"type": "stat", "body": "sun", "value": "700 Suns wide", "size": 120, "label": "about 700, from estimates of 640 to 764"}
+    },
+    {
+      "text": "So it wouldn't just reach Earth. It would swallow the orbits of Mercury, Venus, Earth and Mars.",
+      "claims": ["swallow"],
+      "visual": {"type": "big_centre", "view_from_km": 680000000, "view_to_km": 760000000, "star_km": 504000000,
+                 "orbits": [{"body": "mercury", "km": 57900000, "label": "Mercury"},
+                            {"body": "venus", "km": 108200000, "label": "Venus"},
+                            {"body": "earth", "km": 149600000, "label": "Earth"},
+                            {"body": "mars", "km": 228000000, "label": "Mars"}]}
+    },
+    {
+      "text": "It's only about 10 million years old. Our Sun is about 4.6 billion.",
+      "claims": ["age", "sun-age"],
+      "visual": {"type": "stat", "value": "10 million years", "size": 110, "label": "our Sun is about 4.6 billion years old"}
+    },
+    {
+      "text": "But massive stars burn out fast, and this one is near its end. One day, it will explode as a supernova.",
+      "claims": ["burn-fast", "end"],
+      "visual": {"type": "star_forge", "mode": "burst", "red": true, "title": "",
+                 "atoms": [{"label": "", "color": "#ffb36b"}, {"label": "", "color": "#ff7a4a"}, {"label": "", "color": "#ffe0a8"}]}
+    },
+    {
+      "text": "That will most likely happen within the next 100,000 years, so there's no need to wait up.",
+      "claims": ["when"],
+      "visual": {"type": "stat", "value": "100,000 years", "size": 120, "label": "it will most likely explode by then"}
+    },
+    {
+      "text": "When it goes, it could be bright enough to see in daylight. And at 400 to 600 light-years away, it won't harm us.",
+      "claims": ["daylight", "distance", "harmless"],
+      "visual": {"type": "orion", "star": "Betelgeuse", "note": "400 to 600 light-years away"}
+    },
+    {
+      "text": "Follow Space Explainer for more of space at its real size and speed.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 3, "at": 0.95},
+  "caption": "How big is Betelgeuse? About 700 times as wide as the Sun, by NASA's estimate. In the Sun's place it would swallow Mercury, Venus, Earth and Mars. Find it on January evenings at Orion's shoulder.",
+  "hashtags": ["#betelgeuse", "#stars", "#astronomy"]
+}

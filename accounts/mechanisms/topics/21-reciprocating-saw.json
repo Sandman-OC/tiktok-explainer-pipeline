@@ -1,0 +1,44 @@
+{
+  "id": "21-reciprocating-saw",
+  "format": "loop",
+  "seconds": 8,
+  "min_sources": 2,
+  "headline": "Round and round becomes back and forth",
+  "hook": "ROUND IN, BACK AND FORTH",
+  "search_phrase": "How a reciprocating saw works",
+  "cover_title": "What moves the blade",
+  "credit": "Wikipedia: Scotch yoke, Reciprocating saw; US patent 6568089",
+  "sources": {
+    "yoke": "https://en.wikipedia.org/wiki/Scotch_yoke",
+    "saw": "https://en.wikipedia.org/wiki/Reciprocating_saw",
+    "patent": "https://patents.google.com/patent/US6568089B1/en"
+  },
+  "claims": {
+    "yoke": {
+      "source": "yoke",
+      "quote": "The piston or other reciprocating part is directly coupled to a sliding yoke with a slot that engages a pin on the rotating part.",
+      "also": {"source": "patent", "quote": "will simply move left and right inside of slot 543. This type of mechanism for converting rotary motion into transverse motion is sometimes called a Scotch yoke."}
+    },
+    "saw-drive": {
+      "source": "saw",
+      "quote": "A crank[6] or Scotch yoke type drive may be used",
+      "also": {"source": "patent", "quote": "slot engages the eccentric crank mounted on the crank gear to form a Scotch yoke."}
+    },
+    "saw": {
+      "source": "saw",
+      "quote": "in which the cutting action is achieved through a push-and-pull (\"reciprocating\") or back-and-forth motion of the blade.",
+      "also": {"source": "patent", "quote": "reciprocating saws relieve the user from having to generate the reciprocating action of the saw blade."}
+    }
+  },
+  "beats": [
+    {
+      "text": "",
+      "claims": ["yoke", "saw-drive", "saw"],
+      "visual": {"type": "scotch_yoke", "turns": 4, "labels": ["pin", "yoke", "blade"],
+                 "caption": "a pin in a slot drives the blade"}
+    }
+  ],
+  "cover": {"beat": 0, "at": 0.3},
+  "caption": "How a reciprocating saw works: a pin on a spinning disc runs in a slot, a Scotch yoke, so the blade goes back and forth. It's one of several drives these saws use. Checked against Wikipedia and a saw patent.",
+  "hashtags": ["#howitworks", "#tools", "#mechanism"]
+}

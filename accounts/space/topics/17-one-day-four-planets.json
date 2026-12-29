@@ -1,0 +1,58 @@
+{
+  "id": "17-one-day-four-planets",
+  "format": "loop",
+  "seconds": 8,
+  "min_sources": 2,
+  "headline": "24 hours on four planets",
+  "hook": "24 HOURS ON FOUR PLANETS",
+  "search_phrase": "How long is a day on other planets",
+  "cover_title": "Jupiter turns more than twice",
+  "credit": "NASA planetary fact sheet, Wikipedia, Universe Today",
+  "sources": {
+    "nssdc": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "wiki-jupiter": "https://en.wikipedia.org/wiki/Jupiter",
+    "wiki-neptune": "https://en.wikipedia.org/wiki/Neptune",
+    "ut-days": "https://www.universetoday.com/articles/days-of-the-planets"
+  },
+  "claims": {
+    "jupiter": {
+      "source": "nssdc",
+      "quote": "Rotation Period (hours) 1407.6 -5832.5 23.9 655.7 24.6 9.9 10.7 -17.2 16.1",
+      "also": {"source": "wiki-jupiter", "quote": "Sidereal rotation period 9.9250 hours"}
+    },
+    "neptune": {
+      "source": "nssdc",
+      "quote": "Rotation Period (hours) 1407.6 -5832.5 23.9 655.7 24.6 9.9 10.7 -17.2 16.1",
+      "also": {"source": "wiki-neptune", "quote": "Its sidereal rotation period (day) is roughly 16.11 hours."}
+    },
+    "earth": {
+      "source": "nssdc",
+      "quote": "Rotation Period (hours) 1407.6 -5832.5 23.9 655.7 24.6 9.9 10.7 -17.2 16.1",
+      "also": {"source": "ut-days", "quote": "it takes the Earth exactly 23 hours 56 minutes and 4.1 seconds to rotate once on its axis."}
+    },
+    "mars": {
+      "source": "nssdc",
+      "quote": "Rotation Period (hours) 1407.6 -5832.5 23.9 655.7 24.6 9.9 10.7 -17.2 16.1",
+      "also": {"source": "ut-days", "quote": "Mars takes 24 hours 37 minutes and 22 seconds to complete a single rotation on its axis."}
+    }
+  },
+  "derived": [
+    {"value": "2.4", "expr": "24 / 9.9", "tolerance": 0.02, "note": "Jupiter's turns in 24 hours"},
+    {"value": "1.5", "expr": "24 / 16.1", "tolerance": 0.02, "note": "Neptune's turns in 24 hours"},
+    {"value": "1", "expr": "24 / 23.9", "tolerance": 0.01, "note": "Earth's turns in 24 hours; Mars manages 0.98"}
+  ],
+  "beats": [
+    {
+      "text": "",
+      "claims": ["jupiter", "neptune", "earth", "mars"],
+      "visual": {"type": "spins", "hours": 24,
+                 "bodies": [{"body": "jupiter", "hours": 9.9, "label": "Jupiter", "note": "2.4 turns"},
+                            {"body": "neptune", "hours": 16.1, "label": "Neptune", "note": "1.5 turns"},
+                            {"body": "earth", "hours": 23.9, "label": "Earth", "note": "1 turn"},
+                            {"body": "mars", "hours": 24.6, "label": "Mars", "note": "nearly 1 turn"}]}
+    }
+  ],
+  "cover": {"beat": 0, "at": 0.9},
+  "caption": "How long is a day on other planets? Jupiter spins once in 9.9 hours, Neptune in 16.1, Earth in 23.9 and Mars in 24.6. Drawn the same size, turning at their real rates.",
+  "hashtags": ["#planets", "#jupiter", "#space"]
+}

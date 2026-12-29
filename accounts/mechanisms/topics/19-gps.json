@@ -1,0 +1,148 @@
+{
+  "id": "19-gps",
+  "min_sources": 2,
+  "headline": "How your phone finds itself from space",
+  "hook": "GPS DOESN'T KNOW YOU EXIST",
+  "search_phrase": "How does GPS know where you are",
+  "cover_title": "It takes four satellites",
+  "credit": "FAA, ESA, GPS.gov, Britannica, Explain That Stuff",
+  "sources": {
+    "faa": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gnss/gps/howitworks",
+    "esa": "https://www.esa.int/Applications/Satellite_navigation/How_satellite_navigation_works",
+    "gps-gov": "https://www.gps.gov/faq",
+    "eb": "https://www.eb.com/story/how-does-gps-work",
+    "ets": "https://www.explainthatstuff.com/howgpsworks.html",
+    "gisgeo": "https://gisgeography.com/trilateration-triangulation-gps/",
+    "wiki": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+    "nasa": "https://spaceplace.nasa.gov/gps/en/",
+    "eb-light": "https://www.britannica.com/science/speed-of-light",
+    "wiki-light": "https://en.wikipedia.org/wiki/Speed_of_light"
+  },
+  "claims": {
+    "listens": {
+      "source": "nasa",
+      "quote": "A GPS receiver in your phone listens for these signals.",
+      "also": {"source": "ets", "quote": "for these signals and, if it can pick up signals from three or four different satellites, it can figure out your precise location"}
+    },
+    "31": {
+      "source": "faa",
+      "quote": "each of the 31 satellites",
+      "also": {"source": "eb", "quote": "has 31 satellites orbiting Earth. These satellites carry atomic clocks that keep very accurate time."}
+    },
+    "high": {
+      "source": "ets",
+      "quote": "they're about 20,000km (12,600 miles) away",
+      "also": {"source": "wiki", "quote": "altitude of approximately 20,200 km"}
+    },
+    "clocks": {
+      "source": "faa",
+      "quote": "GPS satellites carry atomic clocks that provide extremely accurate time.",
+      "also": {"source": "eb", "quote": "These satellites carry atomic clocks that keep very accurate time."}
+    },
+    "delay": {
+      "source": "faa",
+      "quote": "The receiver uses the time difference between the time of signal reception and the broadcast time to compute the distance, or range, from the receiver to the satellite.",
+      "also": {"source": "eb", "quote": "multiplying the difference by the speed of light"}
+    },
+    "light": {
+      "source": "esa",
+      "quote": "The signals travel at the speed of light",
+      "also": {"source": "ets", "quote": "the signals must be traveling at the speed of light (300,000km or 186,000 miles per second)."}
+    },
+    "c": {
+      "source": "eb-light",
+      "quote": "exactly 299,792,458 metres per second.",
+      "also": {"source": "wiki-light", "quote": "The value 299,792,458 metres per second"}
+    },
+    "one": {
+      "source": "gisgeo",
+      "quote": "your GPS position could be anywhere on this circle at this specific radius.",
+      "also": {"source": "ets", "quote": "somewhere on a circle"}
+    },
+    "two": {
+      "source": "gisgeo",
+      "quote": "With two signals, the precise position could be any of the two points where the circles intersect.",
+      "also": {"source": "ets", "quote": "one of either two places on the ground"}
+    },
+    "three": {
+      "source": "gisgeo",
+      "quote": "it reveals your true location where all three circles intersect.",
+      "also": {"source": "ets", "quote": "With a third landmark, you can narrow your position to a single point."}
+    },
+    "fourth": {
+      "source": "faa",
+      "quote": "by taking a measurement from a fourth satellite, the receiver avoids the need for an atomic clock",
+      "also": {"source": "esa", "quote": "a fourth to determine the time offset between the very precise satellite clock and the less precise clock embedded within the receiver."}
+    },
+    "one-way": {
+      "source": "gps-gov",
+      "quote": "the GPS satellites themselves do not track anything on the ground. They are simply beacons, like lighthouses, broadcasting one-way reference signals.",
+      "also": {"source": "wiki", "quote": "It does not require the user to transmit any data"}
+    }
+  },
+  "derived": [
+    {"value": "0.07", "expr": "20200 / 299792", "tolerance": 0.05, "note": "seconds a signal takes from a satellite overhead, by its height over the speed of light in km/s"},
+    {"value": "300", "expr": "299792458 / 1000000", "tolerance": 0.001, "note": "metres light travels in a millionth of a second"}
+  ],
+  "beats": [
+    {
+      "text": "How does GPS know where you are? It doesn't. Your phone works it out, just by listening.",
+      "claims": ["listens", "one-way"],
+      "visual": {"type": "gps", "mode": "orbit"}
+    },
+    {
+      "text": "There are 31 GPS satellites, about 20,000 kilometres up, and each one carries an extremely accurate clock.",
+      "claims": ["31", "high", "clocks"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Each one keeps broadcasting the time. Your phone compares when the signal was sent with when it arrived.",
+      "claims": ["delay"],
+      "visual": {"type": "gps", "mode": "delay", "value": "0.07 seconds"}
+    },
+    {
+      "text": "It comes at the speed of light, so even that trip takes less than a tenth of a second. The delay gives the distance.",
+      "claims": ["light", "c", "high", "delay"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "One distance puts you somewhere on a circle.",
+      "claims": ["one"],
+      "visual": {"type": "gps", "mode": "circles", "count": 1}
+    },
+    {
+      "text": "Add a second satellite, and only two places fit.",
+      "claims": ["two"],
+      "visual": {"type": "gps", "mode": "circles", "count": 2, "before": 1}
+    },
+    {
+      "text": "A third one shows which of them is right.",
+      "claims": ["three"],
+      "visual": {"type": "gps", "mode": "circles", "count": 3, "before": 2}
+    },
+    {
+      "text": "But your phone's own clock isn't nearly as good. If it's just a millionth of a second out, every distance is wrong by 300 metres.",
+      "claims": ["fourth", "c"],
+      "visual": {"type": "gps", "mode": "circles", "count": 3, "before": 3, "slack": 0, "slack_to": 46,
+                 "caption": "a wrong clock: the circles no longer meet"}
+    },
+    {
+      "text": "So a fourth satellite is used to correct the clock, and the circles meet where you're standing.",
+      "claims": ["fourth", "three"],
+      "visual": {"type": "gps", "mode": "circles", "count": 4, "before": 3, "slack": 46, "slack_to": 0}
+    },
+    {
+      "text": "And the satellites never hear from you. They only broadcast, like lighthouses.",
+      "claims": ["one-way"],
+      "visual": {"type": "gps", "mode": "orbit"}
+    },
+    {
+      "text": "Follow Mechanism Explainer to see how everyday things work.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 8, "at": 0.95},
+  "caption": "How does GPS know where you are? It doesn't: your phone times signals from at least four satellites and works out its own place. Circles on a flat map stand in for spheres. Checked against the FAA, ESA and GPS.gov.",
+  "hashtags": ["#howitworks", "#gps", "#technology"]
+}

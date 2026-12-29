@@ -50,7 +50,7 @@ class AiLabel(unittest.TestCase):
 
     def test_a_loop_without_narration_keeps_the_label_on(self):
         account = load("mechanisms/account.json")
-        topic = load("mechanisms/drafts/hammer-drill-loop.json")
+        topic = load("mechanisms/topics/18-hammer-drill.json")
         label = ai_label(topic, account)
         self.assertIs(label["label_on"], True)
         self.assertIsNone(label["voice"])

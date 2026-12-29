@@ -50,7 +50,7 @@ class Narrated(unittest.TestCase):
 
 class Loop(unittest.TestCase):
     def setUp(self):
-        self.topic = load("mechanisms/drafts/reciprocating-saw-loop.json")
+        self.topic = load("mechanisms/topics/21-reciprocating-saw.json")
 
     def test_the_loop_as_written_keeps_every_rule(self):
         self.assertEqual(problems(self.topic), [])

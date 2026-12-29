@@ -3,9 +3,9 @@ layout before a full render.
 
     python -m tiktok.preview TOPIC.json OUT.png [--beats 1,3] [--at 0.2,0.8]
 
-Each beat gets an even share of a 60-second timeline and one panel per
---at fraction; the panels are joined side by side at half size. The cover
-is added as the last panel."""
+Each beat gets an even share of a 60-second timeline, or of a loop's own
+length, and one panel per --at fraction; the panels are joined side by side
+at half size. The cover is added as the last panel."""
 import argparse
 import json
 from pathlib import Path
@@ -40,7 +40,7 @@ def main(argv=None):
     topic = json.loads(args.topic.read_text(encoding="utf-8"))
     account = json.loads((args.topic.parent.parent / "account.json").read_text(encoding="utf-8"))
     beats = topic["beats"]
-    spans, words, total = fake_timing(beats)
+    spans, words, total = fake_timing(beats, topic.get("seconds", 60.0))
     # The same switches as make, so the panels match the rendered video.
     ctx = render.context(topic, account)
     timing = render.groups(beats, spans, total)

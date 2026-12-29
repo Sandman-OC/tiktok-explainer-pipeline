@@ -1,0 +1,117 @@
+{
+  "id": "15-mars-goes-backwards",
+  "post_on": "2027-01-07",
+  "min_sources": 2,
+  "headline": "Why Mars goes backwards in 2027",
+  "hook": "WHY MARS GOES BACKWARDS",
+  "search_phrase": "Why does Mars go backwards",
+  "cover_title": "It never really turns round",
+  "credit": "EarthSky, The Old Farmer's Almanac, ALPO, JPL orbits",
+  "sources": {
+    "earthsky": "https://earthsky.org/astronomy-essentials/what-is-retrograde-motion/",
+    "almanac": "https://www.almanac.com/mars-retrograde-when-mars-retrograde",
+    "alpo": "https://www.alpo-astronomy.org/jbeish/2027_MARS.htm",
+    "wiki-retrograde": "https://en.wikipedia.org/wiki/Apparent_retrograde_motion",
+    "nssdc": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "wiki-mars": "https://en.wikipedia.org/wiki/Mars",
+    "wiki-earth": "https://en.wikipedia.org/wiki/Earth",
+    "in-the-sky": "https://in-the-sky.org/news.php?id=20270219_12_100"
+  },
+  "claims": {
+    "start": {
+      "source": "earthsky",
+      "quote": "Mars will reach its next stationary point on January 10, 2027.",
+      "also": {"source": "almanac", "quote": "The next Mars retrograde is from January 10, 2027, through April 1, 2027."}
+    },
+    "illusion": {
+      "source": "earthsky",
+      "quote": "we know now that this type of retrograde motion is an illusion",
+      "also": {"source": "almanac", "quote": "This creates an illusion where the planet seems to be traveling in reverse from our vantage point on Earth."}
+    },
+    "mars-year": {
+      "source": "nssdc",
+      "quote": "Orbital Period (days) 88.0 224.7 365.2 27.3* 687.0",
+      "also": {"source": "wiki-mars", "quote": "its orbital period is 687 (Earth) days"}
+    },
+    "earth-year": {
+      "source": "nssdc",
+      "quote": "Orbital Period (days) 88.0 224.7 365.2 27.3* 687.0",
+      "also": {"source": "wiki-earth", "quote": "taking a year (about 365.25 days) to complete one revolution."}
+    },
+    "overtakes": {
+      "source": "wiki-retrograde",
+      "quote": "it periodically overtakes them, like a faster car on a multi-lane highway.",
+      "also": {"source": "earthsky", "quote": "the next time you pass a car on the highway"}
+    },
+    "every-two-years": {
+      "source": "almanac",
+      "quote": "Mars stations retrograde about every two years.",
+      "also": {"source": "in-the-sky", "quote": "Each time it passes opposition, once every two years, this opportunity only lasts for a few weeks."}
+    },
+    "between": {
+      "source": "earthsky",
+      "quote": "Earth is due to pass between Mars and the sun on February 19, 2027.",
+      "also": {"source": "alpo", "quote": "Opposition will occur at 1545 UT on February 19, 2027"}
+    },
+    "end": {
+      "source": "almanac",
+      "quote": "The next Mars retrograde is from January 10, 2027, through April 1, 2027.",
+      "also": {"source": "alpo", "quote": "through April 01, 2027"}
+    }
+  },
+  "derived": [
+    {"value": "365", "expr": "365.2", "tolerance": 0.001, "note": "Earth's orbital period, 365.2 days, rounded"}
+  ],
+  "beats": [
+    {
+      "text": "Why does Mars go backwards? On January 10, 2027, it stops among the stars and starts drifting the wrong way.",
+      "claims": ["start"],
+      "visual": {"type": "retrograde", "from_day": -80, "to_day": -22}
+    },
+    {
+      "text": "But Mars never really turns round. It's an illusion, and we're the ones causing it.",
+      "claims": ["illusion"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Earth goes round the Sun in 365 days. Mars is further out, and takes 687.",
+      "claims": ["earth-year", "mars-year"],
+      "visual": {"type": "big_centre", "view_from_km": 330000000, "view_to_km": 302000000, "sun_km": 12000000,
+                 "orbits": [{"body": "earth", "km": 149600000, "label": "Earth: 365 days"},
+                            {"body": "mars", "km": 228000000, "label": "Mars: 687 days"}]}
+    },
+    {
+      "text": "So about every two years, Earth catches up with Mars on the inside and overtakes it.",
+      "claims": ["overtakes", "every-two-years"],
+      "visual": {"type": "retrograde", "from_day": -80, "to_day": 0}
+    },
+    {
+      "text": "It's like passing a slower car on the highway. Against the trees behind it, that car seems to slide backwards.",
+      "claims": ["overtakes", "illusion"],
+      "visual": {"type": "overtake", "yours": "you", "theirs": "slower car", "note": "you see it further and further back"}
+    },
+    {
+      "text": "On February 19, Earth passes right between Mars and the Sun.",
+      "claims": ["between"],
+      "visual": {"type": "retrograde", "from_day": -30, "to_day": 0}
+    },
+    {
+      "text": "Then, around April 1, Mars seems to stop again, and carries on the usual way.",
+      "claims": ["end"],
+      "visual": {"type": "retrograde", "from_day": 5, "to_day": 62}
+    },
+    {
+      "text": "So Mars isn't reversing. We're just overtaking it.",
+      "claims": ["illusion", "overtakes"],
+      "visual": {"type": "retrograde", "from_day": -80, "to_day": 80}
+    },
+    {
+      "text": "Follow Space Explainer for more of space at its real size and speed.",
+      "kind": "outro",
+      "visual": {"continue": true}
+    }
+  ],
+  "cover": {"beat": 6, "at": 0.95},
+  "caption": "Why does Mars go backwards? It doesn't. From January 10 to April 1, 2027, Earth overtakes it on the inside track, so it seems to drift the wrong way among the stars. Drawn from the two planets' real orbits.",
+  "hashtags": ["#mars", "#stargazing", "#astronomy"]
+}

@@ -552,9 +552,9 @@ def scotch_yoke(c, t, dur, spec, ctx):
     blade = skia.Path()
     bx = yx + 300
     blade.moveTo(bx, cy - 26)
-    blade.lineTo(bx + 330, cy - 18)
-    for k in range(16):
-        x = bx + 330 - k * 20
+    blade.lineTo(bx + 250, cy - 18)
+    for k in range(12):
+        x = bx + 250 - k * 20
         blade.lineTo(x - 10, cy + 26)
         blade.lineTo(x - 20, cy + 14)
     blade.lineTo(bx, cy + 14)

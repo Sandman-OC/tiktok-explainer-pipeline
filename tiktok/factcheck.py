@@ -4,6 +4,8 @@ one.
 
 A topic fails when
 - a quote is not on its source page as fetched,
+- it asks for two sources ("min_sources": 2) and a claim has no second quote,
+  under "also", from a different website,
 - a narrated sentence (other than the outro) cites no claim,
 - a number in the narration, an on-screen label, the hook title, the
   headline, the search phrase, the cover or the post caption is neither in a
@@ -12,6 +14,7 @@ A topic fails when
 import ast
 import operator
 import re
+from urllib.parse import urlsplit
 
 from .sources import fetch, normalize
 
@@ -62,25 +65,45 @@ def _in_quote(num: str, quotes) -> bool:
     return any(pat.search(q) for q in quotes)
 
 
+# Country endings under which the name someone registers is one part longer:
+# gov.uk is no one's website, and nhm.ac.uk is the museum's.
+_SECOND_LEVEL = {"ac", "co", "com", "edu", "gov", "net", "org"}
+
+
+def site(url: str) -> str:
+    """The website a page belongs to, so two pages of one publisher
+    (science.nasa.gov and www.nasa.gov) count as one source."""
+    parts = urlsplit(url).hostname.lower().split(".")
+    longer = len(parts) > 2 and len(parts[-1]) == 2 and parts[-2] in _SECOND_LEVEL
+    return ".".join(parts[-3 if longer else -2:])
+
+
 def check(topic: dict) -> dict:
     sources = topic["sources"]
     claims = topic["claims"]
     problems, rows = [], []
 
     pages = {sid: fetch(url) for sid, url in sources.items()}
-    quotes = {}
+    quotes = []
     for cid, c in claims.items():
-        if c["source"] not in pages:
-            problems.append(f"claim {cid} names unknown source {c['source']}")
-            continue
-        q = normalize(c["quote"])
-        found = q in pages[c["source"]]["text"]
-        if not found:
-            problems.append(f"claim {cid}: quote not found on {sources[c['source']]}")
-        quotes[cid] = q
-        rows.append({"claim": cid, "source": sources[c["source"]],
-                     "retrieved": pages[c["source"]]["retrieved"],
-                     "quote": c["quote"], "found": found})
+        cited = [c] + ([c["also"]] if c.get("also") else [])
+        for q in cited:
+            if q["source"] not in pages:
+                problems.append(f"claim {cid} names unknown source {q['source']}")
+                continue
+            url = sources[q["source"]]
+            text = normalize(q["quote"])
+            found = text in pages[q["source"]]["text"]
+            if not found:
+                problems.append(f"claim {cid}: quote not found on {url}")
+            quotes.append(text)
+            rows.append({"claim": cid, "source": url,
+                         "retrieved": pages[q["source"]]["retrieved"],
+                         "quote": q["quote"], "found": found})
+        sites = {site(sources[q["source"]]) for q in cited if q["source"] in pages}
+        if len(sites) < topic.get("min_sources", 1):
+            problems.append(f"claim {cid} is quoted from {len(sites)} website, "
+                            f"and this topic asks for {topic['min_sources']}")
 
     derived = {}
     for d in topic.get("derived", []):
@@ -92,10 +115,8 @@ def check(topic: dict) -> dict:
             problems.append(f"derived {d['value']} from {d['expr']} gives {got:.4g}")
         derived[d["value"]] = {**d, "result": got, "ok": ok}
 
-    all_quotes = list(quotes.values())
-
     def number_ok(n, where):
-        if _in_quote(n, all_quotes) or n in derived:
+        if _in_quote(n, quotes) or n in derived:
             return True
         problems.append(f"{where}: number {n} is in no cited quote or derivation")
         return False

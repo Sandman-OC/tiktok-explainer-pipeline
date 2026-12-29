@@ -1,0 +1,127 @@
+{
+  "id": "16-milky-way-black-hole",
+  "min_sources": 2,
+  "headline": "Our galaxy's black hole, to scale",
+  "hook": "OUR GALAXY'S BLACK HOLE",
+  "search_phrase": "How big is the Milky Way's black hole",
+  "cover_title": "It fits inside Mercury's orbit",
+  "credit": "NASA, ESO, Center for Astrophysics, Wikipedia",
+  "sources": {
+    "nasa-sizes": "https://www.nasa.gov/universe/nasa-animation-sizes-up-the-universes-biggest-black-holes/",
+    "eso": "https://www.eso.org/public/news/eso2208-eht-mw/",
+    "cfa": "https://www.cfa.harvard.edu/news/astronomers-reveal-first-image-black-hole-heart-our-galaxy",
+    "wiki-sgr": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+    "nasa-holes": "https://science.nasa.gov/universe/black-holes/",
+    "wiki-hole": "https://en.wikipedia.org/wiki/Black_hole",
+    "nssdc": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "nasa-sun": "https://science.nasa.gov/sun/facts/",
+    "wiki-sun": "https://en.wikipedia.org/wiki/Sun",
+    "wiki-mercury": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+  },
+  "claims": {
+    "where": {
+      "source": "cfa",
+      "quote": "Sagittarius A* is about 27,000 light-years away, appearing to those on Earth to have the same size in the sky as a donut on the Moon.",
+      "also": {"source": "eso", "quote": "Because the black hole is about 27 000 light-years away from Earth, it appears to us to have about the same size in the sky as a doughnut on the Moon."}
+    },
+    "mass": {
+      "source": "nasa-sizes",
+      "quote": "boasts the weight of 4.3 million Suns",
+      "also": {"source": "wiki-sgr", "quote": "4.297±0.012 million solar masses"}
+    },
+    "nothing-escapes": {
+      "source": "nasa-holes",
+      "quote": "not even light - can escape",
+      "also": {"source": "wiki-hole", "quote": "Nothing, not even light, can escape from inside the event horizon."}
+    },
+    "shadow": {
+      "source": "eso",
+      "quote": "surrounded by a bright ring-like structure",
+      "also": {"source": "cfa", "quote": "a dark central region, called a shadow, surrounded by a bright ring-like structure."}
+    },
+    "shadow-size": {
+      "source": "nasa-sizes",
+      "quote": "Its shadow diameter spans about half that of Mercury's orbit in our solar system.",
+      "also": {"source": "wiki-sgr", "quote": "The diameter of Sagittarius A* is smaller than the orbit of Mercury."}
+    },
+    "mercury-orbit": {
+      "source": "nssdc",
+      "quote": "Distance from Sun (106 km) 57.9 108.2 149.6",
+      "also": {"source": "wiki-mercury", "quote": "Semi-major axis 0.387098 AU (57.9090 million km)"}
+    },
+    "sun-size": {
+      "source": "nasa-sun",
+      "quote": "Its diameter is about 865,000 miles (1.4 million kilometers).",
+      "also": {"source": "wiki-sun", "quote": "its diameter is about 1,391,400 km"}
+    },
+    "m87": {
+      "source": "cfa",
+      "quote": "even though Sgr A* is more than a thousand times smaller and less massive than M87*.",
+      "also": {"source": "eso", "quote": "more than a thousand times smaller and less massive than M87*"}
+    }
+  },
+  "derived": [
+    {"value": "40", "expr": "57.9 / 1.3914", "tolerance": 0.05, "note": "half the width of Mercury's orbit, 57.9 million km (its average distance from the Sun on NASA's planetary fact sheet), over the Sun's width: 41.6"}
+  ],
+  "beats": [
+    {
+      "text": "How big is the Milky Way's black hole? Let's put it right where our Sun is, and find out.",
+      "claims": ["shadow-size"],
+      "visual": {"type": "big_centre", "view_from_km": 20000000, "view_to_km": 200000000, "sun_km": 696000,
+                 "orbits": [{"body": "mercury", "km": 57900000, "label": "Mercury"},
+                            {"body": "venus", "km": 108200000, "label": "Venus"},
+                            {"body": "earth", "km": 149600000, "label": "Earth"}]}
+    },
+    {
+      "text": "It's called Sagittarius A-star, and it sits about 27,000 light-years away, at the heart of our galaxy.",
+      "claims": ["where"],
+      "visual": {"type": "big_centre", "view_from_km": 100000000, "view_to_km": 64000000, "hole_km": 28950000,
+                 "note": "Sagittarius A*"}
+    },
+    {
+      "text": "It has the mass of 4.3 million Suns.",
+      "claims": ["mass"],
+      "visual": {"type": "stat", "body": "sun", "value": "4.3 million Suns", "size": 104, "label": "the mass of our galaxy's black hole"}
+    },
+    {
+      "text": "Not even light can get out of it. So what telescopes see is a dark shadow, with a ring of glowing gas around it.",
+      "claims": ["nothing-escapes", "shadow"],
+      "visual": {"type": "big_centre", "view_from_km": 64000000, "view_to_km": 60000000, "hole_km": 28950000,
+                 "note": "a dark shadow in glowing gas"}
+    },
+    {
+      "text": "You'd need about 40 Suns, side by side, to stretch across that shadow.",
+      "claims": ["shadow-size", "mercury-orbit", "sun-size"],
+      "visual": {"type": "big_centre", "view_from_km": 60000000, "hole_km": 28950000, "suns": 41,
+                 "note": "about 40 Suns across"}
+    },
+    {
+      "text": "That sounds enormous. But put it where our Sun is, and it would fit inside the orbit of Mercury.",
+      "claims": ["shadow-size"],
+      "visual": {"type": "big_centre", "view_from_km": 60000000, "view_to_km": 200000000, "hole_km": 28950000,
+                 "orbits": [{"body": "mercury", "km": 57900000, "label": "Mercury"},
+                            {"body": "venus", "km": 108200000, "label": "Venus"},
+                            {"body": "earth", "km": 149600000, "label": "Earth"}]}
+    },
+    {
+      "text": "It's so far away that, from here, it looks as small as a doughnut on the Moon.",
+      "claims": ["where"],
+      "visual": {"type": "stat", "body": "moon", "value": "A doughnut", "label": "on the Moon: that's how small it looks"}
+    },
+    {
+      "text": "And it isn't even a big one. The black hole in the galaxy M87 is more than a thousand times larger.",
+      "claims": ["m87"],
+      "visual": {"type": "big_centre", "view_from_km": 60000000, "view_to_km": 90000000000, "hole_km": 28950000,
+                 "centre_label": "ours", "other": {"km": 29000000000, "label": "M87's"}}
+    },
+    {
+      "text": "Follow Space Explainer for more of space at its real size and speed.",
+      "kind": "outro",
+      "visual": {"type": "big_centre", "view_from_km": 90000000000, "hole_km": 28950000,
+                 "centre_label": "ours", "other": {"km": 29000000000, "label": "M87's"}}
+    }
+  ],
+  "cover": {"beat": 5, "at": 0.95},
+  "caption": "How big is the Milky Way's black hole? Its shadow is about 40 Suns wide, yet it would fit inside Mercury's orbit. It has the mass of 4.3 million Suns. Sizes from NASA, the European Southern Observatory and the Center for Astrophysics.",
+  "hashtags": ["#blackhole", "#milkyway", "#space"]
+}

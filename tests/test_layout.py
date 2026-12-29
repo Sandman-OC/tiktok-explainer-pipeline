@@ -166,7 +166,7 @@ class Topics(unittest.TestCase):
 
 class Render(unittest.TestCase):
     def test_a_render_writes_the_layout_record_verify_reads(self):
-        topic, account = load("mechanisms/drafts/hammer-drill-loop.json")
+        topic, account = load("mechanisms/topics/18-hammer-drill.json")
         total = float(topic["seconds"])
         with tempfile.TemporaryDirectory() as tmp:
             wav, video = Path(tmp) / "a.wav", Path(tmp) / "video.mp4"

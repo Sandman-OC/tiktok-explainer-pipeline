@@ -19,7 +19,7 @@ Each video comes with these files:
 | `accounts/space` | Space Explainer (`@your.space.handle`), space shown to scale | Kokoro `af_heart`, American English |
 | `accounts/mechanisms` | Mechanism Explainer (`@your.mechanism.handle`), how everyday machines work | Kokoro `bm_george`, British English |
 
-`account.json` holds the brand name, TikTok handle, the YouTube handle kept for later Shorts uploads, bio, voice, accent colour and standing hashtags. Each topic is one file in `topics/`. `drafts/` holds topics made for later tests, such as loop versions and a sample in each style of the style test; `make` renders them the same way, but `pack` packs only `topics/`.
+`account.json` holds the brand name, TikTok handle, the YouTube handle kept for later Shorts uploads, bio, voice, accent colour and standing hashtags. Each topic is one file in `topics/`. `drafts/` holds topics made for later tests, such as a sample in each style of the style test; `make` renders them the same way, but `pack` packs only `topics/`.
 
 ## Setup
 
@@ -32,7 +32,8 @@ After setup, add your own name, email address and any other private words to `pr
 A topic file lists:
 
 - `sources`: the pages the script is based on.
-- `claims`: each fact, given as a quote copied word for word from one of those pages.
+- `claims`: each fact, given as a quote copied word for word from one of those pages. A second page that says the same goes under `also`, with its own `source` and `quote`.
+- `min_sources` (optional): `2` makes the check refuse any claim that is not quoted from two different websites. Topics from week 3 on set it.
 - `derived`: any number worked out from quoted numbers, written as arithmetic the checker recomputes.
 - `beats`: each spoken sentence, the claims it rests on, and the visual scene under it.
 - `hook`: a title of 3 to 6 words, shown large from the first frame. A hook too long for two lines is set a little smaller, so the title never reaches down into the diagram.
@@ -45,6 +46,7 @@ Every video opens on a moving scene, never a still number, and its last frames f
 The fact-checker downloads every source page through `curl` and caches it in `cache/sources/`. It fails the topic in any of these cases:
 
 - a quote is not on its page;
+- the topic sets `min_sources` and a claim is quoted from fewer websites than that (two pages of one publisher, such as two NASA addresses, count as one);
 - a number in the narration, the on-screen labels, the headline, the cover title or the caption appears in no cited quote or derivation;
 - a sentence cites no claim (the closing sentence is exempt);
 - the topic breaks one of the rules above on its title, search phrase, opening scene or loop length (`tiktok/rules.py`).
@@ -86,7 +88,7 @@ To look at a topic's scenes without making the voice or the video, draw a previe
 .venv/Scripts/python.exe -m tiktok.preview accounts/mechanisms/topics/07-pin-tumbler-lock.json preview.png --at 0.5
 ```
 
-`--at` picks the moment in each beat (0 to 1, or several separated by commas), and `--beats` picks beats by number.
+`--at` picks the moment in each beat (0 to 1, or several separated by commas), and `--beats` picks beats by number. A narrated topic is laid out evenly over a minute; a loop keeps its own length.
 
 ## Making a week
 

@@ -1,0 +1,40 @@
+{
+  "id": "18-one-side-of-the-moon",
+  "format": "loop",
+  "seconds": 8,
+  "min_sources": 2,
+  "headline": "Why the Moon always shows us one side",
+  "hook": "THE MOON NEVER TURNS AWAY",
+  "search_phrase": "Why do we only see one side of the Moon",
+  "cover_title": "One turn for every orbit",
+  "credit": "NASA Science, PBS NewsHour, Wikipedia: Tidal locking",
+  "sources": {
+    "nasa-moon": "https://science.nasa.gov/moon/facts/",
+    "pbs": "https://www.pbs.org/newshour/science/never-see-far-side-moon",
+    "wiki-locking": "https://en.wikipedia.org/wiki/Tidal_locking",
+    "nasa-questions": "https://science.nasa.gov/moon/top-moon-questions/"
+  },
+  "claims": {
+    "same-rate": {
+      "source": "nasa-moon",
+      "quote": "The Moon makes a complete orbit around Earth in 27 Earth days and rotates or spins at that same rate",
+      "also": {"source": "pbs", "quote": "The moon completes one full rotation on its axis in the time it takes to orbit the Earth. That means the same side is always turned toward us."}
+    },
+    "if-not": {
+      "source": "wiki-locking",
+      "quote": "the Moon rotates at the same rate it orbits the Earth, keeping the same face toward the planet. At right, not tidally locked, if the Moon did not rotate then the face would change over the course of an orbit.",
+      "also": {"source": "nasa-questions", "quote": "If the Moon did not rotate on its axis at all, or if it rotated at any other rate, then we would see different parts of the Moon throughout the month."}
+    }
+  },
+  "beats": [
+    {
+      "text": "",
+      "claims": ["same-rate", "if-not"],
+      "visual": {"type": "moon_face", "orbits": 1, "left": "the real Moon", "right": "if it didn't spin",
+                 "title": "what we'd see from Earth", "note": "one spin per orbit: one face"}
+    }
+  ],
+  "cover": {"beat": 0, "at": 0.35},
+  "caption": "Why do we only see one side of the Moon? It spins once in the same 27 days it takes to go round us, so the same face always points our way. If it didn't spin, we'd see all of it.",
+  "hashtags": ["#moon", "#space", "#astronomy"]
+}

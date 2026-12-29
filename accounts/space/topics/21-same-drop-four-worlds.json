@@ -1,0 +1,58 @@
+{
+  "id": "21-same-drop-four-worlds",
+  "format": "loop",
+  "seconds": 7,
+  "min_sources": 2,
+  "headline": "The same drop on four worlds",
+  "hook": "SAME DROP, FOUR WORLDS",
+  "search_phrase": "Gravity on other planets",
+  "cover_title": "20 metres, in real time",
+  "credit": "NASA planetary fact sheet, Universe Today, Wikipedia",
+  "sources": {
+    "nssdc": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "ut-gravity": "https://www.universetoday.com/articles/gravity-on-other-planets"
+  },
+  "claims": {
+    "moon": {
+      "source": "nssdc",
+      "quote": "Gravity (m/s2) 3.7 8.9 9.8 1.6 3.7 23.1",
+      "also": {"source": "ut-gravity", "quote": "the surface gravity on the Moon has been measured to be 1.62 m/s2"}
+    },
+    "mars": {
+      "source": "nssdc",
+      "quote": "Gravity (m/s2) 3.7 8.9 9.8 1.6 3.7 23.1",
+      "also": {"source": "ut-gravity", "quote": "Mars has 0.38 times the gravity of Earth, which works out to 3.711 m/s²."}
+    },
+    "earth": {
+      "source": "nssdc",
+      "quote": "Gravity (m/s2) 3.7 8.9 9.8 1.6 3.7 23.1",
+      "also": {"source": "ut-gravity", "quote": "Earth's gravity, as already noted, is equivalent to 9.80665 m/s²"}
+    },
+    "jupiter": {
+      "source": "nssdc",
+      "quote": "Gravity (m/s2) 3.7 8.9 9.8 1.6 3.7 23.1",
+      "also": {"source": "ut-gravity", "quote": "Jupiter's surface gravity (which is defined as the force of gravity at its cloud tops), is 24.79 m/s"}
+    }
+  },
+  "derived": [
+    {"value": "20", "expr": "9.8 * 2.02 ** 2 / 2", "tolerance": 0.01, "note": "the height chosen, a 20 metre drop: what Earth's gravity covers in 2.0 seconds"},
+    {"value": "5.0", "expr": "(2 * 20 / 1.62) ** 0.5", "tolerance": 0.01, "note": "seconds to fall 20 m on the Moon"},
+    {"value": "3.3", "expr": "(2 * 20 / 3.711) ** 0.5", "tolerance": 0.01, "note": "seconds to fall 20 m on Mars"},
+    {"value": "2.0", "expr": "(2 * 20 / 9.8) ** 0.5", "tolerance": 0.02, "note": "seconds to fall 20 m on Earth"},
+    {"value": "1.3", "expr": "(2 * 20 / 23.1) ** 0.5", "tolerance": 0.02, "note": "seconds to fall 20 m at Jupiter's cloud tops; 24.79 m/s2, which leaves out Jupiter's spin, also gives 1.3"}
+  ],
+  "beats": [
+    {
+      "text": "",
+      "claims": ["moon", "mars", "earth", "jupiter"],
+      "visual": {"type": "drop_race", "height_m": 20, "title": "a 20 metre drop, no air",
+                 "lanes": [{"body": "moon", "gravity": 1.62, "label": "Moon", "value": "5.0 s"},
+                           {"body": "mars", "gravity": 3.71, "label": "Mars", "value": "3.3 s"},
+                           {"body": "earth", "gravity": 9.8, "label": "Earth", "value": "2.0 s"},
+                           {"body": "jupiter", "gravity": 23.1, "label": "Jupiter", "value": "1.3 s"}]}
+    }
+  ],
+  "cover": {"beat": 0, "at": 0.35},
+  "caption": "Gravity on other planets, and on the Moon: the same 20 metre drop, in real time and with no air. Jupiter has no ground, so that ball starts at its cloud tops. Worked out from NASA's gravity figures.",
+  "hashtags": ["#gravity", "#planets", "#physics"]
+}

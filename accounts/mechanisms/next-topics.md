@@ -2,10 +2,16 @@
 
 Mechanism Explainer explains the everyday machines and technology people use every day: things in the kitchen, the bathroom, the car, the pocket and the street. It does not cover clockwork, watch movements or gear trains for their own sake. Pick each week's topics from this list, write each as a topic file in `topics/`, and strike it here once it is written.
 
-Each line gives the question people search, which becomes the topic's `search_phrase`, then what the video shows. Rival view counts were not read for the new entries. Before writing one, check the public topic pages for a rival video on the same subject.
+Each line gives the question people search, which becomes the topic's `search_phrase`, then what the video shows. Rival view counts were not read for the new entries. Before writing one, check the public topic pages for a rival video on the same subject. On 29 December 2026 TikTok sent signed-out visitors from those pages to Explore, so that check may need a signed-in browser.
+
+Never draw a QR code: TikTok's Community Guidelines keep videos that show one out of the For You feed.
 
 ## Written
 
+- ~~How do fire sprinklers work~~: a glass bulb that shatters in the heat and lets the water go (week 3).
+- ~~How do traffic lights know a car is waiting~~: a loop of wire in the road that senses metal (week 3).
+- ~~How does GPS know where you are~~: distances to four satellites, worked out from the time (week 3).
+- ~~How does an escalator work~~: steps on two sets of wheels and two tracks (week 3).
 - ~~How does a gas pump know when to stop~~: the sensing hole and Venturi valve in a fuel nozzle.
 - ~~How do noise cancelling headphones work~~: a microphone hears the noise, and the speaker plays it back flipped.
 - ~~How does a seatbelt lock~~: the inertia reel's pendulum and pawl.
@@ -38,4 +44,8 @@ Each of these has a Blender model in `tiktok/blender/` for the 3D studio and low
 
 ## Loops
 
-The 7 to 10 second loop test uses power tools seen working, with no voice: a reciprocating saw and a hammer drill (drafts in `drafts/`), and next an impact wrench.
+The 7 to 10 second loop test uses power tools seen working, with no voice.
+
+- ~~How does an impact wrench work~~: a spinning hammer that hits the bolt round (week 3).
+- ~~How does a hammer drill work~~: two ribbed discs that ride over each other (week 3).
+- ~~How a reciprocating saw works~~: a pin in a slot that drives the blade (week 3).

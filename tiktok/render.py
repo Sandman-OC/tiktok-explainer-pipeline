@@ -7,7 +7,8 @@ import imageio_ffmpeg
 import numpy as np
 import skia
 
-from . import anime, gamehold, imagery, layout, planets3d, scenes_household, scenes_mechanism, scenes_science, styles
+from . import (anime, gamehold, imagery, layout, planets3d, scenes_household, scenes_mechanism, scenes_science,
+               scenes_sky, scenes_street, styles)
 from .config import CAPTION_Y, CREDIT_Y, FPS, H, HEADLINE_Y, SAFE_LEFT, SAFE_RIGHT, W
 from .draw import Starfield, draw_block, draw_text, font, gradient_rect, no_text, paint, rgb, text_width, wrap
 
@@ -19,7 +20,8 @@ LOOP_FADE = 0.5
 _stars = Starfield()
 
 
-MODULES = {"science": (scenes_science,), "mechanism": (scenes_mechanism, scenes_household)}
+MODULES = {"science": (scenes_science, scenes_sky),
+           "mechanism": (scenes_mechanism, scenes_household, scenes_street)}
 
 
 def context(topic, account):

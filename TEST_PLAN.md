@@ -13,6 +13,14 @@ Both TikTok accounts post one video a day, queued through Buffer each week by `p
 
 From week 2, Mechanism Explainer covers how everyday mechanisms and everyday technology work, such as a fuel nozzle, a seatbelt or a dishwasher, not clockwork. Space Explainer times videos to sky events.
 
+## Loop test, weeks 3 to 4
+
+- Each account posts 4 explainers and 3 loops in week 3, then 3 explainers and 4 loops in week 4, so each format gets 7 posts per account.
+- Week 3 runs explainer, explainer, loop, loop, explainer, explainer, loop. With the two posting times still alternating, each format then lands in both.
+- A loop is 7 to 10 seconds with no voice. Mechanism Explainer shows a power tool working; Space Explainer shows one comparison in real time or at real rates.
+- A topic file marks a loop with `"format": "loop"`.
+- Every claim is quoted from two websites (`"min_sources": 2`).
+
 ## Style test, weeks 5 to 8
 
 - Mechanism Explainer: 3D studio cutaways (`3d-studio`) against 3D low-poly (`3d-lowpoly`).

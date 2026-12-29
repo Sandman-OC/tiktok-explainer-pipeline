@@ -1,0 +1,33 @@
+{
+  "id": "17-impact-wrench",
+  "format": "loop",
+  "seconds": 8,
+  "min_sources": 2,
+  "headline": "The hammer inside an impact wrench",
+  "hook": "THE HAMMER INSIDE AN IMPACT WRENCH",
+  "search_phrase": "How does an impact wrench work",
+  "cover_title": "It hammers bolts round",
+  "credit": "Wikipedia: Impact wrench, SlashGear",
+  "sources": {
+    "wiki": "https://en.wikipedia.org/wiki/Impact_wrench",
+    "slashgear": "https://www.slashgear.com/1931511/how-does-an-impact-wrench-work-explained/"
+  },
+  "claims": {
+    "blow": {
+      "source": "wiki",
+      "quote": "a rotating mass is accelerated by the motor, storing angular momentum, then suddenly connected to the output shaft (the anvil), creating a high-torque impact",
+      "also": {"source": "slashgear", "quote": "It then releases that energy in a sharp, sudden blow to the anvil, which is directly connected to the socket."}
+    }
+  },
+  "beats": [
+    {
+      "text": "",
+      "claims": ["blow"],
+      "visual": {"type": "impact_wrench", "blows": 12, "labels": ["hammer", "anvil", "spring", "bolt"],
+                 "caption": "slowed right down: every blow turns the bolt"}
+    }
+  ],
+  "cover": {"beat": 0, "at": 0.02},
+  "caption": "How does an impact wrench work? A spinning hammer slips past the anvil, winds up, then hits it again, so the bolt turns in sharp blows. Mechanism from Wikipedia and SlashGear, slowed right down.",
+  "hashtags": ["#howitworks", "#tools", "#mechanism"]
+}
