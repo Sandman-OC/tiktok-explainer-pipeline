@@ -28,8 +28,9 @@ def context(topic, account):
     """What every frame of the topic draws with: the account's kind, its
     imagery and the topic's style. Switches the bodies' imagery and 3D
     planets on or off to match, so make and preview draw alike. Every drawing
-    run starts here, layout sweeps included, so it first waits out a game."""
-    gamehold.wait_while_playing(f"drawing of {topic.get('id', 'topic')}")
+    run starts here, layout sweeps included, so it first waits out a hold on
+    the Game mode widget."""
+    gamehold.wait_while_held(f"drawing of {topic.get('id', 'topic')}")
     use_imagery = bool(account.get("imagery"))
     imagery.enable(use_imagery)
     planets3d.enable(use_imagery and styles.planets3d(topic))
@@ -264,7 +265,7 @@ def frame(c, t, beats, timing, ctx, topic, account, chunks):
 
 
 def render_video(path, wav, total, beats, spans, words, ctx, topic, account):
-    gamehold.wait_while_playing(f"render and encode of {topic['id']}")
+    gamehold.wait_while_held(f"render and encode of {topic['id']}")
     timing = groups(beats, spans, total)
     chunks = _chunks(words)
     n = int(math.ceil(total * FPS))

@@ -1,110 +1,112 @@
-"""The game check: heavy steps wait while a game runs and start once it closes.
+"""The game check: heavy steps wait while the Game mode widget is holding work.
 
-Intent: rendering, encoding and speech can make a game on the same PC freeze,
-and the chosen fix was to hold that work while a Steam game or a full-screen
-app runs. The game is made up; the window styles are what Windows reports for
-each kind of window.
+Intent: the PC's owner turns the widget on and off on purpose, and asked that
+nothing be held unless the widget says so. So an open game alone holds
+nothing, and a missing or unreadable record holds nothing. Scheduled posts go
+out on time either way.
 """
+import contextlib
+import io
+import json
 import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from tiktok import gamehold
+from tiktok import buffer, gamehold
 
-GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Example Game\ExampleGame.exe"
-# Steam lets a library sit in any folder on any drive.
-GAME_ELSEWHERE = GAME.replace(r"C:\Program Files (x86)\Steam", r"E:\Games")
-STEAM_CLIENT = r"C:\Program Files (x86)\Steam\steam.exe"
-STEAM_HELPER = r"C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe"
-REDIST = r"C:\Program Files (x86)\Steam\steamapps\common\Steamworks Shared\_CommonRedist\vcredist\2022\VC_redist.x64.exe"
-
-MONITOR = (0, 0, 1920, 1080)
-# (window rect, style, class) as GetForegroundWindow gives them on a 1920x1080 monitor
-FULL_SCREEN = ((0, 0, 1920, 1080), 2516582408, "TkTopLevel")
-MAXIMISED = ((-8, -8, 1928, 1040), 399441928, "TkTopLevel")
-DESKTOP = ((0, 0, 1920, 1080), 2516582400, "Progman")
-# The same maximised window with the taskbar set to hide: Windows then lets it
-# reach the bottom edge too, 8 px past it like the other three.
-MAXIMISED_NO_TASKBAR = ((-8, -8, 1928, 1088), 399441928, "TkTopLevel")
-
-
-class SteamGameTest(unittest.TestCase):
-    def test_a_program_in_a_steam_library_is_a_game(self):
-        self.assertEqual(gamehold.steam_game(GAME), "Example Game")
-        self.assertEqual(gamehold.steam_game(GAME_ELSEWHERE), "Example Game")
-
-    def test_the_steam_client_alone_is_not_a_game(self):
-        self.assertIsNone(gamehold.steam_game(STEAM_CLIENT))
-        self.assertIsNone(gamehold.steam_game(STEAM_HELPER))
-
-    def test_a_steam_redistributable_installer_is_not_a_game(self):
-        self.assertIsNone(gamehold.steam_game(REDIST))
+# Records the widget wrote: while it paused one program and slowed another
+# (SLOWED keeps only the slowed one), and with a Steam game open but the widget
+# holding nothing.
+PAUSED = r"""{"helper": 17544, "procs": [
+ {"pid": 13228, "birth": 134430941274863286, "paused": false, "eco": [0, 0], "io": 2},
+ {"pid": 6292, "birth": 134430941276113616, "paused": true, "eco": [0, 0], "io": 2}],
+ "jobs": [
+ {"name": "Local\\GameModeTest-7af95d01-group-13228-134430941274863286", "rate": [0, 0]},
+ {"name": "Local\\GameModeTest-7af95d01-group-6292-134430941276113616", "rate": [0, 0]}]}"""
+SLOWED = r"""{"helper": 17544, "procs": [
+ {"pid": 13228, "birth": 134430941274863286, "paused": false, "eco": [0, 0], "io": 2}],
+ "jobs": [
+ {"name": "Local\\GameModeTest-7af95d01-group-13228-134430941274863286", "rate": [0, 0]}]}"""
+GAME_OPEN_NO_HOLD = '{"helper": 20244, "procs": [], "jobs": []}'
 
 
-class FullScreenTest(unittest.TestCase):
-    def test_a_full_screen_window_covers_its_monitor(self):
-        rect, style, cls = FULL_SCREEN
-        self.assertTrue(gamehold.covers_monitor(rect, MONITOR, style, cls))
-
-    def test_a_maximised_window_is_not_full_screen(self):
-        rect, style, cls = MAXIMISED
-        self.assertFalse(gamehold.covers_monitor(rect, MONITOR, style, cls))
-
-    def test_a_maximised_window_over_a_hidden_taskbar_is_not_full_screen(self):
-        rect, style, cls = MAXIMISED_NO_TASKBAR
-        self.assertFalse(gamehold.covers_monitor(rect, MONITOR, style, cls))
-
-    def test_the_desktop_is_not_full_screen(self):
-        rect, style, cls = DESKTOP
-        self.assertFalse(gamehold.covers_monitor(rect, MONITOR, style, cls))
-
-
-class WaitTest(unittest.TestCase):
+class GameCheckTest(unittest.TestCase):
     def setUp(self):
-        env = mock.patch.dict(os.environ)
-        env.start()
-        self.addCleanup(env.stop)
+        self.folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(mock.patch.dict(os.environ, {"APPDATA": str(self.folder)}))
         os.environ.pop("TIKTOK_GAME_HOLD", None)
+        self.enterContext(mock.patch("tiktok.gamehold.time.sleep", self.sleep))
+        self.enterContext(contextlib.redirect_stderr(io.StringIO()))
+        self.later = []
         self.sleeps = []
-        p = mock.patch("tiktok.gamehold.time.sleep", self.sleeps.append)
-        p.start()
-        self.addCleanup(p.stop)
 
-    def playing(self, *readings):
-        return mock.patch("tiktok.gamehold.game_now", side_effect=list(readings))
+    def sleep(self, seconds):
+        self.sleeps.append(seconds)
+        self.record(self.later.pop(0))
 
-    def test_waits_until_the_game_closes(self):
-        with self.playing("Steam game Example Game", "Steam game Example Game", None):
-            gamehold.wait_while_playing("render")
+    def record(self, text, *later):
+        """What the widget's record says now, then after each wait."""
+        path = self.folder / "infinitary" / "game-mode" / "journal.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        self.later += later
+
+    def test_waits_until_the_widget_lets_go(self):
+        self.record(PAUSED, SLOWED, GAME_OPEN_NO_HOLD)
+        gamehold.wait_while_held("render")
         self.assertEqual(self.sleeps, [15.0, 15.0])
 
-    def test_starts_at_once_with_no_game(self):
-        with self.playing(None):
-            self.assertEqual(gamehold.wait_while_playing("render"), 0.0)
+    def test_an_open_game_the_widget_is_not_holding_for_holds_nothing(self):
+        self.record(GAME_OPEN_NO_HOLD)
+        self.assertEqual(gamehold.wait_while_held("render"), 0.0)
+        self.assertEqual(self.sleeps, [])
+
+    def test_a_missing_record_holds_nothing(self):
+        self.assertEqual(gamehold.wait_while_held("render"), 0.0)
+        self.assertEqual(self.sleeps, [])
+
+    def test_an_unreadable_record_holds_nothing(self):
+        for text in (PAUSED[:200], "", "null"):
+            with self.subTest(text[:20]):
+                self.record(text)
+                self.assertEqual(gamehold.wait_while_held("render"), 0.0)
         self.assertEqual(self.sleeps, [])
 
     def test_off_skips_the_check(self):
         os.environ["TIKTOK_GAME_HOLD"] = "off"
-        with self.playing("Steam game Example Game", None) as check:
-            gamehold.wait_while_playing("render")
-        check.assert_not_called()
+        self.record(PAUSED)
+        self.assertEqual(gamehold.wait_while_held("render"), 0.0)
         self.assertEqual(self.sleeps, [])
 
     def test_verify_waits_before_checking_a_video(self):
         from tiktok import verify
-        with self.playing("Steam game Example Game", None), tempfile.TemporaryDirectory() as d:
-            problems = verify.check(Path(d))
+        self.record(PAUSED, GAME_OPEN_NO_HOLD)
+        problems = verify.check(self.folder)
         self.assertEqual(self.sleeps, [15.0])
         self.assertIn("video.mp4 missing", problems)
 
     def test_drawing_a_topic_waits_first(self):
         from tiktok import render
-        with self.playing("full-screen window 'Example Game'", None):
-            ctx = render.context({"id": "01-sun"}, {"kind": "science"})
+        self.record(PAUSED, GAME_OPEN_NO_HOLD)
+        ctx = render.context({"id": "01-sun"}, {"kind": "science"})
         self.assertEqual(self.sleeps, [15.0])
         self.assertEqual(ctx["kind"], "science")
+
+    def test_posting_goes_ahead_while_the_widget_holds(self):
+        self.record(PAUSED)
+        pack = self.folder / "space" / "upload-pack.json"
+        pack.parent.mkdir()
+        pack.write_text(json.dumps({"posts": [
+            {"topic": "01-sun-volume", "buffer_create_post": {"text": "How big is the Sun?"}}]}),
+            encoding="utf-8")
+        out = self.folder / "buffer"
+        with mock.patch.multiple(buffer, OUT=self.folder, FOLDER=out, LEDGER=out / "ledger.json",
+                                 REPORT=out / "report.json"):
+            report = buffer.sync(dry_run=True)
+        self.assertEqual([p["topic"] for p in report["planned"]], ["01-sun-volume"])
+        self.assertEqual(self.sleeps, [])
 
 
 if __name__ == "__main__":

@@ -531,25 +531,27 @@ def engine(c, t, dur, spec, ctx):
 def corner(c, t, dur, spec, ctx):
     """A car seen from above going round a bend, leaving its inner and outer
     wheel tracks, so the outer track is visibly longer."""
-    # The bend's centre sits at the lower right, so the car enters at the
-    # left and turns up and to the right, staying on screen throughout.
-    cx, cy = SAFE_RIGHT + 40, STAGE_BOTTOM - 40
+    # The car bends left, as in the example the topics quote, so its outer
+    # wheel is the right one: the wheel `differential` draws in the same
+    # colour and the topics speed up. The bend's centre sits at the lower
+    # left, far enough in to keep the car and road inside the safe area.
+    cx, cy = SAFE_LEFT + 60, STAGE_BOTTOM - 40
     r_mid, half_track = 500, 85
     p = ease(phase(t, 0.3, dur * 0.75))
     sweep = math.radians(75) * p
     road = skia.Path()
-    road.addArc(skia.Rect(cx - r_mid - 150, cy - r_mid - 150, cx + r_mid + 150, cy + r_mid + 150), 180, 90)
+    road.addArc(skia.Rect(cx - r_mid, cy - r_mid, cx + r_mid, cy + r_mid), 0, -90)
     c.drawPath(road, paint(rgb("#2a3d52"), stroke=300, cap=skia.Paint.kButt_Cap))
     for rr, col, nm in ((r_mid - half_track, "#4aa8ff", "inner wheel"),
                         (r_mid + half_track, ACCENT, "outer wheel")):
         arc = skia.Path()
-        arc.addArc(skia.Rect(cx - rr, cy - rr, cx + rr, cy + rr), 180, math.degrees(sweep))
+        arc.addArc(skia.Rect(cx - rr, cy - rr, cx + rr, cy + rr), 0, -math.degrees(sweep))
         c.drawPath(arc, paint(rgb(col), stroke=10))
-    ang = math.pi + sweep
+    ang = -sweep
     car_x, car_y = cx + r_mid * math.cos(ang), cy + r_mid * math.sin(ang)
     c.save()
     c.translate(car_x, car_y)
-    c.rotate(math.degrees(ang) + 180)
+    c.rotate(math.degrees(ang))
     body = skia.Rect(-half_track + 10, -110, half_track - 10, 110)
     c.drawRRect(skia.RRect.MakeRectXY(body, 26, 26), paint(rgb("#dfe7ef")))
     c.drawRRect(skia.RRect.MakeRectXY(body, 26, 26), paint(rgb(INK), stroke=LINE))
@@ -558,9 +560,10 @@ def corner(c, t, dur, spec, ctx):
         c.drawRect(skia.Rect(sx * half_track - 14, 45, sx * half_track + 14, 95), paint(rgb(INK)))
     c.restore()
     fade = ease(phase(t, dur * 0.5, 0.6))
-    label(c, "outer wheel: longer path", keep_inside("outer wheel: longer path", W / 2 - 60, 40),
+    # Right of centre, where the road has curved down clear of the letters.
+    label(c, "outer wheel: longer path", keep_inside("outer wheel: longer path", W / 2 + 60, 40),
           STAGE_TOP + 20, 40, ACCENT, alpha=fade)
-    label(c, "inner wheel: shorter path", keep_inside("inner wheel: shorter path", W / 2 - 60, 40),
+    label(c, "inner wheel: shorter path", keep_inside("inner wheel: shorter path", W / 2 + 60, 40),
           STAGE_TOP + 80, 40, "#4aa8ff", alpha=fade)
 
 
@@ -605,7 +608,9 @@ def differential(c, t, dur, spec, ctx):
     _rack(c, rx, top, bottom, -right * travel, _part("right wheel", spec, ACCENT), 1)
     py = bottom - 60 - carrier * travel
     gear_r = 66
-    spin = (right - left) * travel / 2 / gear_r
+    # Canvas angles grow clockwise, and a faster right rack rolls the gear
+    # anticlockwise.
+    spin = (left - right) * travel / 2 / gear_r
     c.drawRect(skia.Rect(W / 2 - 150, py - 16, W / 2 + 150, py + 16), paint(rgb(_part("carrier", spec, STEEL))))
     c.drawRect(skia.Rect(W / 2 - 150, py - 16, W / 2 + 150, py + 16), paint(rgb(INK), stroke=3))
     c.drawLine(W / 2, py, W / 2, bottom + 40, paint(rgb(STEEL), stroke=22))

@@ -73,7 +73,7 @@ def loop_seam(video: Path) -> float:
 
 
 def check(folder: Path) -> list:
-    gamehold.wait_while_playing(f"verify of {folder.name}")
+    gamehold.wait_while_held(f"verify of {folder.name}")
     problems = []
     for name in ("video.mp4", "cover.png", "caption.txt", "ai-label.json", "factcheck.md"):
         if not (folder / name).exists():

@@ -59,7 +59,7 @@ def ensure(spec, dur, look="studio"):
         return out
     if not BLENDER.exists():
         raise FileNotFoundError(f"{BLENDER} is missing; run sh setup.sh")
-    gamehold.wait_while_playing(f"Blender render of {script.stem}")
+    gamehold.wait_while_held(f"Blender render of {script.stem}")
     out.mkdir(parents=True, exist_ok=True)
     params = out / "params.json"
     params.write_text(json.dumps({**p, "out": str(out)}), encoding="utf-8")
