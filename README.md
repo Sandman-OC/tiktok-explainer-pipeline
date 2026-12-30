@@ -12,7 +12,7 @@ It was built to run two faceless short-form channels, one on space shown to scal
 
 - **No unsourced claims.** Every fact is a quote copied word for word from a cited page. The checker downloads each page and fails the topic if a quote is not on it, if any number on screen, in the narration or in the caption appears in no quote, or if a sentence cites nothing. Numbers worked out from quoted numbers are written as arithmetic, and the checker recomputes them.
 - **A voice that is checked, not trusted.** Kokoro-82M makes the voice-over on the CPU. faster-whisper then transcribes it; at least 85% of the script's words must be heard, and the word timings drive the captions.
-- **Original visuals, drawn in code.** Each scene is a parametric drawing in skia: planets and rings to scale, Natural Earth maps, and moving cutaways of escapements, Geneva drives, freewheels, zips, engines, differentials, locks, noise-cancelling headphones, seatbelt reels, wiper linkages, lift safety brakes and float valves. A scene can instead be modelled and rendered in Blender, headless. Space scenes can use real NASA, ESA and Webb photographs and Solar System Scope planet textures, with their CC BY 4.0 credit drawn on screen. Only one look, the `wildcard-comfyui` wild card, uses AI-generated pictures: its anime rooms, characters and opening shots, made on the same PC in ComfyUI. Its diagrams, labels and numbers are drawn in code like every other video's.
+- **Original visuals, drawn in code.** Each scene is a parametric drawing in skia: planets and rings to scale, Natural Earth maps, and moving cutaways of escapements, Geneva drives, freewheels, zips, engines, differentials, locks, noise-cancelling headphones, seatbelt reels, wiper linkages, lift safety brakes and float valves. A scene can instead be modelled and rendered in Blender, headless. Space scenes can use real NASA, ESA and Webb photographs and Solar System Scope planet textures, with their CC BY 4.0 credit drawn on screen. Three wild-card looks use AI-generated pictures, made on the same PC in ComfyUI: the anime rooms, characters and opening shots of `wildcard-comfyui`, the cut-paper backgrounds and props of `wildcard-forecast`, and the felt ones of `wildcard-documentary`. Their diagrams, labels and numbers are drawn in code like every other video's.
 - **Sound with no licence to clear.** An ambient chord bed and ticks, clacks and chimes timed to the motion are synthesised from sine waves and noise, so nothing can draw a copyright claim. The bed fits the video's length exactly, so the replay has no seam.
 - **Shape rules from research.** `rules.py` fails a topic whose on-screen title is not 3 to 6 words, whose caption or first sentence does not open with its search phrase, whose first scene is a still, or whose loop is not 7 to 10 seconds.
 - **Checks on the finished file.** `verify` reads each MP4 back with ffmpeg: 1080x1920, 30 fps, H.264 and AAC, 45 to 90 seconds (7 to 10 for a loop), that the last frame leads back into the first, and a contact sheet of frames to look at.
@@ -32,7 +32,7 @@ A topic that fails a step stops there and says why; the other topics carry on.
 
 ## Tech
 
-Python 3.12, skia-python, NumPy, Kokoro-82M through kokoro-onnx, faster-whisper, ffmpeg through imageio-ffmpeg, Natural Earth map data, Blender 5.3 for 3D scenes, ComfyUI with FLUX.2 klein and Wan 2.2 for the wild card's artwork, and the standard library for the fact-checker. Tests use `unittest`.
+Python 3.12, skia-python, NumPy, Kokoro-82M through kokoro-onnx, faster-whisper, ffmpeg through imageio-ffmpeg, Natural Earth map data, Blender 5.3 for 3D scenes, ComfyUI with FLUX.2 klein and Wan 2.2 for the wild cards' artwork, and the standard library for the fact-checker. Tests use `unittest`.
 
 | Module | Job |
 | --- | --- |
@@ -42,6 +42,8 @@ Python 3.12, skia-python, NumPy, Kokoro-82M through kokoro-onnx, faster-whisper,
 | `tiktok/scenes_mechanism.py`, `tiktok/scenes_household.py` | Moving mechanism cutaways |
 | `tiktok/cutaway3d.py`, `tiktok/blender/` | Blender 3D scenes, rendered headless and cached |
 | `tiktok/anime_art.py`, `tiktok/artwork.py`, `tiktok/comfy.py` | The ComfyUI wild card: its videos, and the tool that makes its artwork |
+| `tiktok/scenes_forecast.py`, `tiktok/scenes_documentary.py`, `tiktok/paper.py`, `tiktok/cutouts.py` | The cut-paper and felt wild cards: their scenes, the code that moves them, and the tool that makes their pictures |
+| `tiktok/scenes_arcade.py`, `tiktok/pixels.py` | The arcade-game wild card, drawn dot by dot |
 | `tiktok/imagery.py` | Space photographs and planet textures with their credits |
 | `tiktok/sound.py` | Synthesised ambient bed and effects |
 | `tiktok/rules.py` | Title, search-phrase, opening and loop-length rules |

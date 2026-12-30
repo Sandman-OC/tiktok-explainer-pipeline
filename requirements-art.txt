@@ -1,2 +1,2 @@
-# Only for making new artwork with tiktok/artwork.py.
+# Only for making new artwork, and for the test that cuts felt out.
 opencv-python-headless

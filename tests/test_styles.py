@@ -1,7 +1,7 @@
 """The style test chosen for weeks 5 to 8: Mechanism Explainer tests 3D studio
 against 3D low-poly, Space Explainer tests flat with real images against 3D
 planets, and each account adds one wild-card post a week, anime characters
-first. These rules keep each post to one style, so the test compares
+first, then formats led by pictures. These rules keep each post to one style, so the test compares
 styles and nothing else."""
 import copy
 import json
@@ -33,7 +33,8 @@ class EveryTopic(unittest.TestCase):
         section = plan.split("## Style test")[1].split("\n## ")[0]
         named = set(re.findall(r"`([a-z0-9-]+)`", section)) - {"style", "2d"}
         self.assertEqual(named, {"3d-studio", "3d-lowpoly", "flat-real-images", "3d-planets",
-                                 "wildcard-anime", "wildcard-comfyui"})
+                                 "wildcard-anime", "wildcard-comfyui", "wildcard-forecast",
+                                 "wildcard-arcade", "wildcard-documentary"})
         self.assertLessEqual(named, set(STYLES))
 
 

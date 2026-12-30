@@ -1,0 +1,150 @@
+{
+  "id": "space-weather-forecast",
+  "style": "wildcard-forecast",
+  "wildcard": true,
+  "min_sources": 2,
+  "headline": "Tonight's weather on other planets",
+  "hook": "SPACE WEATHER: STAY HOME",
+  "search_phrase": "Weather on other planets",
+  "cover_title": "The worst weather forecast in space",
+  "credit": "NASA, Scientific American, Physics Today, Astronomy",
+  "sources": {
+    "bira": "https://aeronomy.be/en/encyclopedia/acid-rain-venus-evaporates",
+    "wiki-virga": "https://en.wikipedia.org/wiki/Virga",
+    "planetary-venus": "https://www.planetary.org/worlds/venus",
+    "nasa-venus": "https://science.nasa.gov/venus/venus-facts/",
+    "nasa-titan": "https://science.nasa.gov/saturn/moons/titan/facts/",
+    "physics-today": "https://physicstoday.aip.org/features/the-changing-face-of-titan-1760093601423",
+    "astronomy": "https://www.astronomy.com/science/how-big-would-methane-raindrops-be-on-titan/",
+    "nasa-neptune": "https://science.nasa.gov/neptune/neptune-facts/",
+    "cool-cosmos": "https://coolcosmos.ipac.caltech.edu/ask/202-Which-planet-has-the-strongest-winds",
+    "nasa-blue": "https://science.nasa.gov/resource/blue-and-bizarre/",
+    "sciam": "https://www.scientificamerican.com/article/this-blue-alien-planet-is-not-at-all-earth-like/"
+  },
+  "claims": {
+    "acid-rain": {
+      "source": "bira",
+      "quote": "the frequent sulphuric acid rain showers on Venus never reach the surface of the planet.",
+      "also": {"source": "wiki-virga", "quote": "Sulfuric acid rain in the atmosphere of Venus evaporates before reaching the ground due to the high heat near the surface."}
+    },
+    "acid-gone": {
+      "source": "bira",
+      "quote": "Falling from the cloud layer between 48 and 58 km, these acid droplets will encounter such high temperatures at 30 km that they evaporate.",
+      "also": {"source": "wiki-virga", "quote": "Sulfuric acid rain in the atmosphere of Venus evaporates before reaching the ground due to the high heat near the surface."}
+    },
+    "melts-lead": {
+      "source": "nasa-venus",
+      "quote": "surface temperatures hot enough to melt lead",
+      "also": {"source": "planetary-venus", "quote": "hot enough to melt lead"}
+    },
+    "titan-rain": {
+      "source": "nasa-titan",
+      "quote": "It has clouds, rain, rivers, lakes and seas of liquid hydrocarbons like methane and ethane.",
+      "also": {"source": "astronomy", "quote": "Methane raindrops on Titan could grow to be almost a centimeter across, nearly twice the size of large raindrops on Earth (about 6 millimeters)."}
+    },
+    "titan-moon": {
+      "source": "nasa-titan",
+      "quote": "Titan is Saturn's largest moon",
+      "also": {"source": "astronomy", "quote": "Methane raindrops on Titan"}
+    },
+    "slow-drops": {
+      "source": "physics-today",
+      "quote": "those drops fall at only 1.6 m/s (compared with 10 m/s on Earth), more like fluffy snowflakes do on Earth.",
+      "also": {"source": "astronomy", "quote": "they would fall much more slowly, roughly 5.2 feet per second (1.6 m/s), the speed at which snowflakes fall on Earth"}
+    },
+    "neptune-wind": {
+      "source": "nasa-neptune",
+      "quote": "These winds whip clouds of frozen methane across the planet at speeds of more than 1,200 miles per hour (2,000 kilometers per hour).",
+      "also": {"source": "cool-cosmos", "quote": "Winds whip clouds of frozen methane across the planet at speeds of more than 1,200 miles per hour (2,000 kilometers per hour)."}
+    },
+    "earth-wind": {
+      "source": "nasa-neptune",
+      "quote": "Even Earth's most powerful winds hit only about 250 miles per hour (400 kilometers per hour).",
+      "also": {"source": "cool-cosmos", "quote": "The most powerful winds on Earth reach only about 250 miles per hour (400 kilometers per hour)."}
+    },
+    "blue-planet": {
+      "source": "nasa-blue",
+      "quote": "At a distance of 63 light-years from us",
+      "also": {"source": "sciam", "quote": "The winds on HD 189733b (which lies about 63 light-years from Earth, in the constellation Vulpecula)"}
+    },
+    "glass-rain": {
+      "source": "nasa-blue",
+      "quote": "it rains glass, sideways, in howling 4,300 mph (7,000 kilometer-per-hour) winds.",
+      "also": {"source": "sciam", "quote": "scientists think the rain on this world is made not of water, but of molten glass."}
+    },
+    "glass-wind": {
+      "source": "nasa-blue",
+      "quote": "it rains glass, sideways, in howling 4,300 mph (7,000 kilometer-per-hour) winds.",
+      "also": {"source": "sciam", "quote": "blow at up to 5,400 mph (8,700 km/h)"}
+    }
+  },
+  "beats": [
+    {
+      "text": "Weather on other planets! Here's tonight's forecast, and it's bad everywhere.",
+      "claims": ["acid-rain", "neptune-wind", "glass-rain"],
+      "visual": {"type": "sky_map", "bodies": ["venus", "neptune"], "label": "HD 189733 b"}
+    },
+    {
+      "text": "On Venus, it's raining sulfuric acid. The good news? It never reaches the ground.",
+      "claims": ["acid-rain"],
+      "visual": {"type": "venus_rain", "line": "sulfuric acid rain", "mark_after": 0.55}
+    },
+    {
+      "text": "The bad news? That's because the heat boils it away on the way down.",
+      "claims": ["acid-gone"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "At ground level, it's hot enough to melt lead. So, goodbye, lead gnome.",
+      "claims": ["melts-lead"],
+      "visual": {"type": "gnome_melts", "line": "hot enough to melt lead"}
+    },
+    {
+      "text": "Over on Titan, Saturn's biggest moon, expect showers of liquid methane.",
+      "claims": ["titan-rain", "titan-moon"],
+      "visual": {"type": "titan_rain", "line": "methane showers"}
+    },
+    {
+      "text": "The drops can be bigger than Earth's, but they drift down as slowly as snowflakes. Honestly, you could dodge them.",
+      "claims": ["titan-rain", "slow-drops"],
+      "visual": {"type": "fall_race",
+                 "earth": {"label": "Earth rain", "value": "10 m/s"},
+                 "titan": {"label": "Titan rain", "value": "1.6 m/s"}}
+    },
+    {
+      "text": "Neptune will be breezy, with winds of more than 2,000 kilometres an hour. Hold on to your hat. And your cow.",
+      "claims": ["neptune-wind"],
+      "visual": {"type": "neptune_wind", "line": "winds over 2,000 km/h"}
+    },
+    {
+      "text": "For comparison, the strongest winds on Earth reach about 400.",
+      "claims": ["earth-wind", "neptune-wind"],
+      "visual": {"type": "wind_race",
+                 "earth": {"label": "Earth's strongest winds", "value": "about 400 km/h"},
+                 "neptune": {"label": "Neptune", "value": "more than 2,000 km/h"}}
+    },
+    {
+      "text": "And on this blue planet, 63 light-years away, scientists think it rains molten glass. Sideways.",
+      "claims": ["blue-planet", "glass-rain"],
+      "visual": {"type": "glass_rain", "line": "molten glass, sideways"}
+    },
+    {
+      "text": "It comes at you at about 7,000 kilometres an hour, so the umbrella is really just for show.",
+      "claims": ["glass-wind"],
+      "visual": {"type": "glass_rain", "line": "7,000 km/h winds", "umbrella": true}
+    },
+    {
+      "text": "Meanwhile, on Earth: light drizzle. And somehow, you're the one complaining.",
+      "kind": "joke",
+      "visual": {"type": "earth_drizzle", "line": "light drizzle"}
+    },
+    {
+      "text": "And now, the sport. Everyone on Venus lost.",
+      "kind": "joke",
+      "visual": {"type": "sport", "place": "Sport", "line": "Venus lost"}
+    }
+  ],
+  "cover": {"beat": 6, "at": 0.62},
+  "caption": "Weather on other planets, as a forecast: acid rain that never lands, raindrops you could dodge, and glass that falls sideways. No gnomes were harmed. One was slightly melted.",
+  "hashtags": ["#weather", "#planets", "#space"]
+}

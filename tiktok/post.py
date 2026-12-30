@@ -58,7 +58,7 @@ def ai_label(topic, account):
               if loop else
               "The narration is a synthetic Kokoro voice, realistic AI-generated audio. ")
     voices = [account["voices"][who] for who in topic["cast"]] if topic.get("cast") else [account["voice"]]
-    art = styles.has_art(topic)
+    art, craft = styles.has_art(topic), styles.craft(topic)
     return {
         "label_on": True,
         "label_on_reason": reason + "TikTok asks creators \"to label all AI-generated content "
@@ -68,7 +68,8 @@ def ai_label(topic, account):
         "decision": ("Label required: the video shows realistic AI-made scenes or people."
                      if realistic_ai else
                      "Not required: nothing in the video is a realistic-looking AI-made scene or person."
-                     + (" Its room, characters and opening shot are AI-made, as anime drawings." if art else "")),
+                     + (" Its room, characters and opening shot are AI-made, as anime drawings." if art else "")
+                     + (f" Its {craft} backgrounds and props are AI-made." if craft else "")),
         "rule": AI_RULE,
         "rule_source": AI_RULE_URL,
         "help_page_rule": AI_HELP,
@@ -78,7 +79,9 @@ def ai_label(topic, account):
             "characters_drawn_by_code": [] if art else list(topic.get("cast", [])),
             "real_imagery": imagery.records(topic, account),
             "ai_generated_pictures": [f"{what}, made in ComfyUI with FLUX.2 klein 4B and Wan 2.2" for what in
-                                      ("the anime room and its characters", "the moving opening shot")] if art else [],
+                                      ("the anime room and its characters", "the moving opening shot")] if art else
+                                     [f"the {craft} backgrounds and props, made in ComfyUI with FLUX.2 klein 4B"]
+                                     if craft else [],
         },
         "sound": "Effects and ambient bed synthesised in code; no music or downloaded audio.",
         "voice": (None if loop else

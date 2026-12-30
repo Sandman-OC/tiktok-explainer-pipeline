@@ -1,0 +1,119 @@
+{
+  "id": "planet-jump-arcade",
+  "style": "wildcard-arcade",
+  "wildcard": true,
+  "min_sources": 2,
+  "headline": "The planet jump game",
+  "hook": "CAN YOU JUMP OFF A COMET?",
+  "search_phrase": "How high could you jump on other planets",
+  "cover_title": "How high could you jump?",
+  "credit": "Space.com, NASA, BBC Sky at Night, ScienceAlert",
+  "sources": {
+    "space": "https://www.space.com/how-high-can-jump-on-other-worlds",
+    "sky-at-night": "https://www.skyatnightmagazine.com/space-science/how-high-jump-other-planets",
+    "sciencealert": "https://www.sciencealert.com/here-s-how-high-you-could-jump-on-other-worlds-in-the-solar-system",
+    "wired": "https://www.wired.com/2014/08/comet-walk/",
+    "nasa-moon": "https://science.nasa.gov/moon/facts/",
+    "nasa-jupiter": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  "claims": {
+    "earth": {
+      "source": "space",
+      "quote": "the average jump height on Earth is around 23.6 inches (60 centimeters)",
+      "also": {"source": "sky-at-night", "quote": "The average jump here on Earth is about 60 centimetres (24 inches)."}
+    },
+    "moon-gravity": {
+      "source": "nasa-moon",
+      "quote": "the gravity on the surface of the Moon is one-sixth of Earth's",
+      "also": {"source": "space", "quote": "On the moon, you'd be able to jump six times higher than you can right now"}
+    },
+    "moon-jump": {
+      "source": "space",
+      "quote": "11.8 ft (3.6 m)",
+      "also": {"source": "sky-at-night", "quote": "3.6 metres (11.8 feet)"}
+    },
+    "moon-time": {
+      "source": "sky-at-night",
+      "quote": "you would stay up for around 4 seconds.",
+      "also": {"source": "sciencealert", "quote": "stay in the air for about 4 seconds."}
+    },
+    "jupiter-ground": {
+      "source": "nasa-jupiter",
+      "quote": "As a gas giant, Jupiter doesn't have a true surface.",
+      "also": {"source": "space", "quote": "But the absence of a ground surface on gas giants such as Jupiter and Saturn means gravity varies greatly throughout the planet."}
+    },
+    "jupiter-jump": {
+      "source": "space",
+      "quote": "9.4 inches (24 centimeters)",
+      "also": {"source": "sky-at-night", "quote": "24 cm (9.4 inches)"}
+    },
+    "pluto-jump": {
+      "source": "sky-at-night",
+      "quote": "9 m (29.5 feet)",
+      "also": {"source": "space", "quote": "29.5 ft (9 m)"}
+    },
+    "pluto-gravity": {
+      "source": "sky-at-night",
+      "quote": "0.62 m/s",
+      "also": {"source": "space", "quote": "0.063"}
+    },
+    "comet": {
+      "source": "sciencealert",
+      "quote": "If you jumped on Comet 67P, you'd just float off into the void of space.",
+      "also": {"source": "wired", "quote": "A human astronaut should easily be able to jump off and never come back."}
+    }
+  },
+  "derived": [
+    {"value": "11", "expr": "2 * (2 * 9.81 * 0.6) ** 0.5 / 0.62", "note": "Seconds in the air on Pluto: leaving the ground as fast as for a 60 cm jump on Earth, under gravity of 0.62 m/s^2."}
+  ],
+  "beats": [
+    {
+      "text": "How high could you jump on other planets? Press start, and let's find out.",
+      "claims": ["earth"],
+      "visual": {"type": "arcade_start", "player": "astronaut", "title": "SPACE JUMP"}
+    },
+    {
+      "text": "Level one, Earth. An average jump is 60 centimetres. You're back down before anyone's impressed.",
+      "claims": ["earth"],
+      "visual": {"type": "arcade_level", "world": "earth", "place": "LEVEL ONE: EARTH", "line": "THE EASY ONE", "value": "60 CM"}
+    },
+    {
+      "text": "Level two, the Moon, with a sixth of the gravity. Same legs, same push, but now you're three and a half metres up.",
+      "claims": ["moon-gravity", "moon-jump"],
+      "visual": {"type": "arcade_level", "world": "moon", "place": "LEVEL TWO: MOON", "line": "A SIXTH OF THE GRAVITY", "value": "3.6 M"}
+    },
+    {
+      "text": "And you're in the air for about 4 seconds. That's a long time to rethink your landing.",
+      "claims": ["moon-time"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Level three, Jupiter. There's no ground, so we've built you a platform. You manage 24 centimetres. Ouch.",
+      "claims": ["jupiter-ground", "jupiter-jump"],
+      "visual": {"type": "arcade_level", "world": "jupiter", "place": "LEVEL THREE: JUPITER", "line": "HARD MODE", "value": "24 CM"}
+    },
+    {
+      "text": "Level four, tiny Pluto. This time you sail up more than 9 metres.",
+      "claims": ["pluto-jump"],
+      "visual": {"type": "arcade_level", "world": "pluto", "place": "LEVEL FOUR: PLUTO", "line": "BONUS AIR TIME", "value": "OVER 9 M"}
+    },
+    {
+      "text": "This is real time, by the way. One jump on Pluto lasts about 11 seconds. So, how's your week been?",
+      "claims": ["pluto-gravity"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Final level: a comet. Its gravity is so weak that one good jump, and you never come back down.",
+      "claims": ["comet"],
+      "visual": {"type": "arcade_level", "world": "comet", "place": "FINAL LEVEL: COMET", "line": "DO NOT JUMP"}
+    },
+    {
+      "text": "Game over. Your high score is infinity. Your mum still wants you home by six.",
+      "kind": "joke",
+      "visual": {"type": "arcade_adrift"}
+    }
+  ],
+  "cover": {"beat": 5, "at": 0.3},
+  "caption": "How high could you jump on other planets? Every jump here is in real time and to scale. Please don't try the last level.",
+  "hashtags": ["#space", "#gravity", "#planets"]
+}

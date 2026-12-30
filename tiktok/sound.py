@@ -104,13 +104,59 @@ def effect(kind, rng):
         x = _band_noise(n, 250, 3500, rng)
         u = np.linspace(0, 1, n)
         x = x * np.sin(math.pi * u ** 0.6) ** 2
+    elif kind == "gust":        # wind swelling and dying away
+        n = int(1.6 * SR)
+        u = np.linspace(0, 1, n)
+        x = _band_noise(n, 180, 900, rng) * np.sin(math.pi * u) ** 2 * (0.7 + 0.3 * np.sin(2 * math.pi * 3 * u))
+    elif kind == "drip":        # one raindrop
+        t, env = _decay(0.09, 0.02)
+        x = np.sin(2 * math.pi * np.cumsum(700 + 900 * t / 0.09) / SR) * env
+    elif kind == "splat":       # something soft landing
+        t, env = _decay(0.35, 0.07)
+        x = (_band_noise(len(t), 90, 700, rng) + 0.6 * np.sin(2 * math.pi * 85 * t)) * env
+    elif kind == "jingle":      # the start of a broadcast: four rising notes
+        x = np.zeros(int(1.5 * SR))
+        t, env = _decay(0.9, 0.22)
+        for k, f in enumerate((523.25, 659.26, 783.99, 1046.5)):
+            at = int(k * 0.14 * SR)
+            x[at:at + len(t)] += (np.sin(2 * math.pi * f * t) + 0.3 * np.sin(4 * math.pi * f * t)) * env
+    elif kind == "cricket":     # three quick chirps
+        x = np.zeros(int(0.3 * SR))
+        t = np.arange(int(0.05 * SR)) / SR
+        for k in range(3):
+            at = int(k * 0.08 * SR)
+            x[at:at + len(t)] += np.sin(2 * math.pi * 4300 * t) * np.sin(math.pi * t / 0.05) ** 2
+    elif kind == "snore":       # a slow breath in, then out
+        n = int(1.5 * SR)
+        u = np.linspace(0, 1, n)
+        x = _band_noise(n, 120, 520, rng) * np.sin(2 * math.pi * u) ** 2 * (0.6 + 0.4 * np.sin(2 * math.pi * 26 * u))
+    elif kind == "puff":        # something fluffy bursting out
+        t, env = _decay(0.6, 0.14)
+        x = _band_noise(len(t), 300, 1800, rng) * env * np.minimum(1, t / 0.02)
+    elif kind == "jump":        # an arcade hop: a square wave sliding up
+        t, env = _decay(0.22, 0.12)
+        x = np.sign(np.sin(2 * math.pi * np.cumsum(260 + 2400 * t) / SR)) * env
+    elif kind == "blip":        # one step in a game's menu
+        t, env = _decay(0.07, 0.04)
+        x = np.sign(np.sin(2 * math.pi * 660 * t)) * env
+    elif kind in ("coin", "win", "gameover"):       # arcade tunes, one square wave a note
+        notes, step = {"coin": ((988, 1319), 0.09), "win": ((523, 659, 784, 1047, 784, 1047), 0.1),
+                       "gameover": ((392, 330, 262, 196), 0.17)}[kind]
+        t = np.arange(int(step * SR)) / SR
+        x = np.concatenate([np.sign(np.sin(2 * math.pi * f * t)) * np.exp(-t / 0.2) for f in notes])
+        x[-200:] *= np.linspace(1, 0, 200)
+    elif kind == "zap":         # an electromagnet humming
+        t, env = _decay(0.6, 0.2)
+        x = np.sign(np.sin(2 * math.pi * 110 * t)) * (0.6 + 0.4 * np.sin(2 * math.pi * 24 * t)) * env
     else:
         raise ValueError(f"unknown sound effect {kind}")
     return x / (np.max(np.abs(x)) or 1.0)
 
 
 LEVEL = {"tick": 0.22, "clack": 0.3, "thump": 0.45, "pop": 0.16, "zip": 0.1,
-         "chime": 0.13, "whoosh": 0.12}
+         "chime": 0.13, "whoosh": 0.12, "gust": 0.12, "drip": 0.07, "splat": 0.25, "jingle": 0.14,
+         "jump": 0.06, "blip": 0.04, "coin": 0.07, "win": 0.07, "gameover": 0.07, "zap": 0.07,
+         "cricket": 0.05, "snore": 0.1, "puff": 0.12}
 
 
 def effects_track(n, events, seed=2):

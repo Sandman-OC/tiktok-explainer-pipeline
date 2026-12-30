@@ -12,8 +12,16 @@ the rules that keep each style test clean (TEST_PLAN.md, weeks 5 to 8).
     wildcard-comfyui  either account: the same wild card, with its room,
                       characters and moving opening shot made in ComfyUI
 
+    wildcard-forecast either account: the topic told as a weather forecast, in
+                      cut-paper pictures made in ComfyUI and moved in code
+    wildcard-arcade   either account: the topic played as an 8-bit arcade game,
+                      drawn dot by dot in code
+    wildcard-documentary  either account: the topic told as a hushed wildlife
+                      film, in felt pictures made in ComfyUI and moved in code
+
     problems(topic, account) -> list of reasons the topic breaks a style rule
 """
+from . import scenes_arcade, scenes_documentary, scenes_forecast
 from .config import ANIME_ART
 
 # The anime characters each account can cast (drawn in anime.py).
@@ -32,7 +40,14 @@ STYLES = {
     "3d-planets": {"kinds": ("science",), "imagery": True, "planets3d": True},
     "wildcard-anime": {"kinds": ("science", "mechanism"), "wildcard": True, "cast": True},
     "wildcard-comfyui": {"kinds": ("science", "mechanism"), "wildcard": True, "cast": True, "art": True},
+    "wildcard-forecast": {"kinds": ("science", "mechanism"), "wildcard": True, "craft": "cut-paper"},
+    "wildcard-arcade": {"kinds": ("science", "mechanism"), "wildcard": True, "all_drawn": True},
+    "wildcard-documentary": {"kinds": ("science", "mechanism"), "wildcard": True, "all_drawn": True,
+                             "craft": "felt"},
 }
+# Styles with scenes of their own, which paint the whole frame.
+OWN_SCENES = {"wildcard-forecast": scenes_forecast, "wildcard-arcade": scenes_arcade,
+              "wildcard-documentary": scenes_documentary}
 
 
 def of(topic):
@@ -55,6 +70,26 @@ def has_cast(topic):
 def has_art(topic):
     """Whether the topic's room, characters and opening shot come from ComfyUI."""
     return bool(STYLES.get(of(topic), {}).get("art"))
+
+
+def craft(topic):
+    """What the topic's ComfyUI scenes and props look made of, or None."""
+    return STYLES.get(of(topic), {}).get("craft")
+
+
+def shows_imagery(topic, account):
+    """Whether real space pictures may appear, and so are credited on screen."""
+    return bool(account.get("imagery")) and not STYLES.get(of(topic), {}).get("all_drawn")
+
+
+def whole_frame(topic):
+    """Whether the topic's scenes paint the whole frame, background included."""
+    return of(topic) in OWN_SCENES
+
+
+def _own_scenes(style, kind):
+    module = OWN_SCENES[style]
+    return module.SCIENCE if kind == "science" else module.MECHANISM
 
 
 def openings():
@@ -101,6 +136,12 @@ def problems(topic, account):
         found.append(f"every scene of a \"{style}\" topic is a cutaway3d scene or a stat card")
     if not spec.get("look") and not spec.get("wildcard") and "cutaway3d" in types:
         found.append(f"a \"{style}\" topic has no 3D scenes; give it a 3d style")
+    for own in OWN_SCENES:
+        name, scenes = own.removeprefix("wildcard-"), _own_scenes(own, kind)
+        if style == own and any(t not in scenes for t in types):
+            found.append(f"every scene of a \"{style}\" topic is one of {account['brand']}'s {name} scenes")
+        if style != own and any(t in scenes for t in types):
+            found.append(f"a \"{style}\" topic has no {name} scenes; give it the {own} style")
     if any("look" in b.get("visual", {}) for b in topic["beats"]):
         found.append("a scene sets no look of its own; the topic's style sets it")
 

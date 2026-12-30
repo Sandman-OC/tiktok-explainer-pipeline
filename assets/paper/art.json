@@ -1,0 +1,85 @@
+{
+  "scenes": {
+    "venus": {
+      "seed": 11,
+      "words": "A barren volcanic plain on planet Venus made of cut orange and rust paper, low rocky hills along the bottom third, a thick butter-yellow paper haze sky, heavy layered yellow paper clouds across the top."
+    },
+    "titan": {
+      "seed": 23,
+      "words": "The shore of a dark lake on Titan: thick hazy orange-brown paper sky with soft tan paper clouds across the top, still dark brown paper lake in the middle, low icy pebbles and sandy orange dunes along the bottom."
+    },
+    "neptune": {
+      "seed": 31,
+      "words": "High above the cloud tops of the ice giant Neptune: long horizontal streaks of torn paper clouds in cobalt, cyan and navy blue all the way to the top edge, the whole bottom half deep navy blue."
+    },
+    "glass-world": {
+      "seed": 11,
+      "words": "Above the cloud tops of a deep cobalt blue alien planet made of cut paper, turbulent swirling blue paper clouds, a fierce glowing white-orange sun low at the right edge, no ground."
+    },
+    "earth-street": {
+      "seed": 23,
+      "words": "A quiet row of small suburban houses with gardens on a grey drizzly day, grey paper clouds across the top, wet green lawn along the bottom."
+    },
+    "kitchen": {
+      "seed": 11,
+      "words": "A cosy kitchen counter made of cut paper, pastel teal wall tiles, a wooden worktop along the bottom third, a window with clouds outside, empty worktop in the middle."
+    },
+    "valley": {
+      "seed": 11,
+      "words": "A rolling valley made of cut paper seen from low down, golden brown hills, pale cream sky, dry cracked ground along the bottom."
+    },
+    "basement": {
+      "seed": 5,
+      "words": "A dark gloomy empty metal floor seen from low down, made of cut charcoal and slate grey paper, a round wall of dark grey paper behind, a few scattered brown crumbs, one soft beam of warm light falling from above."
+    }
+  },
+  "props": {
+    "cow": {
+      "seed": 7,
+      "words": "One brown and white cow, side view, legs dangling, surprised face."
+    },
+    "hat": {
+      "seed": 12,
+      "words": "One matte caramel-brown cardboard bowler hat with a cream ribbon, no shine, side view.",
+      "green": 0.6
+    },
+    "umbrella": {
+      "seed": 7,
+      "words": "One open red umbrella with a wooden handle, side view, upright."
+    },
+    "gnome": {
+      "seed": 7,
+      "words": "One garden gnome with a red pointed hat and white beard, front view."
+    },
+    "chip": {
+      "seed": 7,
+      "words": "One single thick-cut golden brown crispy French fry, a plain rectangular potato stick standing upright.",
+      "green": 0.66
+    },
+    "raw-chip": {
+      "seed": 7,
+      "words": "One single thick-cut pale raw potato stick, a plain rectangular cream-coloured stick standing upright.",
+      "green": 0.72
+    },
+    "cloud": {
+      "seed": 7,
+      "words": "One fluffy white cloud made of layered paper, side view."
+    },
+    "sun": {
+      "seed": 7,
+      "words": "One smiling-free plain yellow sun disc with layered triangular paper rays, front view."
+    },
+    "trophy": {
+      "seed": 12,
+      "words": "One flat matte orange-gold cardboard trophy cup with two handles, no shine, no reflections, front view."
+    },
+    "car": {
+      "seed": 7,
+      "words": "One small blue family hatchback car, side view."
+    },
+    "air-fryer": {
+      "seed": 12,
+      "words": "One modern air fryer kitchen appliance made of matte coral-red and cream cardboard, a rounded body, a pull-out basket drawer with a chunky cream handle on the front, no glass, no shine, straight front view."
+    }
+  }
+}

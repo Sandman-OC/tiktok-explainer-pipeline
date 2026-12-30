@@ -1,0 +1,106 @@
+{
+  "id": "robot-vacuum-documentary",
+  "style": "wildcard-documentary",
+  "wildcard": true,
+  "min_sources": 2,
+  "headline": "The robot vacuum in its natural habitat",
+  "hook": "ROBOT VACUUMS IN THE WILD",
+  "search_phrase": "How do robot vacuums find their way",
+  "cover_title": "In its natural habitat",
+  "credit": "TechRadar, The Robot Report, Digital Trends, Roborock",
+  "sources": {
+    "techradar": "https://www.techradar.com/home/robot-vacuums/how-do-robot-vacuums-navigate",
+    "roborock": "https://us.roborock.com/blogs/blog/how-does-a-robot-vacuum-work",
+    "robot-report": "https://www.therobotreport.com/sensor-breakdown-how-robot-vacuums-navigate-and-clean/",
+    "digital-trends": "https://www.digitaltrends.com/home/how-robot-vacuums-learn-navigate-through-your-home/",
+    "wiki-lidar": "https://en.wikipedia.org/wiki/Lidar",
+    "wiki-vacuum": "https://en.wikipedia.org/wiki/Robotic_vacuum_cleaner"
+  },
+  "claims": {
+    "laser": {
+      "source": "techradar",
+      "quote": "Essentially, the robot emits a cluster of laser beams from the raised puck in the center of the bot.",
+      "also": {"source": "roborock", "quote": "The Roborock S5 uses its laser, along with the SLAM algorithm, to navigate."}
+    },
+    "many-use-it": {
+      "source": "techradar",
+      "quote": "most high-end robot vacuums use LiDAR (Light Detection and Ranging).",
+      "also": {"source": "robot-report", "quote": "Most companies developing high-end robot vacuums use visual simultaneous localization and mapping (VSLAM) or LiDAR technology to build a virtual map of the room."}
+    },
+    "timing": {
+      "source": "techradar",
+      "quote": "The system detects the returning beam, and uses a ToF (time of flight) sensor to figure out how far away the object is.",
+      "also": {"source": "wiki-lidar", "quote": "measuring the time for the reflected light to return to the optical receiver."}
+    },
+    "map": {
+      "source": "roborock",
+      "quote": "SLAM is a complex robot mapping process that allows the machine to create a map while simultaneously figuring out where it is located within that space.",
+      "also": {"source": "robot-report", "quote": "LiDAR technology to build a virtual map of the room."}
+    },
+    "random": {
+      "source": "robot-report",
+      "quote": "Initial models tended to randomly bump their way around the room, often missing key areas on the floor during their runtime.",
+      "also": {"source": "digital-trends", "quote": "Early robot vacuums used a random pattern"}
+    },
+    "rows": {
+      "source": "wiki-vacuum",
+      "quote": "laser-based mapping that allowed for navigation in systematic straight lines rather than random navigation.",
+      "also": {"source": "techradar", "quote": "LiDAR models normally clean in a logical up-and-down pattern."}
+    },
+    "cliff": {
+      "source": "digital-trends",
+      "quote": "cliff sensors that constantly emit a beam of infrared light.",
+      "also": {"source": "roborock", "quote": "the S5 will move away from the edge to prevent falling."}
+    },
+    "home": {
+      "source": "roborock",
+      "quote": "Once it establishes that the job is done, it navigates itself to the charging station.",
+      "also": {"source": "techradar", "quote": "successfully navigate back to its charging dock."}
+    }
+  },
+  "beats": [
+    {
+      "text": "How do robot vacuums find their way? To learn their secrets, we've come to their natural habitat. The living room.",
+      "claims": ["many-use-it"],
+      "visual": {"type": "doc_hide", "subject": "vacuum"}
+    },
+    {
+      "text": "And there it is. On its back, many carry a little turret, where a laser spins round and round, sweeping the room.",
+      "claims": ["laser", "many-use-it"],
+      "visual": {"type": "doc_turret", "place": "The robot vacuum", "line": "Vacuus domesticus, hunting"}
+    },
+    {
+      "text": "It times each flash of light, there and back. The longer it takes, the further away the wall.",
+      "claims": ["timing"],
+      "visual": {"type": "doc_echo", "place": "Reading the room", "line": "light goes out, light comes back", "labels": ["near", "far"]}
+    },
+    {
+      "text": "Dot by dot, it draws a map of its territory, and works out where it is on it, both at the same time.",
+      "claims": ["map"],
+      "visual": {"type": "doc_map", "place": "Its territory", "line": "mapped with light"}
+    },
+    {
+      "text": "Its ancestors had no map. They bumped about at random, and missed bits. This one hunts in neat rows.",
+      "claims": ["random", "rows"],
+      "visual": {"type": "doc_paths", "place": "Evolution", "line": "a proud moment", "labels": ["ancestor", "descendant"]}
+    },
+    {
+      "text": "But, danger. The stairs. Beams under its belly watch the floor, and when the floor disappears, it backs away.",
+      "claims": ["cliff"],
+      "visual": {"type": "doc_cliff", "place": "The stairs", "line": "its greatest fear", "labels": ["infrared"]}
+    },
+    {
+      "text": "The floor is clean. And so, all by itself, it finds its way home to feed.",
+      "claims": ["home"],
+      "visual": {"type": "doc_dock", "place": "The nest", "line": "electricity, its favourite"}
+    },
+    {
+      "text": "But wait. A sock. Its only natural predator. We must not step in. We are only here to film.",
+      "kind": "joke",
+      "visual": {"type": "doc_sock", "place": "The sock", "line": "Sockus horribilis"}
+    }
+  ],
+  "cover": {"beat": 1, "at": 0.5},
+  "caption": "How do robot vacuums find their way? Lasers, maps and a healthy fear of stairs. No socks were rescued during filming.",
+  "hashtags": ["#robotvacuum", "#howitworks", "#engineering"]
+}

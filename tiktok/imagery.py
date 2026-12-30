@@ -72,7 +72,8 @@ def available(name):
 def used(topic, account):
     """The imagery a topic's video shows: the backdrop, and every body named
     anywhere in its scenes."""
-    if not account.get("imagery"):
+    from . import styles        # styles reads the scene modules, which draw with this one
+    if not styles.shows_imagery(topic, account):
         return []
     names = {"milky-way"}
 

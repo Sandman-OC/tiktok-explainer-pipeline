@@ -1,0 +1,100 @@
+{
+  "id": "coin-check-arcade",
+  "style": "wildcard-arcade",
+  "wildcard": true,
+  "min_sources": 2,
+  "headline": "The coin's quest for chocolate",
+  "hook": "CAN YOU BEAT THIS VENDING MACHINE?",
+  "search_phrase": "How does a vending machine know a coin is real",
+  "cover_title": "You are the coin",
+  "credit": "Coin World, LBMA Alchemist, TechAcute, Wikipedia",
+  "sources": {
+    "techacute": "https://techacute.com/how-vending-machines-detect-fake-coins/",
+    "coinworld": "https://www.coinworld.com/news/us-coins/how-vending-machines-know-coins-real-or-fake-coin-world-buzz.html",
+    "lbma": "https://www.lbma.org.uk/alchemist/issue-78/how-the-battle-against-counterfeiting-in-the-coin-industry-has-driven-innovation-in-security-and-validation",
+    "wiki-eddy": "https://en.wikipedia.org/wiki/Eddy_current",
+    "wiki-detector": "https://en.wikipedia.org/wiki/Currency_detector"
+  },
+  "claims": {
+    "tests": {
+      "source": "coinworld",
+      "quote": "Vending machines use light sensors to measure the size of a coin and electromagnets to detect the metal type to determine what kind of coin it is",
+      "also": {"source": "techacute", "quote": "Vending machines use a combination of light sensors and electromagnets to detect fake coins."}
+    },
+    "size": {
+      "source": "techacute",
+      "quote": "The light sensors measure the size of the coin, while the electromagnets detect the metal type.",
+      "also": {"source": "coinworld", "quote": "Vending machines use light sensors to measure the size of a coin"}
+    },
+    "currents": {
+      "source": "wiki-eddy",
+      "quote": "In some coin-operated vending machines, eddy currents are used to detect counterfeit coins, or slugs.",
+      "also": {"source": "lbma", "quote": "When passed through a small electromagnetic field, each coin creates ripples or other disturbances that can be detected and analysed."}
+    },
+    "signature": {
+      "source": "lbma",
+      "quote": "The distinct pattern of a particular coin is called its electronic signature.",
+      "also": {"source": "wiki-eddy", "quote": "The strength of the eddy currents, and thus the retardation, depends on the conductivity of the coin's metal."}
+    },
+    "computer": {
+      "source": "techacute",
+      "quote": "This information is then sent to a computer, which compares it to a database of real coins.",
+      "also": {"source": "lbma", "quote": "If a coin does not match a known set of signatures stored in the vending machine's computer, it is rejected."}
+    },
+    "rejected": {
+      "source": "wiki-detector",
+      "quote": "If a coin is rejected, it usually falls into a tray or rolls out of a slot at the bottom where the customer can remove the coin.",
+      "also": {"source": "techacute", "quote": "If the coin is not in the database, it is automatically rejected."}
+    }
+  },
+  "beats": [
+    {
+      "text": "How does a vending machine know a coin is real? Let's play. You're the coin.",
+      "claims": ["tests"],
+      "visual": {"type": "arcade_start", "player": "coin", "title": "LEGAL TENDER"}
+    },
+    {
+      "text": "In through the slot, and off you roll. Between you and that chocolate bar are two tests.",
+      "claims": ["tests"],
+      "visual": {"type": "arcade_slot", "place": "IN YOU GO", "line": "PRIZE: ONE CHOCOLATE BAR"}
+    },
+    {
+      "text": "Level one: size. You roll through beams of light, and sensors work out how wide you are. Rude, but fine.",
+      "claims": ["size"],
+      "visual": {"type": "arcade_beams", "place": "LEVEL ONE: SIZE", "line": "BREAK THE BEAMS"}
+    },
+    {
+      "text": "Level two: metal. An electromagnet sets tiny electric currents swirling around inside you.",
+      "claims": ["size", "currents"],
+      "visual": {"type": "arcade_magnet", "place": "LEVEL TWO: METAL", "line": "FEEL THE FIELD"}
+    },
+    {
+      "text": "Each metal disturbs the magnet's field in its own way. So every kind of coin has its own signature.",
+      "claims": ["currents", "signature"],
+      "visual": {"type": "arcade_signatures", "place": "LEVEL TWO: METAL", "line": "SIGN HERE, PLEASE"}
+    },
+    {
+      "text": "Boss fight: the computer. It checks your size and signature against its list of real coins. And it's a match!",
+      "claims": ["computer"],
+      "visual": {"type": "arcade_boss", "place": "BOSS: THE COMPUTER", "line": "ARE YOU ON THE LIST?"}
+    },
+    {
+      "text": "This washer was not so lucky. It's the right size, but the wrong metal. So down it goes, into the reject tray.",
+      "claims": ["rejected", "size"],
+      "visual": {"type": "arcade_reject", "place": "PLAYER TWO: A WASHER", "line": "NICE TRY"}
+    },
+    {
+      "text": "But you're the real thing. One chocolate bar, coming right up.",
+      "claims": ["computer"],
+      "visual": {"type": "arcade_win", "place": "YOU WIN!", "line": "CLAIM YOUR PRIZE"}
+    },
+    {
+      "text": "Ah. It's stuck. Turns out the coin was never the hard part. Everyone, give the machine a disappointed look.",
+      "kind": "joke",
+      "visual": {"type": "arcade_stuck", "place": "OH NO", "line": "IT WAS SO CLOSE"}
+    }
+  ],
+  "cover": {"beat": 5, "at": 0.85},
+  "caption": "How does a vending machine know a coin is real? Beams, magnets and one very strict computer. The spiral is still the final boss.",
+  "hashtags": ["#howitworks", "#vendingmachine", "#engineering"]
+}

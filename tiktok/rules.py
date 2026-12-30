@@ -1,6 +1,7 @@
 """The shape rules every topic keeps, from the growth research on what wins
 in both niches: open on motion under a short title, say the searched words
-first, and for the short loop format keep to 7 to 10 seconds with no voice.
+first, keep jokes to the end, and for the short loop format keep to 7 to 10
+seconds with no voice.
 
     problems(topic) -> list of reasons the topic breaks a rule ([] when none)
 """
@@ -45,6 +46,9 @@ def problems(topic):
             found.append(f"loop is {secs} s; loops last {LOOP_SECONDS[0]:g} to {LOOP_SECONDS[1]:g} s")
         if any(b.get("text") for b in topic["beats"]):
             found.append("a loop has no narration, so its beats carry no text")
+    kinds = [b.get("kind") for b in topic["beats"]]
+    if "joke" in kinds and any(k not in ("joke", "outro") for k in kinds[kinds.index("joke"):]):
+        found.append("a fact follows a joke; jokes close the video, so nobody takes one for a fact")
     first_visual = topic["beats"][0].get("visual", {})
     if first_visual.get("type") in STILL_SCENES:
         found.append("the first scene is a still; videos open on motion")

@@ -1,0 +1,115 @@
+{
+  "id": "comet-documentary",
+  "style": "wildcard-documentary",
+  "wildcard": true,
+  "min_sources": 2,
+  "headline": "The secret life of comets",
+  "hook": "SHH. IT'S A WILD COMET",
+  "search_phrase": "How do comets get their tails",
+  "cover_title": "The secret life of comets",
+  "credit": "NASA, Space.com, UCLA (D. Jewitt), Wikipedia",
+  "sources": {
+    "space-place": "https://spaceplace.nasa.gov/comets/en/",
+    "nasa-facts": "https://science.nasa.gov/solar-system/comets/facts/",
+    "space": "https://www.space.com/comets.html",
+    "ucla": "https://faculty.epss.ucla.edu/~jewitt/tail.html",
+    "wiki-tail": "https://en.wikipedia.org/wiki/Comet_tail"
+  },
+  "claims": {
+    "asleep": {
+      "source": "space-place",
+      "quote": "When comets are out in the Kuiper Belt or Oort Cloud, scientists believe that's pretty much all there is to them - just frozen nuclei.",
+      "also": {"source": "wiki-tail", "quote": "In the outer Solar System, comets remain frozen"}
+    },
+    "ice-and-dust": {
+      "source": "space-place",
+      "quote": "Comets are icy objects made of dust and ice that orbit the Sun.",
+      "also": {"source": "space", "quote": "comet contains equal parts ice and dust"}
+    },
+    "coma": {
+      "source": "space-place",
+      "quote": "The gas and dust create a huge, fuzzy cloud around the nucleus called the coma.",
+      "also": {"source": "space", "quote": "forming a cloud around the comet known as the coma"}
+    },
+    "warming": {
+      "source": "space-place",
+      "quote": "But when a comet gets close to the Sun, it starts heating up.",
+      "also": {"source": "space", "quote": "As a comet approaches the sun, it heats up very quickly causing solid ice to turn directly into gas"}
+    },
+    "tail": {
+      "source": "space-place",
+      "quote": "sunlight and particles coming from the Sun push them into a bright tail that stretches away from the Sun for millions of miles.",
+      "also": {"source": "space", "quote": "Comet tails are shaped by sunlight and the solar wind and always point away from the sun."}
+    },
+    "two": {
+      "source": "space-place",
+      "quote": "When astronomers look closely, they find that comets actually have two separate tails.",
+      "also": {"source": "space", "quote": "There are two main types of comet tails, dust and gas."}
+    },
+    "dust-tail": {
+      "source": "space-place",
+      "quote": "This dust tail traces a broad, gently curving path away from the Sun.",
+      "also": {"source": "ucla", "quote": "This causes the dust tail to be curved as the comet swings around the sun."}
+    },
+    "gas-tail": {
+      "source": "space-place",
+      "quote": "The other tail is bluish and is made up of electrically charged gas molecules, or ions.",
+      "also": {"source": "ucla", "quote": "the ion tail often appears to the human eye as blue."}
+    },
+    "straight": {
+      "source": "ucla",
+      "quote": "causing the ion tail to be swept almost exactly in the anti-solar direction.",
+      "also": {"source": "space-place", "quote": "The ion tail always points directly away from the Sun."}
+    },
+    "longer": {
+      "source": "space-place",
+      "quote": "A comet has two tails that get longer the closer it gets to the Sun.",
+      "also": {"source": "space", "quote": "Comet tails get longer as a comet approaches the sun and can end up millions of miles long."}
+    }
+  },
+  "beats": [
+    {
+      "text": "How do comets get their tails? Shh. If we stay very quiet, we may be lucky enough to see it happen.",
+      "claims": ["tail"],
+      "visual": {"type": "doc_hide", "subject": "comet"}
+    },
+    {
+      "text": "Far from the Sun, the wild comet sleeps. It's a frozen lump of ice and dust. And look. No tail.",
+      "claims": ["asleep", "ice-and-dust"],
+      "visual": {"type": "doc_asleep", "place": "The wild comet", "line": "Cometa dormiens, asleep"}
+    },
+    {
+      "text": "But as it wanders closer to the Sun, it warms, and gas and dust burst out into a huge fuzzy coat, the coma.",
+      "claims": ["warming", "coma"],
+      "visual": {"type": "doc_coma", "place": "The coma", "line": "a very large fluffy coat"}
+    },
+    {
+      "text": "Now, the display. Sunlight, and particles streaming from the Sun, push that fluff out into a tail, millions of miles long.",
+      "claims": ["tail"],
+      "visual": {"type": "doc_tail", "place": "The display", "line": "millions of miles of tail"}
+    },
+    {
+      "text": "In fact, it has two. A broad, curving tail of dust. And a blue one of electric gas, as straight as an arrow.",
+      "claims": ["two", "dust-tail", "gas-tail", "straight"],
+      "visual": {"type": "doc_two_tails", "place": "Two tails", "line": "one is just showing off", "labels": ["gas", "dust"]}
+    },
+    {
+      "text": "Watch closely as it rounds the Sun. The tails always point away from the Sun, and grow longest close by.",
+      "claims": ["tail", "longer"],
+      "visual": {"type": "doc_orbit", "place": "The migration", "line": "once round the Sun"}
+    },
+    {
+      "text": "Which means that on the long journey home, the comet travels tail first.",
+      "claims": ["tail", "straight"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Simply magnificent. What an animal. Sorry, I'm being told it's a snowball. I have cried over a snowball.",
+      "kind": "joke",
+      "visual": {"type": "doc_snowball", "place": "The snowball", "line": "not an animal, apparently"}
+    }
+  ],
+  "cover": {"beat": 3, "at": 0.9},
+  "caption": "How do comets get their tails? A hushed wildlife film about a very large snowball. Please keep your voice down in the comments.",
+  "hashtags": ["#comet", "#space", "#astronomy"]
+}

@@ -1,0 +1,47 @@
+{
+  "scenes": {
+    "deep-space": {
+      "seed": 11,
+      "words": "The dark, silent edge of the solar system: a night sky of deep navy blue felt with small scattered cream wool dots for stars and faint wisps of violet and indigo wool fibre, calm and mostly empty."
+    },
+    "warm-space": {
+      "seed": 11,
+      "words": "Outer space nearer the Sun: a night sky of deep plum and navy felt with small scattered cream wool dots for stars, a soft glow of amber and orange wool fibre spreading from the left edge, no sun visible, mostly empty."
+    },
+    "lounge": {
+      "seed": 11,
+      "words": "A living room seen from down on the floor at golden hour, looking like an African savannah: long shaggy golden woollen rug like tall dry grass along the bottom half, a brown felt sofa in the distance like low hills, a floor lamp like a lone acacia tree, warm orange wall like a sunset sky."
+    },
+    "hall": {
+      "seed": 12,
+      "words": "A completely plain empty wall of soft dusty blue felt in warm lamp light, seen straight on, no floor, no pictures, no furniture, nothing on the wall."
+    }
+  },
+  "props": {
+    "comet": {
+      "seed": 7,
+      "words": "One lumpy potato-shaped comet nucleus, a light grey ball of felted wool with pale icy blue and white patches and small shallow craters."
+    },
+    "woolly-sun": {
+      "seed": 7,
+      "words": "One round glowing sun, a plain round ball of bright golden yellow felted wool with orange swirls, no rays, no spikes, no face.",
+      "green": 0.8
+    },
+    "vacuum": {
+      "seed": 7,
+      "words": "One round flat robot vacuum cleaner seen exactly from the side at floor level, a low wide white disc with a thin orange band, two small light grey wheels underneath and one small raised round light grey turret on top in the middle."
+    },
+    "vacuum-top": {
+      "seed": 7,
+      "words": "One round robot vacuum cleaner seen from directly above, a perfect flat white circle with a thin orange ring and one small round light grey turret in the middle."
+    },
+    "sock": {
+      "seed": 7,
+      "words": "One single red and white striped wool sock lying on its side, crumpled."
+    },
+    "snowball": {
+      "seed": 7,
+      "words": "One perfectly round plain white snowball, a smooth white sphere."
+    }
+  }
+}

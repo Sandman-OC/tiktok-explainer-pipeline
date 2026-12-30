@@ -8,6 +8,8 @@ DATA = ROOT / "data"
 CACHE = ROOT / "cache"
 OUT = ROOT / "out"
 ANIME_ART = ROOT / "assets" / "anime"
+PAPER_ART = ROOT / "assets" / "paper"
+FELT_ART = ROOT / "assets" / "felt"
 PRIVATE_WORDS = ROOT / "private-words.txt"
 
 W, H = 1080, 1920

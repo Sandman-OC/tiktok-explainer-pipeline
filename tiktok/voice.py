@@ -58,6 +58,9 @@ def speakable(text: str) -> str:
                lambda m: year_words(int(m.group(1))), t)
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
+    # The phonemizer takes any full stop for the end of a sentence, so 3.6 came
+    # out as "three, six" and 97.77 as "ninety-seven, seventy-seven".
+    t = re.sub(r" ?\.(\d+)", lambda m: " point " + " ".join(m.group(1)), t)
     t = t.replace("%", " percent").replace("°", " degrees")
     t = re.sub(r"\bkm\b", "kilometres", t)
     return t

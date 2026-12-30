@@ -7,8 +7,8 @@ import imageio_ffmpeg
 import numpy as np
 import skia
 
-from . import (anime, anime_art, gamehold, imagery, layout, planets3d, scenes_household, scenes_mechanism,
-               scenes_science, scenes_sky, scenes_street, styles)
+from . import (anime, anime_art, gamehold, imagery, layout, planets3d, scenes_arcade, scenes_documentary,
+               scenes_forecast, scenes_household, scenes_mechanism, scenes_science, scenes_sky, scenes_street, styles)
 from .config import CAPTION_Y, CREDIT_Y, FPS, H, HEADLINE_Y, SAFE_LEFT, SAFE_RIGHT, W
 from .draw import Starfield, draw_block, draw_text, font, gradient_rect, no_text, paint, rgb, text_width, wrap
 
@@ -20,8 +20,9 @@ LOOP_FADE = 0.5
 _stars = Starfield()
 
 
-MODULES = {"science": (scenes_science, scenes_sky),
-           "mechanism": (scenes_mechanism, scenes_household, scenes_street)}
+MODULES = {"science": (scenes_science, scenes_sky, scenes_forecast, scenes_arcade, scenes_documentary),
+           "mechanism": (scenes_mechanism, scenes_household, scenes_street, scenes_forecast, scenes_arcade,
+                         scenes_documentary)}
 
 
 def context(topic, account):
@@ -31,11 +32,12 @@ def context(topic, account):
     run starts here, layout sweeps included, so it first waits out a hold on
     the Game mode widget."""
     gamehold.wait_while_held(f"drawing of {topic.get('id', 'topic')}")
-    use_imagery = bool(account.get("imagery"))
+    use_imagery = styles.shows_imagery(topic, account)
     imagery.enable(use_imagery)
     planets3d.enable(use_imagery and styles.planets3d(topic))
     return {"kind": account["kind"], "backdrop": "milky-way" if use_imagery else None,
             "look": styles.look(topic), "cast": styles.has_cast(topic),
+            "whole_frame": styles.whole_frame(topic),
             "art": anime_art.Look(topic, account) if styles.has_art(topic) else None}
 
 
@@ -83,7 +85,7 @@ def _draw_scene(c, beats, timing, i, t, ctx):
         if ctx.get("backdrop"):
             imagery.draw_backdrop(c, t, ctx["backdrop"])
         _stars.draw(c, t, backdrop=bool(ctx.get("backdrop")))
-    elif ctx["kind"] == "mechanism":
+    elif ctx["kind"] == "mechanism" and not ctx.get("whole_frame"):
         scenes_mechanism.background(c, t)
     scene_table(ctx["kind"])[spec["type"]](c, t - s0, s1 - s0, spec, ctx)
 

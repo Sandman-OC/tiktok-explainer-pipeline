@@ -6,7 +6,7 @@ A topic fails when
 - a quote is not on its source page as fetched,
 - it asks for two sources ("min_sources": 2) and a claim has no second quote,
   under "also", from a different website,
-- a narrated sentence (other than the outro) cites no claim,
+- a narrated sentence (other than the outro or a closing joke) cites no claim,
 - a number in the narration, an on-screen label, the hook title, the
   headline, the search phrase, the cover or the post caption is neither in a
   quote nor a checked derivation.
@@ -20,7 +20,12 @@ from .sources import fetch, normalize
 
 NUMBER = re.compile(r"(?<![\w.])\d+(?:,\d{3})*(?:\.\d+)?")
 TEXT_KEYS = {"label", "labels", "text", "title", "value", "caption", "note",
-             "left", "right", "top", "bottom", "before", "after", "unit"}
+             "left", "right", "top", "bottom", "before", "after", "unit", "place", "line"}
+
+
+# Beats that state no fact. Jokes only close a video (rules.py), and a number in
+# one is still checked.
+UNSOURCED = ("outro", "joke")
 
 
 class FactCheckError(Exception):
@@ -127,7 +132,7 @@ def check(topic: dict) -> dict:
         for cid in cited:
             if cid not in claims:
                 problems.append(f"beat {i} cites unknown claim {cid}")
-        if beat.get("kind") != "outro" and not cited:
+        if beat.get("kind") not in UNSOURCED and not cited:
             problems.append(f"beat {i} states something but cites no claim")
         texts = [beat["text"]] + list(_strings(beat.get("visual", {})))
         nums = [n for t in texts for n in numbers_in(t)]
@@ -160,6 +165,6 @@ def markdown(report: dict, topic: dict) -> str:
             out.append(f"- {d['value']} = {d['expr']} = {d['result']:.4g} ({d.get('note', '')})")
     out += ["", "## Narration, sentence by sentence", ""]
     for b in report["beats"]:
-        cites = ", ".join(b["claims"]) or "no claim (outro)"
+        cites = ", ".join(b["claims"]) or f"no claim ({topic['beats'][b['n'] - 1]['kind']})"
         out.append(f"{b['n']}. {b['text']}  \n   cites: {cites}")
     return "\n".join(out) + "\n"

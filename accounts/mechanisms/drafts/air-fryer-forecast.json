@@ -1,0 +1,142 @@
+{
+  "id": "air-fryer-forecast",
+  "style": "wildcard-forecast",
+  "wildcard": true,
+  "min_sources": 2,
+  "headline": "The weather inside your air fryer",
+  "hook": "THE WEATHER IN YOUR AIR FRYER",
+  "search_phrase": "How does an air fryer work",
+  "cover_title": "Today's forecast: crispy",
+  "credit": "NOVA, Ingenia, BBC Science Focus, Cook's Illustrated",
+  "sources": {
+    "nova": "https://www.pbs.org/wgbh/nova/article/how-air-fryers-work-physics-convection",
+    "ingenia": "https://ingenia.org.uk/articles/how-do-air-fryers-work/",
+    "science-focus": "https://www.sciencefocus.com/science/how-do-air-fryers-work",
+    "science-abc": "https://www.scienceabc.com/innovation/how-does-an-air-fryer-work.html",
+    "midea": "https://www.midea.com/ca/blog/how-does-an-air-fryer-work",
+    "wiki": "https://en.wikipedia.org/wiki/Air_fryer",
+    "cooks": "https://www.cooksillustrated.com/articles/5614-what-is-convection-ask-paul",
+    "reviewed": "https://www.reviewed.com/ovens/features/convection-cooking-101-a-guide-to-cooking-baking-with-fans",
+    "nws": "https://www.weather.gov/safety/cold-wind-chill-chart",
+    "modernist": "https://modernistcuisine.com/mc/the-maillard-reaction/",
+    "britannica": "https://www.britannica.com/science/Maillard-reaction",
+    "wiki-maillard": "https://en.wikipedia.org/wiki/Maillard_reaction"
+  },
+  "claims": {
+    "oven": {
+      "source": "ingenia",
+      "quote": "An air fryer is essentially a convection oven that fits on the kitchen worktop.",
+      "also": {"source": "science-focus", "quote": "It's actually more of a high-intensity convection oven."}
+    },
+    "hot": {
+      "source": "wiki",
+      "quote": "The air fryer works by circulating air at up to 200 °C (392 °F)",
+      "also": {"source": "science-abc", "quote": "The air inside is hot, typically up to around 200 °C (392 °F)."}
+    },
+    "heater": {
+      "source": "science-focus",
+      "quote": "A heating element near the top of the fryer emits heat into the air in the cooking chamber (radiation)",
+      "also": {"source": "midea", "quote": "In many air fryers, it sits above the cooking area, so the top surface gets the strongest direct heat at first."}
+    },
+    "fan": {
+      "source": "nova",
+      "quote": "A fan situated above the food tray (near the heating element) blows hot air around the small chamber",
+      "also": {"source": "wiki", "quote": "A fan blows hot air from the top."}
+    },
+    "holes": {
+      "source": "midea",
+      "quote": "Many designs raise food slightly or use perforations so air can circulate underneath as well as over the top.",
+      "also": {"source": "ingenia", "quote": "a fan that rapidly recirculates hot air around the food - which sits in a basket or on a mesh tray - to cook it."}
+    },
+    "small": {
+      "source": "science-focus",
+      "quote": "their larger cooking chambers mean the air isn't circulating as fast and isn't heating the food as intensely.",
+      "also": {"source": "midea", "quote": "an air fryer cooks with convection, but in a smaller, more concentrated space than a full-size convection oven."}
+    },
+    "blanket": {
+      "source": "wiki",
+      "quote": "One effect of the fan is to reduce the thickness of the stationary thermal boundary layer of cooler air that naturally forms around the food.",
+      "also": {"source": "cooks", "quote": "the moving air removes the thin blanket of non-moving air and vapor-called the boundary layer-that otherwise clings to the surface of food in a conventional oven."}
+    },
+    "wind-chill": {
+      "source": "reviewed",
+      "quote": "Just like how wind chill works, you kind of have a little bit more intensity of heat when it's moving around",
+      "also": {"source": "nws", "quote": "As the wind increases, it draws heat from the body, driving down skin temperature and eventually the internal body temperature."}
+    },
+    "dry": {
+      "source": "nova",
+      "quote": "The temperature of the food rises to the point that the water inside it boils, causing dehydration, a key step in achieving crispiness.",
+      "also": {"source": "ingenia", "quote": "As for that crispness that makes fried foods so irresistible, that's because of dehydration on the surface."}
+    },
+    "wet-stays-cool": {
+      "source": "modernist",
+      "quote": "as long as the food is very wet, its temperature won't climb above the boiling point of water.",
+      "also": {"source": "ingenia", "quote": "Wet food doesn't reach high enough temperatures for the Maillard reaction, as, by definition, its surface remains below water's boiling point."}
+    },
+    "browning": {
+      "source": "wiki-maillard",
+      "quote": "typically proceeds rapidly from around 140 to 165 °C (280 to 330 °F).",
+      "also": {"source": "britannica", "quote": "with an optimal range of 280-330 °F (140-165 °C)."}
+    },
+    "toast": {
+      "source": "science-abc",
+      "quote": "It triggers the Maillard reaction, the same browning chemistry that crisps a steak or toasts bread",
+      "also": {"source": "britannica", "quote": "It is best known for browning foods and for helping produce their flavor and aroma."}
+    }
+  },
+  "beats": [
+    {
+      "text": "How does an air fryer work? Let's go live to the weather inside one.",
+      "claims": ["oven"],
+      "visual": {"type": "fryer_live"}
+    },
+    {
+      "text": "It's a scorcher in there today, with highs of around 200 degrees. That glowing heating element is the sun.",
+      "claims": ["hot", "heater"],
+      "visual": {"type": "fryer_cutaway", "show": "heater", "line": "highs of 200 °C"}
+    },
+    {
+      "text": "Right above it, a fan is whipping up a gale. The hot wind blasts down through the basket, then round again.",
+      "claims": ["fan", "holes"],
+      "visual": {"type": "fryer_cutaway", "show": "fan", "line": "gales, all day"}
+    },
+    {
+      "text": "It's basically a fan oven. But this town is tiny, so the wind goes round much faster.",
+      "claims": ["oven", "small"],
+      "visual": {"type": "two_towns", "place": "Tiny town, big wind", "line": "same trick, less room"}
+    },
+    {
+      "text": "Now, over Chip Valley, our chip is wearing a thin blanket of cooler air. And there goes the blanket.",
+      "claims": ["blanket"],
+      "visual": {"type": "chip_blanket", "place": "Chip Valley", "line": "strong, hot winds"}
+    },
+    {
+      "text": "It's wind chill in reverse. The wind makes you colder, faster. It makes the chip hotter, faster.",
+      "claims": ["wind-chill", "blanket"],
+      "visual": {"continue": true}
+    },
+    {
+      "text": "Next, a long dry spell. Water boils off the surface, and that is where the crunch comes from.",
+      "claims": ["dry"],
+      "visual": {"type": "chip_dry", "place": "Chip Valley", "line": "a long dry spell"}
+    },
+    {
+      "text": "A wet chip gets stuck at boiling point. But once it's dry, it climbs past 140 degrees, and turns gold.",
+      "claims": ["wet-stays-cool", "browning"],
+      "visual": {"type": "chip_brown", "place": "Chip Valley", "line": "golden by teatime", "mark": {"label": "140 °C"}}
+    },
+    {
+      "text": "That's the Maillard reaction. It's the same thing that browns your toast.",
+      "claims": ["toast", "browning"],
+      "visual": {"type": "chip_brown", "done": true, "place": "The Maillard reaction", "line": "also browns your toast", "mark": {"label": "140 °C"}}
+    },
+    {
+      "text": "And finally, a severe warning for the one chip that fell under the basket. Nobody is coming for you, Gary.",
+      "kind": "joke",
+      "visual": {"type": "lost_chip", "place": "Severe warning", "line": "for Gary"}
+    }
+  ],
+  "cover": {"beat": 0, "at": 0.3},
+  "caption": "How does an air fryer work? Here's the forecast from inside one: hot, very windy, and golden by teatime. Thoughts and prayers for Gary.",
+  "hashtags": ["#airfryer", "#howitworks", "#foodscience"]
+}
