@@ -19,7 +19,7 @@ Each video comes with these files:
 | `accounts/space` | Space Explainer (`@your.space.handle`), space shown to scale | Kokoro `af_heart`, American English |
 | `accounts/mechanisms` | Mechanism Explainer (`@your.mechanism.handle`), how everyday machines work | Kokoro `bm_george`, British English |
 
-`account.json` holds the brand name, TikTok handle, the YouTube handle kept for later Shorts uploads, bio, voice, accent colour and standing hashtags. Each topic is one file in `topics/`. `drafts/` holds topics made for later tests, such as a sample in each style of the style test; `make` renders them the same way, but `pack` packs only `topics/`.
+`account.json` holds the brand name, TikTok handle, the YouTube handle kept for later Shorts uploads, bio, voice, accent colour and standing hashtags. Its `voices` give each character that can speak a voice of its own. Each topic is one file in `topics/`. `drafts/` holds topics made for later tests, such as a sample in each style of the style test; `make` renders them the same way, but `pack` packs only `topics/`.
 
 ## Setup
 
@@ -39,6 +39,7 @@ A topic file lists:
 - `hook`: a title of 3 to 6 words, shown large from the first frame. A hook too long for two lines is set a little smaller, so the title never reaches down into the diagram.
 - `search_phrase`: the words people type to find this topic. The caption must start with them, and the first spoken sentence must say them.
 - `format` and `seconds` (loops only): `"format": "loop"` makes a voiceless video `seconds` long, 7 to 10, whose beats carry no text.
+- `opening` (`wildcard-comfyui` only): the moving shot the video opens on, a folder in `assets/anime/openings/`.
 - `style` (optional): the look the video is made in, for the style test in `TEST_PLAN.md`. See Video styles below.
 
 Every video opens on a moving scene, never a still number, and its last frames fade back into its first, so TikTok's replay runs on without a jump.
@@ -59,7 +60,7 @@ When a site refuses automated reads, save the page in a browser and cache that c
 .venv/Scripts/python.exe -m tiktok.sources <address> <saved .html file>
 ```
 
-Visuals are original drawings. Science topics use to-scale diagrams of the planets and, where a place on Earth helps, a Natural Earth map. On an account whose `account.json` sets `"imagery": true`, the planets wear Solar System Scope's photographic textures over a Milky Way backdrop, and a scene can show a NASA, ESA or Webb photograph. Each video names its imagery and licence on screen under the source line, as CC BY 4.0 requires. Mechanism topics use moving cutaway diagrams of the parts. A mechanism scene of type `cutaway3d` is modelled and rendered in Blender instead, from a script in `tiktok/blender/`. No scene uses AI-generated images.
+Visuals are original drawings. Science topics use to-scale diagrams of the planets and, where a place on Earth helps, a Natural Earth map. On an account whose `account.json` sets `"imagery": true`, the planets wear Solar System Scope's photographic textures over a Milky Way backdrop, and a scene can show a NASA, ESA or Webb photograph. Each video names its imagery and licence on screen under the source line, as CC BY 4.0 requires. Mechanism topics use moving cutaway diagrams of the parts. A mechanism scene of type `cutaway3d` is modelled and rendered in Blender instead, from a script in `tiktok/blender/`. Only the `wildcard-comfyui` style uses AI-generated pictures: its rooms, characters and opening shots. Its diagrams, labels and numbers are drawn in code like every other video's.
 
 ### Video styles
 
@@ -73,12 +74,15 @@ A topic's `style` field picks its look. `tiktok/styles.py` lists the styles and 
 | `flat-real-images` | Space Explainer | Drawn to-scale diagrams over real planet maps and space photographs. |
 | `3d-planets` | Space Explainer | The same scenes, but each planet is rendered in Blender as a sunlit ball with a night side, wearing its real map. |
 | `wildcard-anime` | both | The weekly wild card: the topic's scenes play on a screen between two chibi anime characters, who take turns to speak the narration in a speech bubble. |
+| `wildcard-comfyui` | both | The same idea with artwork made on this PC in ComfyUI: a moving opening shot, then two anime adults in a library (Space Explainer) or a workshop (Mechanism Explainer), with the topic's scenes on the screen above them. |
 
 - Both 3D looks come from the same model scripts. `tiktok/blender/looks.py` holds the materials, shading and lights of each look, so a new model gets both looks. A `3d-studio` or `3d-lowpoly` topic uses only `cutaway3d` scenes and `stat` figure cards, so the two looks are the only difference.
 - The household models (`fridge`, `touchscreen`, `keyfob`, `kettle`, `induction`, `smokealarm`, `tappay`, `autodoor`, `barcode`, `clickpen`, `washer`, `aircon`, `wireless` and `led`) build on `tiktok/blender/kit.py`: simple parts, one palette by part role, and the render loop that moves the camera and records where each labelled part sits. Each script's opening text says what it shows, the settings a scene's `visual` can pass and the labels it offers. A model can also say where each label sits from its part (`offsets.json`) and which sounds its motion makes (`sounds.json`).
 - Each household model has a fact record in `tiktok/blender/facts/`: the source quotes that back how the mechanism works, and which quotes back each labelled part, in a topic's `sources` and `claims` shape. `python -m tiktok.modelfacts` checks every quote against its page.
 - For `3d-planets`, Blender renders each planet once through a whole turn, one picture per degree (`tiktok/blender/planet.py`). The pictures are cached in `cache/3d/`, and every science scene draws them in place of the flat disc, still to scale. Saturn's rings stay drawn.
-- A wild card also sets `"wildcard": true`, and the buffer gives it no day of its own (see Posting through Buffer). An anime topic names its two characters in `cast`, left then right. A beat can name its `speaker`; otherwise the two characters take turns, beat by beat. Space Explainer's characters are `jupiter`, `earth`, `saturn`, `mars`, `moon` and `sun`. Mechanism Explainer has `small-gear` and `big-gear`. All of them are original designs drawn in code in `tiktok/anime.py`, not made by an AI tool or traced. Each one's colours and props come from the thing it stands for. They are cute chibis (big heads, big eyes, small bodies in hoodies), fully clothed, and only explain the topic.
+- Wherever characters speak, each has its own voice, set in `account.json` under `voices`, and `make` refuses a cast that shares one. The voice should suit the character: a woman's for the women, a man's for the men. The speaker's mouth follows the sounds being spoken, and the listener's stays shut. Kokoro works out how long each sound lasts, and `tiktok/lipsync.py` reads those lengths and turns them into seven mouth shapes.
+- A `wildcard-comfyui` topic also names its `opening`. Its cast is `earth` then `jupiter`, or `small-gear` then `big-gear`, the order they stand in. When the person in the opening shot is the one speaking, their mouth moves too. The artwork is kept in `assets/anime/`, so a video needs no ComfyUI. See New opening shots below.
+- A wild card also sets `"wildcard": true`, and the buffer gives it no day of its own (see Posting through Buffer). An anime topic names its two characters in `cast`, left then right. A beat can name its `speaker`; otherwise the two characters take turns, beat by beat. Space Explainer's characters are `jupiter`, `earth`, `saturn`, `mars`, `moon` and `sun`. Mechanism Explainer has `small-gear` and `big-gear`. For `wildcard-anime`, all of them are original designs drawn in code in `tiktok/anime.py`, not made by an AI tool or traced. Each one's colours and props come from the thing it stands for. They are cute chibis (big heads, big eyes, small bodies in hoodies), fully clothed, and only explain the topic.
 
 Sound is made in code (`tiktok/sound.py`): a soft ambient chord bed that dips under the voice, and short ticks, clacks, chimes and whooshes timed to the motion in each scene. Nothing is downloaded, so no track can draw a copyright claim. The bed fits the video's length exactly, so it also replays without a seam.
 
@@ -89,6 +93,20 @@ To look at a topic's scenes without making the voice or the video, draw a previe
 ```
 
 `--at` picks the moment in each beat (0 to 1, or several separated by commas), and `--beats` picks beats by number. A narrated topic is laid out evenly over a minute; a loop keeps its own length.
+
+### New opening shots
+
+A new `wildcard-comfyui` topic can reuse an opening shot or get its own. Making one needs ComfyUI open on the same PC and `requirements-art.txt` installed in `.venv`. ComfyUI needs these models, all Apache 2.0: FLUX.2 klein 4B, Wan 2.2 image-to-video 14B and the lightx2v 4-step LoRAs. `tiktok/comfy.py` lists the file names.
+
+Write `assets/anime/openings/<name>/shot.json` as `tiktok/artwork.py` describes, then run its three steps and look at each result before the next:
+
+```
+.venv/Scripts/python.exe -m tiktok.artwork picture <name>
+.venv/Scripts/python.exe -m tiktok.artwork clip <name>
+.venv/Scripts/python.exe -m tiktok.artwork mouths <name>     # only if the person in it speaks
+```
+
+Each job waits until ComfyUI's queue is empty and the Game mode widget holds nothing. No job of anyone else's is ever cancelled. Set `COMFYUI_URL` if ComfyUI is not at `http://127.0.0.1:8188`.
 
 ## Making a week
 
@@ -112,7 +130,7 @@ For each topic, `make` runs these steps in order:
 
 1. Fact-check the script.
 2. Check the topic's shape (title, search phrase, opening scene, loop length) and look for private words.
-3. Synthesise the voice-over with Kokoro and transcribe it with faster-whisper. At least 85% of the script's words must be heard, and the word timings drive the captions. A loop has no voice and skips this step.
+3. Synthesise the voice-over with Kokoro and transcribe it with faster-whisper. At least 85% of the script's words must be heard, and the word timings drive the captions. In an anime topic each character's lines are read in that character's voice. A loop has no voice and skips this step.
 4. Check that the narration lasts 45 to 90 seconds.
 5. Mix the voice with the synthesised effects and ambient bed.
 6. Render the video and the cover. A Blender scene is rendered first and cached in `cache/3d/`. Every word drawn is noted in `layout.json`.
@@ -156,8 +174,8 @@ python -m tiktok.report
 python -m unittest discover -s tests -t .
 ```
 
-The fact-check and rules tests need only the standard library. The speech and sound tests need the packages in `.venv`.
+The fact-check and rules tests need only the standard library. The speech and sound tests need the packages in `.venv`. `tests/test_comfy.py` talks to a stand-in server, never to ComfyUI.
 
 ## AI label
 
-TikTok's Community Guidelines ask creators to label AI-generated or significantly edited content "that shows realistic-looking scenes or people". These videos show drawn diagrams, drawn maps, drawn anime characters, Blender renders and real space photographs, none made by AI. The narration is a synthetic voice, which TikTok's help page asks to label, so every post switches on TikTok's AI-generated content setting. The voiceless loops keep it on too, so every post is marked the same way. It costs nothing. `ai-label.json` records this for each video, with its style and any characters, and the upload packs carry it as the AI flag.
+TikTok's Community Guidelines ask creators to label AI-generated or significantly edited content "that shows realistic-looking scenes or people". Most of these videos show drawn diagrams, drawn maps, drawn anime characters, Blender renders and real space photographs, none made by AI. The `wildcard-comfyui` videos show anime rooms and characters made by AI, which `ai-label.json` says. The narration is a synthetic voice, which TikTok's help page asks to label, so every post switches on TikTok's AI-generated content setting. The voiceless loops keep it on too, so every post is marked the same way. It costs nothing. `ai-label.json` records this for each video, with its style and any characters, and the upload packs carry it as the AI flag.

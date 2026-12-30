@@ -7,6 +7,7 @@ MODELS = ROOT / "models"
 DATA = ROOT / "data"
 CACHE = ROOT / "cache"
 OUT = ROOT / "out"
+ANIME_ART = ROOT / "assets" / "anime"
 PRIVATE_WORDS = ROOT / "private-words.txt"
 
 W, H = 1080, 1920

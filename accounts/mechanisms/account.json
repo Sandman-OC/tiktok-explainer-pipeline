@@ -6,6 +6,10 @@
   "bio": "How everyday tech really works, explained simply. New explainer daily.",
   "kind": "mechanism",
   "voice": "bm_george",
+  "voices": {
+    "small-gear": "bf_emma",
+    "big-gear": "bm_george"
+  },
   "lang": "en-gb",
   "speed": 1.0,
   "post_slots_sydney": [

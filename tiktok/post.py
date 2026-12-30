@@ -57,6 +57,8 @@ def ai_label(topic, account):
     reason = ("No narration; the label stays on, as on every post of this account. "
               if loop else
               "The narration is a synthetic Kokoro voice, realistic AI-generated audio. ")
+    voices = [account["voices"][who] for who in topic["cast"]] if topic.get("cast") else [account["voice"]]
+    art = styles.has_art(topic)
     return {
         "label_on": True,
         "label_on_reason": reason + "TikTok asks creators \"to label all AI-generated content "
@@ -65,22 +67,23 @@ def ai_label(topic, account):
         "label_required": realistic_ai,
         "decision": ("Label required: the video shows realistic AI-made scenes or people."
                      if realistic_ai else
-                     "Not required: nothing in the video is a realistic-looking AI-made scene or person."),
+                     "Not required: nothing in the video is a realistic-looking AI-made scene or person."
+                     + (" Its room, characters and opening shot are AI-made, as anime drawings." if art else "")),
         "rule": AI_RULE,
         "rule_source": AI_RULE_URL,
         "help_page_rule": AI_HELP,
         "visuals": {
             "style": styles.of(topic),
             "drawn_by_code": visuals,
-            # The anime style's characters are drawn in code too (anime.py).
-            "characters_drawn_by_code": list(topic.get("cast", [])),
+            "characters_drawn_by_code": [] if art else list(topic.get("cast", [])),
             "real_imagery": imagery.records(topic, account),
-            "ai_generated_pictures": [],
+            "ai_generated_pictures": [f"{what}, made in ComfyUI with FLUX.2 klein 4B and Wan 2.2" for what in
+                                      ("the anime room and its characters", "the moving opening shot")] if art else [],
         },
         "sound": "Effects and ambient bed synthesised in code; no music or downloaded audio.",
         "voice": (None if loop else
-                  f"Synthetic narration from Kokoro-82M (voice {account['voice']}), a generic "
-                  "voice that imitates no real person."),
+                  f"Synthetic narration from Kokoro-82M ({'voices' if len(voices) > 1 else 'voice'} "
+                  f"{' and '.join(voices)}), generic voices that imitate no real person."),
         "checked": date.today().isoformat(),
     }
 

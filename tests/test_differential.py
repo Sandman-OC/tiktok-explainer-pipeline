@@ -89,6 +89,9 @@ class OneTurn(unittest.TestCase):
     def test_the_anime_draft(self):
         self.check("mechanisms/drafts/differential-anime.json")
 
+    def test_the_comfyui_draft(self):
+        self.check("mechanisms/drafts/differential-comfyui.json")
+
 
 class Road(unittest.TestCase):
     def test_the_car_drives_down_the_middle_of_the_road(self):

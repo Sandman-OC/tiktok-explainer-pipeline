@@ -9,12 +9,20 @@ the rules that keep each style test clean (TEST_PLAN.md, weeks 5 to 8).
     wildcard-anime    either account: the weekly wild card, the topic's scenes
                       on a screen between two original anime characters who
                       speak the narration
+    wildcard-comfyui  either account: the same wild card, with its room,
+                      characters and moving opening shot made in ComfyUI
 
     problems(topic, account) -> list of reasons the topic breaks a style rule
 """
+from .config import ANIME_ART
+
 # The anime characters each account can cast (drawn in anime.py).
 CHARACTERS = {"science": ("jupiter", "earth", "saturn", "mars", "moon", "sun"),
               "mechanism": ("small-gear", "big-gear")}
+# Each account's ComfyUI room, and the characters as they stand in it, left
+# then right.
+ROOMS = {"science": ("library", ("earth", "jupiter")),
+         "mechanism": ("workshop", ("small-gear", "big-gear"))}
 
 STYLES = {
     "2d": {"kinds": ("science", "mechanism")},
@@ -23,6 +31,7 @@ STYLES = {
     "flat-real-images": {"kinds": ("science",), "imagery": True},
     "3d-planets": {"kinds": ("science",), "imagery": True, "planets3d": True},
     "wildcard-anime": {"kinds": ("science", "mechanism"), "wildcard": True, "cast": True},
+    "wildcard-comfyui": {"kinds": ("science", "mechanism"), "wildcard": True, "cast": True, "art": True},
 }
 
 
@@ -43,9 +52,31 @@ def has_cast(topic):
     return bool(STYLES.get(of(topic), {}).get("cast"))
 
 
+def has_art(topic):
+    """Whether the topic's room, characters and opening shot come from ComfyUI."""
+    return bool(STYLES.get(of(topic), {}).get("art"))
+
+
+def openings():
+    return sorted(p.parent.name for p in (ANIME_ART / "openings").glob("*/clip.mp4"))
+
+
 def _visual_types(topic):
     return [b.get("visual", {}).get("type") for b in topic["beats"]
             if not b.get("visual", {}).get("continue")]
+
+
+def voice_problems(cast, account):
+    """Each speaking character has a voice of its own, shared with no one."""
+    voices = account.get("voices", {})
+    found = []
+    for who in cast:
+        shared = [w for w in voices if w != who and voices[w] == voices.get(who)]
+        if who not in voices:
+            found.append(f"\"{who}\" has no voice in account.json")
+        elif shared:
+            found.append(f"\"{who}\" shares a voice with \"{shared[0]}\" in account.json")
+    return found
 
 
 def problems(topic, account):
@@ -85,6 +116,13 @@ def problems(topic, account):
         for i, b in enumerate(topic["beats"]):
             if b.get("speaker") and b["speaker"] not in cast:
                 found.append(f"beat {i + 1}'s speaker \"{b['speaker']}\" is not in the cast")
+        found += voice_problems(cast, account)
+        if spec.get("art"):
+            seats = ROOMS[kind][1]
+            if tuple(cast) != seats:
+                found.append(f"the ComfyUI room holds {' and '.join(seats)}, in that order")
+            if topic.get("opening") not in openings():
+                found.append(f"\"opening\" names one of the opening shots: {', '.join(openings())}")
         if topic.get("format") == "loop":
             found.append("the anime characters speak the narration, so they need an explainer, not a loop")
     elif topic.get("cast") or any(b.get("speaker") for b in topic["beats"]):

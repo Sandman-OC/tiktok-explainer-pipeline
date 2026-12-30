@@ -25,7 +25,7 @@ From week 2, Mechanism Explainer covers how everyday mechanisms and everyday tec
 
 - Mechanism Explainer: 3D studio cutaways (`3d-studio`) against 3D low-poly (`3d-lowpoly`).
 - Space Explainer: flat diagrams over real space images (`flat-real-images`) against 3D planets (`3d-planets`).
-- Wild card: one extra post a week per account, in a rotating quirky style. Anime characters come first (`wildcard-anime`).
+- Wild card: one extra post a week per account, in a rotating quirky style. Anime characters come first, in rooms made with ComfyUI (`wildcard-comfyui`) or drawn in code (`wildcard-anime`).
 - Styles are judged on likes and saves per 1,000 views. Views at 48 hours and the share of the video watched are reported beside them.
 
 A topic names its style in its `style` field, and a wild card also sets `"wildcard": true`. Topics without a style are the original 2D look (`2d`). Each week's 7 regular posts alternate the account's two styles. The wild card goes 12 hours after the middle day's post, so it adds a post without taking a day.

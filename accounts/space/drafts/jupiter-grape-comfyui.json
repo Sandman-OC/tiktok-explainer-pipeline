@@ -1,0 +1,221 @@
+{
+  "id": "jupiter-grape-comfyui",
+  "style": "wildcard-comfyui",
+  "opening": "grape",
+  "wildcard": true,
+  "cast": [
+    "earth",
+    "jupiter"
+  ],
+  "headline": "If Earth were a grape, how big is Jupiter?",
+  "hook": "EARTH IS A GRAPE",
+  "search_phrase": "How big is Jupiter compared to Earth",
+  "cover_title": "Earth is a grape. Jupiter is a basketball.",
+  "credit": "NASA Science, Jupiter facts",
+  "sources": {
+    "nasa-jupiter": "https://science.nasa.gov/jupiter/facts/"
+  },
+  "claims": {
+    "jup-size": {
+      "source": "nasa-jupiter",
+      "quote": "With a radius of 43,440.7 miles (69,911 kilometers), Jupiter is 11 times wider than Earth. If Earth were the size of a grape, Jupiter would be about as big as a basketball."
+    },
+    "grs-bigger": {
+      "source": "nasa-jupiter",
+      "quote": "Jupiter's iconic Great Red Spot is a giant storm bigger than Earth"
+    },
+    "grs": {
+      "source": "nasa-jupiter",
+      "quote": "The Great Red Spot, a swirling oval of clouds twice as wide as Earth, has been observed on the giant planet for more than 300 years."
+    },
+    "spin": {
+      "source": "nasa-jupiter",
+      "quote": "Jupiter's fast rotation - spinning once every 10 hours - creates strong jet streams"
+    },
+    "winds": {
+      "source": "nasa-jupiter",
+      "quote": "some reaching up to 335 miles per hour (539 kilometers per hour) at the equator"
+    },
+    "shell": {
+      "source": "nasa-jupiter",
+      "quote": "if it were a hollow shell, 1,000 Earths could fit inside"
+    },
+    "moons": {
+      "source": "nasa-jupiter",
+      "quote": "Jupiter has 115 moons that are officially recognized by the International Astronomical Union."
+    },
+    "ganymede": {
+      "source": "nasa-jupiter",
+      "quote": "Ganymede is the largest moon in the solar system (even bigger than the planet Mercury)."
+    }
+  },
+  "beats": [
+    {
+      "text": "How big is Jupiter compared to Earth? If Earth were the size of a grape, how big would Jupiter be?",
+      "claims": [
+        "jup-size"
+      ],
+      "visual": {
+        "type": "compare",
+        "bodies": [
+          {
+            "body": "earth",
+            "radius_km": 6378,
+            "label": "Earth"
+          },
+          {
+            "body": "jupiter",
+            "radius_km": 69911,
+            "label": "Jupiter"
+          }
+        ],
+        "from": 0,
+        "to": 1,
+        "fit": 0.62,
+        "gap_km": 14000
+      },
+      "speaker": "earth"
+    },
+    {
+      "text": "About as big as a basketball.",
+      "claims": [
+        "jup-size"
+      ],
+      "visual": {
+        "continue": true
+      },
+      "speaker": "jupiter"
+    },
+    {
+      "text": "Jupiter is 11 times wider than Earth, with a radius of 69,911 kilometres.",
+      "claims": [
+        "jup-size"
+      ],
+      "visual": {
+        "continue": true
+      },
+      "speaker": "jupiter"
+    },
+    {
+      "text": "If it were a hollow shell, 1,000 Earths could fit inside.",
+      "claims": [
+        "shell"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "jupiter",
+        "value": "1,000",
+        "label": "Earths could fit inside"
+      },
+      "speaker": "earth"
+    },
+    {
+      "text": "It even has a single storm that is bigger than our whole planet.",
+      "claims": [
+        "grs-bigger"
+      ],
+      "visual": {
+        "type": "spot",
+        "earths": 2,
+        "jupiter_widths": 11,
+        "label": "Great Red Spot: twice as wide as Earth"
+      },
+      "speaker": "earth"
+    },
+    {
+      "text": "The Great Red Spot is a swirling oval of clouds twice as wide as Earth.",
+      "claims": [
+        "grs"
+      ],
+      "visual": {
+        "continue": true
+      },
+      "speaker": "jupiter"
+    },
+    {
+      "text": "And it's not new. It has been observed for more than 300 years.",
+      "claims": [
+        "grs"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "jupiter",
+        "value": "300+ years",
+        "label": "the Great Red Spot has been watched"
+      },
+      "speaker": "earth"
+    },
+    {
+      "text": "For all its size, Jupiter spins fast: once every 10 hours.",
+      "claims": [
+        "spin"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "jupiter",
+        "spin_rate": 2.0,
+        "value": "10 hours",
+        "label": "for one turn of Jupiter"
+      },
+      "speaker": "jupiter"
+    },
+    {
+      "text": "Some of its winds reach 539 kilometres per hour at the equator.",
+      "claims": [
+        "winds"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "jupiter",
+        "spin_rate": 2.0,
+        "value": "539 km/h",
+        "label": "winds at Jupiter's equator"
+      },
+      "speaker": "jupiter"
+    },
+    {
+      "text": "It also has 115 officially recognised moons.",
+      "claims": [
+        "moons"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "jupiter",
+        "value": "115",
+        "label": "officially recognised moons"
+      },
+      "speaker": "jupiter"
+    },
+    {
+      "text": "One of them, Ganymede, is the largest moon in the solar system, even bigger than the planet Mercury.",
+      "claims": [
+        "ganymede"
+      ],
+      "visual": {
+        "type": "stat",
+        "body": "jupiter",
+        "value": "Ganymede",
+        "label": "bigger than the planet Mercury"
+      },
+      "speaker": "jupiter"
+    },
+    {
+      "text": "Follow Space Explainer to see the rest of space at its real size.",
+      "kind": "outro",
+      "visual": {
+        "continue": true
+      },
+      "speaker": "earth"
+    }
+  ],
+  "cover": {
+    "beat": 0,
+    "at": 0.99
+  },
+  "caption": "How big is Jupiter compared to Earth? Jupiter is 11 times wider than Earth: if Earth were a grape, Jupiter would be a basketball. Its Great Red Spot is twice as wide as Earth. Figures from NASA's Jupiter fact page. Sizes drawn to scale.",
+  "hashtags": [
+    "#jupiter",
+    "#planets",
+    "#astronomy"
+  ]
+}

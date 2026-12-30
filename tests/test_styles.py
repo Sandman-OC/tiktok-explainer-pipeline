@@ -33,7 +33,7 @@ class EveryTopic(unittest.TestCase):
         section = plan.split("## Style test")[1].split("\n## ")[0]
         named = set(re.findall(r"`([a-z0-9-]+)`", section)) - {"style", "2d"}
         self.assertEqual(named, {"3d-studio", "3d-lowpoly", "flat-real-images", "3d-planets",
-                                 "wildcard-anime"})
+                                 "wildcard-anime", "wildcard-comfyui"})
         self.assertLessEqual(named, set(STYLES))
 
 

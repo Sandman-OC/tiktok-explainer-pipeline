@@ -11,12 +11,13 @@ import re
 import numpy as np
 import soundfile as sf
 
-from . import gamehold
+from . import gamehold, lipsync
 from .config import MODELS, SAMPLE_RATE
 
 GAP = 0.30        # silence between beats, seconds
 LEAD_IN = 0.25    # silence before the first word
 TAIL = 1.2        # silence after the last word, so the outro is not cut
+LINE_LEVEL = 0.09 # loudness each character's line is brought to, so no voice is louder than another
 
 _ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight",
          "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
@@ -79,15 +80,27 @@ def build_voiceover(beats, voice: Voice, wav_path):
     """Speak every beat, join them with short gaps, write the WAV and
     return [(start, end)] per beat in seconds."""
     gamehold.wait_while_held("voice-over")
+    spans, full = _join([_trim(voice.speak(beat["text"]))[0] for beat in beats])
+    sf.write(str(wav_path), full, SAMPLE_RATE, subtype="PCM_16")
+    return spans, len(full) / SAMPLE_RATE
+
+
+def _trim(audio):
+    """The line without the silence Kokoro pads it with, so gaps are ours, and
+    the seconds cut from its start."""
+    loud = np.nonzero(np.abs(audio) > 0.01)[0]
+    if not len(loud):
+        return audio, 0.0
+    a = max(0, loud[0] - int(0.03 * SAMPLE_RATE))
+    return audio[a: loud[-1] + int(lipsync.END_PAD * SAMPLE_RATE)], a / SAMPLE_RATE
+
+
+def _join(lines):
+    """The lines with short gaps between them, and [(start, end)] per line."""
     sr = SAMPLE_RATE
     parts = [np.zeros(int(LEAD_IN * sr), np.float32)]
     spans, t = [], LEAD_IN
-    for beat in beats:
-        audio = voice.speak(beat["text"])
-        # Kokoro pads each clip with a little silence; trim it so gaps are ours.
-        loud = np.nonzero(np.abs(audio) > 0.01)[0]
-        if len(loud):
-            audio = audio[max(0, loud[0] - int(0.03 * sr)): loud[-1] + int(0.08 * sr)]
+    for audio in lines:
         dur = len(audio) / sr
         spans.append((t, t + dur))
         parts += [audio, np.zeros(int(GAP * sr), np.float32)]
@@ -95,9 +108,35 @@ def build_voiceover(beats, voice: Voice, wav_path):
     parts.append(np.zeros(int(TAIL * sr), np.float32))
     full = np.concatenate(parts)
     peak = float(np.max(np.abs(full))) or 1.0
-    full = full * (0.89 / peak)  # about -1 dBFS peak, never clipped
-    sf.write(str(wav_path), full, sr, subtype="PCM_16")
-    return spans, len(full) / sr
+    return spans, full * (0.89 / peak)  # about -1 dBFS peak, never clipped
+
+
+def build_cast_voiceover(topic, account, wav_path, reader=None):
+    """Speak every beat in its character's own voice and write the WAV.
+
+    Returns [(start, end)] per beat in seconds, the length, and (who, mouth
+    shape) for every video frame, ("", "shut") while nobody speaks."""
+    from .anime import speaker_of
+    gamehold.wait_while_held("voice-over")
+    reader = reader or lipsync.KokoroTimed()
+    speakers = [speaker_of(topic, i) for i in range(len(topic["beats"]))]
+    lines, sounds = [], []
+    for who, beat in zip(speakers, topic["beats"]):
+        audio, said = reader.say(speakable(beat["text"]), account["voices"][who], account["lang"])
+        audio, cut = _trim(audio)
+        voiced = audio[np.abs(audio) > 0.01]
+        lines.append(audio * LINE_LEVEL / float(np.sqrt(np.mean(np.square(voiced)))))
+        sounds.append([(p, max(0.0, s - cut), max(0.0, e - cut)) for p, s, e in said])
+    spans, full = _join(lines)
+    total = len(full) / SAMPLE_RATE
+    sf.write(str(wav_path), full, SAMPLE_RATE, subtype="PCM_16")
+    placed = [[(p, a + s, a + e) for p, s, e in line] for line, (a, _) in zip(sounds, spans)]
+    speaking = [("", "shut")] * lipsync.frames(total)
+    for who, line in zip(speakers, lipsync.mouths(placed, spans, total, full)):
+        for k, shape in enumerate(line):
+            if shape != "shut":
+                speaking[k] = (who, shape)
+    return spans, total, speaking
 
 
 def _tok(w: str) -> str:

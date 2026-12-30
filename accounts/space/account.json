@@ -7,6 +7,14 @@
   "kind": "science",
   "imagery": true,
   "voice": "af_heart",
+  "voices": {
+    "earth": "af_heart",
+    "jupiter": "am_michael",
+    "saturn": "af_bella",
+    "mars": "am_puck",
+    "moon": "af_sarah",
+    "sun": "am_fenrir"
+  },
   "lang": "en-us",
   "speed": 1.0,
   "post_slots_sydney": [

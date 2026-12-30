@@ -6,8 +6,8 @@ Steps, each of which stops the run when it fails:
 1. fact-check every claim and number against the cached source pages
 2. check the topic's shape (hook title, search phrase, loop length) and that
    no private word is in the script, hook, headline, cover or caption
-3. speak the script with Kokoro and transcribe it back with Whisper (a loop
-   has no voice and skips this)
+3. speak the script with Kokoro, each anime character in its own voice, and
+   transcribe it back with Whisper (a loop has no voice and skips this)
 4. check the narration matches the script and lasts 45 to 90 seconds
 5. mix the voice with the synthesised effects and ambient bed
 6. render the 1080x1920 video with burned-in captions, and the cover
@@ -65,7 +65,7 @@ def run(topic_path: Path, check_only=False):
     import soundfile as sf
 
     from . import imagery, planets3d, render, sound, voice
-    t0 = time.time()
+    t0, mouths = time.time(), None
     wav = out / "voiceover.wav"
     if loop:
         total = float(topic["seconds"])
@@ -74,19 +74,24 @@ def run(topic_path: Path, check_only=False):
                  subtype="PCM_16")
         log["steps"]["voice"] = {"voice": None, "seconds": total}
     else:
-        v = voice.Voice(account["voice"], account["lang"], account.get("speed", 1.0))
-        spans, total = voice.build_voiceover(topic["beats"], v, wav)
+        if styles.has_cast(topic):
+            used = {who: account["voices"][who] for who in topic["cast"]}
+            spans, total, mouths = voice.build_cast_voiceover(topic, account, wav)
+        else:
+            used = account["voice"]
+            v = voice.Voice(used, account["lang"], account.get("speed", 1.0))
+            spans, total = voice.build_voiceover(topic["beats"], v, wav)
         heard = voice.transcribe(wav)
         words, match = voice.align_words(topic["beats"], spans, heard)
         (out / "heard.txt").write_text(" ".join(h[0] for h in heard), encoding="utf-8")
-        log["steps"]["voice"] = {"voice": account["voice"], "seconds": round(total, 2),
+        log["steps"]["voice"] = {"voice": used, "seconds": round(total, 2),
                                  "script_words_heard": round(match, 3)}
         if match < MIN_MATCH:
             raise SystemExit(f"{topic['id']}: Whisper heard only {match:.0%} of the script")
         if not (MIN_SECONDS <= total <= MAX_SECONDS):
             raise SystemExit(f"{topic['id']}: {total:.1f} s is outside {MIN_SECONDS}-{MAX_SECONDS} s")
 
-    ctx = render.context(topic, account)
+    ctx = {**render.context(topic, account), "mouths": mouths}
     timing = render.groups(topic["beats"], spans, total)
     if account["kind"] == "mechanism":
         from . import cutaway3d

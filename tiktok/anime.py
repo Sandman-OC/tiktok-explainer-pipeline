@@ -509,20 +509,18 @@ def _current(chunks, t):
     return None
 
 
-def _talk(chunk, t):
-    """How open the speaking mouth is: it moves only while a word sounds."""
-    if not chunk or not any(w["start"] <= t < w["end"] for w in chunk):
-        return 0.0
-    return 0.35 + 0.65 * abs(math.sin(t * math.tau * 3.5))
+# How far a drawn mouth opens for each of lipsync's shapes.
+OPEN = {"shut": 0.0, "bite": 0.1, "small": 0.3, "pucker": 0.3, "wide": 0.45, "round": 0.75, "open": 1.0}
 
 
-def cast_layer(c, topic, t, chunks=(), still=False):
+def cast_layer(c, topic, t, chunks=(), still=False, speaking=("", "shut")):
     """Both characters, the speaker animated, and the speech bubble holding
-    the words being spoken (the captions, in this style)."""
+    the words being spoken (the captions, in this style). `speaking` is who
+    speaks at t and the shape of that mouth."""
     chunk = None if still else _current(chunks, t)
     who_talks = speaker_of(topic, chunk[0]["beat"]) if chunk else None
     for side, who in enumerate(topic["cast"]):
-        talk = _talk(chunk, t) if who == who_talks else 0.0
+        talk = OPEN[speaking[1]] if who == speaking[0] else 0.0
         # Blinks at fixed, uneven moments, different for each side.
         blinks = [b + side * 1.3 for b in np.arange(0.8, 400, 3.7)]
         bob = 5 * math.sin(t * 1.7 + side * 2.0)
