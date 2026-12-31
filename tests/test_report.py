@@ -5,7 +5,9 @@ changes for the 60-day TikTok test, and the owner's choice of the style
 test."""
 import unittest
 from datetime import datetime, timezone
+from unittest import mock
 
+from tiktok import report
 from tiktok.report import at_hours, style_line, video_row
 
 POSTED = datetime(2026, 12, 23, 20, 30, tzinfo=timezone.utc)
@@ -38,6 +40,33 @@ class VideoRow(unittest.TestCase):
         got = video_row(row, public, {"kind": "mechanism"})
         self.assertEqual((got["views"], got["likes_per_1k"], got["shares_per_1k"],
                           got["saves_per_1k"], got["watched_share"]), (4000, 45.0, 1.5, 5.5, 0.5))
+
+
+class Swapped(unittest.TestCase):
+    def test_a_swapped_post_does_not_count_the_corrected_one_again(self):
+        # Bug found on 1 Jan 2027: the Venus video was swapped twice before it
+        # posted, and all three ledger rows took the live post's views. The
+        # second video keeps the median from hiding a repeat. The plays are
+        # made up, because this file is published.
+        text = "That bright morning star before sunrise is Venus."
+        venus = {"account": "space", "topic": "08-venus-morning-star", "slot_sydney": "19:30",
+                 "due_at": "2026-12-31T08:30:00.000Z", "caption": text}
+        sun = {**venus, "topic": "01-sun-volume", "due_at": "2026-12-25T08:30:00.000Z", "status": "sent",
+               "caption": "How many Earths fit inside the Sun?"}
+        ledger = [sun, {**venus, "status": "withdrawn", "replace": True, "withdraw_reason": "Labels."},
+                  {**venus, "status": "withdrawn", "replace": True, "withdraw_reason": "Narration."},
+                  {**venus, "status": "sent"}]
+        public = [{"kind": "video", "account": "space", "video_id": vid, "posted": posted,
+                   "at": at, "plays": plays, "desc": desc}
+                  for vid, posted, at, plays, desc in (
+                      ("1", "2026-12-25T08:30:00.000Z", "2026-12-27T08:30:00.000Z", 1200, sun["caption"]),
+                      ("2", "2026-12-31T08:30:00.000Z", "2027-01-02T08:30:00.000Z", 300, text))]
+        with mock.patch.object(report, "load_ledger", return_value=ledger), \
+                mock.patch.object(report, "readings", return_value=public):
+            page, rows = report.build(datetime(2027, 1, 2, 9, tzinfo=timezone.utc))
+        self.assertEqual([r["topic"] for r in rows], ["01-sun-volume", "08-venus-morning-star"])
+        self.assertIn("Slot 19:30 Sydney: median views at 48 h 750.0 over 2 videos", page)
+        self.assertIn("- Queued 2, posted 2, failed 0, withdrawn 0", page)
 
 
 class Styles(unittest.TestCase):

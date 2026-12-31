@@ -98,8 +98,11 @@ def build(now=None):
     now = now or datetime.now(timezone.utc)
     ledger, public = load_ledger(), readings()
     accounts = {a["slug"]: a for a in load_accounts()}
+    # A swapped-out post shares its caption with the post that replaced it, so
+    # public_series would give it that post's views and count them twice.
+    swapped = [r for r in ledger if r.get("replace")]
     rows = [video_row(r, public, accounts[r["account"]]) for r in ledger
-            if r["account"] in accounts]
+            if r["account"] in accounts and not r.get("replace")]
     lines = [f"# Posting test report, {now.date().isoformat()}", ""]
     for slug, a in accounts.items():
         mine = [r for r in rows if r["account"] == slug]
@@ -115,7 +118,10 @@ def build(now=None):
         for r in pulled:
             lines.append(f"- Withdrawn before posting: {r['topic']}, due {r['due_at']}. "
                          f"{r['withdraw_reason']}")
-        if pulled:
+        for r in swapped:
+            if r["account"] == slug:
+                lines.append(f"- Replaced before posting: {r['topic']}. {r.get('withdraw_reason')}")
+        if pulled or any(r["account"] == slug for r in swapped):
             lines.append("")
         for slot in a.get("post_slots_sydney", []):
             v = [r["views_48h"] for r in mine if r["slot"] == slot and r["views_48h"] is not None]
